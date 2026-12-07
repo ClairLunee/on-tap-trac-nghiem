@@ -86,7 +86,7 @@ strong{font-weight:700}
 .opt.wrong .k{border-color:var(--bad);color:var(--bad)}
 .opt.dim{opacity:.55}
 .tf{display:flex;gap:10px;flex-wrap:wrap}
-.tf .opt{width:auto;flex:0 1 190px;grid-template-columns:minmax(0,1fr) 24px;padding:12px 16px;font-weight:700;font-size:17px;align-items:center}
+.tf .opt{width:auto;flex:0 1 225px;grid-template-columns:minmax(0,1fr) 24px;padding:12px 16px;font-weight:700;font-size:17px;align-items:center}
 .tf .opt .ic{margin:0}
 
 .verdict{margin:18px 0 0;font-weight:700}
@@ -106,6 +106,13 @@ details.exp summary .mod{font-size:14.5px;color:var(--mute);font-style:italic}
 .why .yes .tag,.why .yes .k{color:var(--ok)}
 .why .no .tag,.why .no .k{color:var(--bad)}
 .exp p{margin:10px 0 0}
+.exp ul{margin:8px 0 0;padding-left:1.3em}
+.exp li{margin:4px 0}
+.exp code,.rules code{font-size:.92em}
+details.rules{margin:0 0 14px;border:1px dashed var(--rule2);border-radius:6px;background:var(--paper);font-size:15px}
+details.rules summary{cursor:pointer;padding:8px 12px;min-height:40px;display:flex;align-items:center;color:var(--mute);font-style:italic}
+details.rules ul{margin:0;padding:4px 14px 10px 2em}
+details.rules li{margin:4px 0}
 .exp p .h{font-weight:700;margin-right:.3em}
 
 .acts-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding:24px 0 40px;min-height:44px}

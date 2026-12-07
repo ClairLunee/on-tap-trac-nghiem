@@ -48,6 +48,7 @@ function fmtDur(ms) {
   if (m < 60) return m + ' phút';
   return Math.floor(m / 60) + ' giờ ' + (m % 60) + ' phút';
 }
+const TF_CHOICES = [['D', 'Đúng'], ['S', 'Sai']];
 const ICON_OK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--ok)"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ICON_BAD = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" stroke="var(--bad)" stroke-width="3" stroke-linecap="round"/></svg>';
 const ICON_LOCK = '<svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.3 7V5a2.7 2.7 0 015.4 0v2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
@@ -231,7 +232,7 @@ function renderQuiz(scrollTop) {
       return `<button class="opt ${cls}" data-pick="${o.k}" ${answered ? 'disabled' : ''}><span class="k">${o.k}</span><span>${o.html}</span>${ic}</button>`;
     }).join('') + `</div>`;
   } else {
-    body = `<div class="tf opts" role="group" aria-label="Đúng hoặc Sai">` + [['D', 'Đúng'], ['S', 'Sai']].map(([k, t]) => {
+    body = `<div class="tf opts" role="group" aria-label="Chọn đáp án cho mệnh đề">` + (q.choices || TF_CHOICES).map(([k, t]) => {
       let cls = '', ic = '<span></span>';
       if (answered) {
         if (k === q.answer) { cls = 'right'; ic = ICON_OK; }
@@ -244,7 +245,7 @@ function renderQuiz(scrollTop) {
 
   let fb = '';
   if (answered) {
-    const label = q.type === 'mc' ? q.answer : (q.answer === 'D' ? 'Đúng' : 'Sai');
+    const label = q.type === 'mc' ? q.answer : ((q.choices || TF_CHOICES).find(c => c[0] === q.answer) || [, q.answer])[1];
     const verdict = isOk
       ? `<p class="verdict ok">Chính xác.</p>`
       : `<p class="verdict bad">Chưa đúng. Đáp án đúng là ${label}.</p>`;
@@ -254,11 +255,12 @@ function renderQuiz(scrollTop) {
         ? `<li class="yes"><span class="k">${o.k}</span><div><span class="tag">Đúng.</span>${q.why}</div></li>`
         : `<li class="no"><span class="k">${o.k}</span><div><span class="tag">Sai.</span>${q.wrong[o.k] || ''}</div></li>`).join('') + `</ol>`;
     } else {
-      inner = `<p><span class="h">Diễn giải.</span>${q.explain}</p>` + (q.fix ? `<p><span class="h">Phát biểu đúng.</span>${q.fix}</p>` : '');
+      inner = q.explain || '';
     }
-    fb = verdict + `<details class="exp" ${isOk ? '' : 'open'}><summary><span>Giải thích</span><span class="mod">${esc(q.module || '')}</span></summary><div class="body">${inner}</div></details>`;
+    fb = verdict + `<details class="exp" ${isOk ? '' : 'open'}><summary><span>Giải thích</span>${q.module ? `<span class="mod">${esc(q.module)}</span>` : ''}</summary><div class="body">${inner}</div></details>`;
   }
 
+  const firstTf = q.type === 'tf' && qz.questions.findIndex(x => x.type === 'tf') === S.cur;
   const last = qz.questions.length - 1, isLast = S.cur === last;
   const lastDone = !!S.answers[qz.questions[last].n];
   const acts = [];
@@ -286,13 +288,14 @@ function renderQuiz(scrollTop) {
   <div class="wrap quizpage">
     <article class="q">
       ${S.cur === 0 && qz.convention ? `<p class="conv">Quy ước: ${qz.convention}</p>` : ''}
-      <div class="lab">Phần ${q.part} · ${esc(q.section)}${q.type === 'tf' ? ' · Xét Đúng hoặc Sai' : ''}${!answered && S.skipped[q.n] ? ' <span class="sknote">· Đã bỏ qua</span>' : ''}</div>
+      <div class="lab">Phần ${q.part} · ${esc(q.section)}${q.type === 'tf' ? ((q.choices || []).length > 2 ? ' · Xét Đúng, Sai hoặc Không xác định' : ' · Xét Đúng hoặc Sai') : ''}${!answered && S.skipped[q.n] ? ' <span class="sknote">· Đã bỏ qua</span>' : ''}</div>
+      ${q.type === 'tf' && qz.tfRules ? `<details class="rules" ${firstTf ? 'open' : ''}><summary>Quy ước chọn Đúng / Sai / Không xác định</summary>${qz.tfRules}</details>` : ''}
       <p class="stem"><b>Câu ${q.n}.</b>${q.stem}</p>
       ${body}
       <div id="fb">${fb}</div>
     </article>
     <div class="acts-row">${acts.join('')}</div>
-    <p class="keys">Phím tắt: ${q.type === 'mc' ? 'A, B, C, D' : 'Đ (phím D), S'} để chọn · ← → để chuyển câu</p>
+    <p class="keys">Phím tắt: ${q.type === 'mc' ? 'A, B, C, D' : 'Đ (phím D), S' + ((q.choices || []).length > 2 ? ', KXĐ (phím K)' : '')} để chọn · ← → để chuyển câu</p>
   </div>`;
   typeset(app);
   app.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => pick(b.dataset.pick)));
@@ -356,6 +359,7 @@ document.addEventListener('keydown', e => {
   if (q.type === 'mc' && 'abcd'.includes(k) && k.length === 1) pick(k.toUpperCase());
   else if (q.type === 'tf' && (k === 'd' || k === 'đ')) pick('D');
   else if (q.type === 'tf' && k === 's') pick('S');
+  else if (q.type === 'tf' && k === 'k' && (q.choices || []).length > 2) pick('K');
   else if (e.key === 'ArrowLeft') nav('prev');
   else if (e.key === 'ArrowRight') nav('next');
   else return;
@@ -379,7 +383,7 @@ function renderResult(qz) {
         <div>
           <div class="h">Lần ${h.length - i} · ${m.correct}/${m.total} câu đúng</div>
           <div class="d">${fmtDate(m.at)} · Sai ${m.wrong} · Bỏ qua ${m.skipped || 0} · ${fmtDur(m.elapsed)}</div>
-          <div class="d">Phần I ${m.parts.I[0]}/${m.parts.I[1]} · Phần II ${m.parts.II[0]}/${m.parts.II[1]} · ${Object.entries(m.chapters).map(([ch, v]) => `Ch. ${ch} ${v[0]}/${v[1]}`).join(' · ')}</div>
+          <div class="d">${[`Phần I ${m.parts.I[0]}/${m.parts.I[1]}`, `Phần II ${m.parts.II[0]}/${m.parts.II[1]}`, ...Object.entries(m.chapters).map(([ch, v]) => `Ch. ${ch} ${v[0]}/${v[1]}`)].join(' · ')}</div>
         </div>
         ${i === 0 ? '<span class="badge">Mới nhất</span>' : ICON_LOCK}
       </div>`).join('');
