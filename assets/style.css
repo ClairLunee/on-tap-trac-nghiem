@@ -108,8 +108,22 @@ details.exp summary .mod{font-size:14.5px;color:var(--mute);font-style:italic}
 .exp p{margin:10px 0 0}
 .exp p .h{font-weight:700;margin-right:.3em}
 
-.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:26px 0 56px}
-.nav .r{display:flex;gap:10px;margin-left:auto}
+.acts-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding:24px 0 40px;min-height:44px}
+.stats .sk b{color:#9a6a00}
+.sknote{color:#9a6a00;font-style:italic}
+/* Nút Câu trước / Câu sau: cố định hai bên nội dung, cùng một độ cao */
+.side{position:fixed;top:50%;transform:translateY(-50%);z-index:4;width:76px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border:1px solid var(--rule2);background:var(--paper);border-radius:8px;cursor:pointer;font-size:14px;line-height:1.2;text-align:center;box-shadow:2px 2px 0 var(--rule)}
+.side:hover:not(:disabled){background:var(--hover);border-color:var(--ink)}
+.side:disabled{color:#c4bba6;border-color:var(--rule);cursor:default;box-shadow:none}
+.side .ar{font-size:24px;line-height:1}
+.side.prev{left:max(10px,calc(50% - 410px - 96px))}
+.side.next{right:max(10px,calc(50% - 410px - 96px))}
+@media (max-width:1020px){
+  .side{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));transform:none;flex-direction:row;width:auto;min-height:48px;padding:0 16px;font-size:15.5px;box-shadow:0 2px 10px rgba(40,34,22,.12)}
+  .side .ar{font-size:18px}
+  .side.next{flex-direction:row-reverse}
+  .quizpage{padding-bottom:76px}
+}
 .keys{font-size:13.5px;color:var(--mute);text-align:center;padding-bottom:28px}
 @media (hover:none){.keys{display:none}}
 

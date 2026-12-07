@@ -59,32 +59,37 @@ function ringSVG(p, r, w) {
 /* ========== Phiên làm bài ========== */
 let S = null; // { quiz, answers, cur, startedAt, elapsed, tick, finished, milestone }
 function newSession(quiz) {
-  S = { quiz, answers: {}, cur: 0, startedAt: Date.now(), elapsed: 0, tick: Date.now(), finished: false };
+  S = { quiz, answers: {}, skipped: {}, cur: 0, startedAt: Date.now(), elapsed: 0, tick: Date.now(), finished: false };
   save();
 }
 function loadSession(quiz) {
   const p = store.get(kProg(quiz.id));
   if (!p) return false;
-  S = { quiz, answers: p.answers || {}, cur: p.cur || 0, startedAt: p.startedAt, elapsed: p.elapsed || 0, tick: Date.now(), finished: false };
+  S = { quiz, answers: p.answers || {}, skipped: p.skipped || {}, cur: p.cur || 0, startedAt: p.startedAt, elapsed: p.elapsed || 0, tick: Date.now(), finished: false };
   return true;
 }
 function save() {
   if (!S || S.finished) return;
   const now = Date.now();
   S.elapsed += now - S.tick; S.tick = now;
-  store.set(kProg(S.quiz.id), { answers: S.answers, cur: S.cur, startedAt: S.startedAt, elapsed: S.elapsed });
+  store.set(kProg(S.quiz.id), { answers: S.answers, skipped: S.skipped, cur: S.cur, startedAt: S.startedAt, elapsed: S.elapsed });
 }
-function counts(quiz, answers) {
-  let done = 0, ok = 0;
-  for (const q of quiz.questions) if (answers[q.n]) { done++; if (answers[q.n] === q.answer) ok++; }
-  return { total: quiz.questions.length, done, left: quiz.questions.length - done, ok, bad: done - ok };
+function counts(quiz, answers, skipped = {}) {
+  let done = 0, ok = 0, skip = 0;
+  for (const q of quiz.questions) {
+    if (answers[q.n]) { done++; if (answers[q.n] === q.answer) ok++; }
+    else if (skipped[q.n]) skip++;
+  }
+  return { total: quiz.questions.length, done, left: quiz.questions.length - done, ok, bad: done - ok, skip };
 }
+// Các câu chưa trả lời, theo thứ tự số câu tăng dần
+const unanswered = () => S.quiz.questions.filter(q => !S.answers[q.n]).map(q => q.n).sort((a, b) => a - b);
 function finalize() {
   save();
   const qz = S.quiz, c = counts(qz, S.answers);
   const grp = f => { let ok = 0, n = 0; for (const q of qz.questions) if (f(q)) { n++; if (S.answers[q.n] === q.answer) ok++; } return [ok, n]; };
   const m = {
-    id: Date.now(), at: new Date().toISOString(), total: c.total, correct: c.ok, wrong: c.bad,
+    id: Date.now(), at: new Date().toISOString(), total: c.total, correct: c.ok, wrong: c.bad, skipped: c.left,
     pct: pct(c.ok, c.total), elapsed: S.elapsed,
     parts: { I: grp(q => q.part === 'I'), II: grp(q => q.part === 'II') },
     chapters: Object.fromEntries([...new Set(qz.questions.map(q => q.chapter))].filter(Boolean).map(ch => [ch, grp(q => q.chapter === ch)])),
@@ -105,7 +110,7 @@ function route() {
   let m;
   if ((m = /^quiz-(.+)$/.exec(h)) && quizById(m[1])) {
     const qz = quizById(m[1]);
-    if (!S || S.quiz.id !== qz.id) { if (!loadSession(qz)) newSession(qz); }
+    if (!S || S.quiz.id !== qz.id || S.finished) { S = null; if (!loadSession(qz)) newSession(qz); }
     renderQuiz(true);
   } else if ((m = /^result-(.+)$/.exec(h)) && quizById(m[1])) {
     if (S && S.quiz.id === m[1] && !S.finished) save();
@@ -209,13 +214,8 @@ function closeModal() {
 }
 
 /* ========== Trang làm bài ========== */
-function nextUnanswered(from) {
-  const qs = S.quiz.questions, n = qs.length;
-  for (let s = 1; s <= n; s++) { const i = (from + s) % n; if (!S.answers[qs[i].n]) return i; }
-  return -1;
-}
 function renderQuiz(scrollTop) {
-  const qz = S.quiz, q = qz.questions[S.cur], c = counts(qz, S.answers);
+  const qz = S.quiz, q = qz.questions[S.cur], c = counts(qz, S.answers, S.skipped);
   const ans = S.answers[q.n], answered = !!ans, isOk = ans === q.answer;
   document.title = `Câu ${q.n} · ${qz.title}`;
 
@@ -259,12 +259,14 @@ function renderQuiz(scrollTop) {
     fb = verdict + `<details class="exp" ${isOk ? '' : 'open'}><summary><span>Giải thích</span><span class="mod">${esc(q.module || '')}</span></summary><div class="body">${inner}</div></details>`;
   }
 
-  const prevBtn = `<button class="btn" data-nav="prev" ${S.cur === 0 ? 'disabled' : ''}>← Câu trước</button>`;
-  let right;
-  if (S.finished) right = `<button class="btn primary" data-nav="result">Xem kết quả</button>`;
-  else if (answered) right = `<button class="btn primary" data-nav="next">Câu tiếp →</button>`;
-  else right = `<button class="btn" data-nav="skip" ${nextUnanswered(S.cur) === -1 ? 'disabled' : ''}>Bỏ qua →</button>`;
-  if (S.finished && S.cur < qz.questions.length - 1) right = `<button class="btn" data-nav="next">Câu tiếp →</button>` + right;
+  const last = qz.questions.length - 1, isLast = S.cur === last;
+  const lastDone = !!S.answers[qz.questions[last].n];
+  const acts = [];
+  if (!answered && !isLast) acts.push(`<button class="btn" data-nav="skip">Bỏ qua câu này</button>`);
+  if (lastDone) acts.push(`<button class="btn primary" data-nav="finish">Hoàn thành</button>`);
+  const side = `
+    <button class="side prev" data-nav="prev" ${S.cur === 0 ? 'disabled' : ''} aria-label="Câu trước"><span class="ar">←</span><span>Câu trước</span></button>
+    <button class="side next" data-nav="next" ${isLast ? 'disabled' : ''} aria-label="Câu sau"><span class="ar">→</span><span>Câu sau</span></button>`;
 
   const w = n => (n / c.total * 100).toFixed(3) + '%';
   app.innerHTML = `
@@ -276,19 +278,20 @@ function renderQuiz(scrollTop) {
     </div>
     <div class="stats" aria-label="Thống kê">
       <span>Tổng <b>${c.total}</b></span><span>Đã làm <b>${c.done}</b></span><span>Chưa làm <b>${c.left}</b></span>
-      <span class="ok">Đúng <b>${c.ok}</b></span><span class="bad">Sai <b>${c.bad}</b></span>
+      <span class="sk">Bỏ qua <b>${c.skip}</b></span><span class="ok">Đúng <b>${c.ok}</b></span><span class="bad">Sai <b>${c.bad}</b></span>
     </div>
     <div class="track" aria-hidden="true"><i class="g" style="width:${w(c.ok)}"></i><i class="r" style="width:${w(c.bad)}"></i></div>
   </div></div>
-  <div class="wrap">
+  ${side}
+  <div class="wrap quizpage">
     <article class="q">
       ${S.cur === 0 && qz.convention ? `<p class="conv">Quy ước: ${qz.convention}</p>` : ''}
-      <div class="lab">Phần ${q.part} · ${esc(q.section)}${q.type === 'tf' ? ' · Xét Đúng hoặc Sai' : ''}</div>
+      <div class="lab">Phần ${q.part} · ${esc(q.section)}${q.type === 'tf' ? ' · Xét Đúng hoặc Sai' : ''}${!answered && S.skipped[q.n] ? ' <span class="sknote">· Đã bỏ qua</span>' : ''}</div>
       <p class="stem"><b>Câu ${q.n}.</b>${q.stem}</p>
       ${body}
       <div id="fb">${fb}</div>
     </article>
-    <nav class="nav">${prevBtn}<div class="r">${right}</div></nav>
+    <div class="acts-row">${acts.join('')}</div>
     <p class="keys">Phím tắt: ${q.type === 'mc' ? 'A, B, C, D' : 'Đ (phím D), S'} để chọn · ← → để chuyển câu</p>
   </div>`;
   typeset(app);
@@ -300,28 +303,53 @@ function pick(k) {
   const q = S.quiz.questions[S.cur];
   if (S.answers[q.n] || S.finished) return;
   S.answers[q.n] = k;
+  delete S.skipped[q.n];
   save();
-  if (counts(S.quiz, S.answers).left === 0) finalize();
   renderQuiz(false);
-  const nb = app.querySelector('.nav .btn.primary'); if (nb) nb.focus({ preventScroll: true });
+  const nb = app.querySelector('.acts-row .btn.primary') || app.querySelector('.side.next:not(:disabled)');
+  if (nb) nb.focus({ preventScroll: true });
   const fb = document.getElementById('fb');
   if (fb && fb.getBoundingClientRect().bottom > innerHeight) fb.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 function nav(a) {
-  const qs = S.quiz.questions;
+  const qs = S.quiz.questions, q = qs[S.cur], isLast = S.cur === qs.length - 1;
   if (a === 'exit') { save(); return go('preface'); }
-  if (a === 'result') return go('result-' + S.quiz.id);
+  if (a === 'finish') return askFinish();
   if (a === 'prev' && S.cur > 0) S.cur--;
-  else if (a === 'next') {
-    const nu = S.finished ? -1 : nextUnanswered(S.cur);
-    S.cur = nu !== -1 && S.cur === qs.length - 1 ? nu : Math.min(S.cur + 1, qs.length - 1);
-  } else if (a === 'skip') { const nu = nextUnanswered(S.cur); if (nu !== -1) S.cur = nu; }
-  else return;
+  else if ((a === 'next' || a === 'skip') && !isLast) {
+    // rời một câu chưa trả lời để đi tiếp = ghi nhận là đã bỏ qua
+    if (!S.answers[q.n]) S.skipped[q.n] = true;
+    S.cur++;
+  } else return;
   save();
   renderQuiz(true);
 }
+function finishNow() {
+  finalize();
+  go('result-' + S.quiz.id);
+}
+function askFinish() {
+  const left = unanswered();
+  if (!left.length) return finishNow();
+  showModal(`
+    <button class="x" data-act="close" aria-label="Đóng">×</button>
+    <h3 id="dlg-t">Còn ${left.length} câu chưa làm</h3>
+    <p>Bạn đã bỏ qua các câu: <b>${left.length > 15 ? left.slice(0, 15).join(', ') + '…' : left.join(', ')}</b>${left.length > 15 ? ` (và ${left.length - 15} câu khác)` : ''}. Bạn có muốn bỏ qua các câu này và hoàn thành bài không? Các câu bỏ qua được tính là không đúng.</p>
+    <div class="acts">
+      <button class="btn" data-act="done">Có, hoàn thành bài</button>
+      <button class="btn primary" data-act="back">Không, cho tôi làm lại câu ${left[0]}</button>
+    </div>`, act => {
+    closeModal();
+    if (act === 'done') finishNow();
+    else if (act === 'back') {
+      S.cur = S.quiz.questions.findIndex(q => q.n === left[0]);
+      save();
+      renderQuiz(true);
+    }
+  }, '[data-act="back"]');
+}
 document.addEventListener('keydown', e => {
-  if (!S || modalRoot.firstElementChild || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!S || S.finished || modalRoot.firstElementChild || e.ctrlKey || e.metaKey || e.altKey) return;
   if (!/^#quiz-/.test(location.hash)) return;
   if (e.target.closest && e.target.closest('input,textarea,summary')) return;
   const q = S.quiz.questions[S.cur], k = e.key.toLowerCase();
@@ -329,10 +357,8 @@ document.addEventListener('keydown', e => {
   else if (q.type === 'tf' && (k === 'd' || k === 'đ')) pick('D');
   else if (q.type === 'tf' && k === 's') pick('S');
   else if (e.key === 'ArrowLeft') nav('prev');
-  else if (e.key === 'ArrowRight') {
-    if (S.finished) { if (S.cur < S.quiz.questions.length - 1) nav('next'); }
-    else nav(S.answers[q.n] ? 'next' : 'skip');
-  } else return;
+  else if (e.key === 'ArrowRight') nav('next');
+  else return;
   e.preventDefault();
 });
 
@@ -352,7 +378,7 @@ function renderResult(qz) {
         <div class="mini">${ringSVG(m.pct, 26, 6)}<span>${Math.round(m.pct)}%</span></div>
         <div>
           <div class="h">Lần ${h.length - i} · ${m.correct}/${m.total} câu đúng</div>
-          <div class="d">${fmtDate(m.at)} · Sai ${m.wrong} · ${fmtDur(m.elapsed)}</div>
+          <div class="d">${fmtDate(m.at)} · Sai ${m.wrong} · Bỏ qua ${m.skipped || 0} · ${fmtDur(m.elapsed)}</div>
           <div class="d">Phần I ${m.parts.I[0]}/${m.parts.I[1]} · Phần II ${m.parts.II[0]}/${m.parts.II[1]} · ${Object.entries(m.chapters).map(([ch, v]) => `Ch. ${ch} ${v[0]}/${v[1]}`).join(' · ')}</div>
         </div>
         ${i === 0 ? '<span class="badge">Mới nhất</span>' : ICON_LOCK}
@@ -365,7 +391,7 @@ function renderResult(qz) {
           ${ringSVG(0, 96, 14)}
           <div class="in"><div class="pct">${fmtPct(L.pct)}</div><div class="sub">${L.correct}/${L.total} câu đúng</div></div>
         </div>
-        <p class="muted" style="margin:0">Sai ${L.wrong} câu · thời gian làm ${fmtDur(L.elapsed)}</p>
+        <p class="muted" style="margin:0">Sai ${L.wrong} câu · bỏ qua ${L.skipped || 0} câu · thời gian làm ${fmtDur(L.elapsed)}</p>
         <div class="brk">
           ${row('Phần I', L.parts.I)}${row('Phần II', L.parts.II)}${Object.entries(L.chapters).map(([ch, v]) => row('Chương ' + ch, v)).join('')}
         </div>
