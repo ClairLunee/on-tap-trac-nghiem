@@ -37,7 +37,9 @@ function fracs(s, depth = 0) {
 }
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function md(text) {
-  return text.split(/(\$[^$]+\$)/g).map(p => {
+  return text.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g).map(p => {
+    if (p.length > 4 && p.startsWith('$$') && p.endsWith('$$'))
+      return `<span class="m d">${esc(fracs(p.slice(2, -2)))}</span>`;
     if (p.length > 1 && p[0] === '$' && p[p.length - 1] === '$')
       return `<span class="m">${esc(fracs(p.slice(1, -1)))}</span>`;
     return esc(p)
@@ -46,19 +48,29 @@ function md(text) {
       .replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, '$1<em>$2</em>');
   }).join('').trim();
 }
-// Nhiều dòng markdown -> các đoạn <p> và danh sách <ul>
+// Nhiều dòng markdown -> các đoạn <p>, danh sách <ul> và bảng
 function blocks(lines) {
-  let html = '', list = false;
+  let html = '', list = false, table = null;
+  const flushTable = () => {
+    if (!table) return;
+    const rows = table.filter(r => !/^\|?\s*:?-{3,}/.test(r)).map(r => r.replace(/^\||\|$/g, '').split('|').map(c => md(c.trim())));
+    html += '<div class="tbl"><table>' + rows.map((r, k) => '<tr>' + r.map(c => k ? `<td>${c}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('') + '</table></div>';
+    table = null;
+  };
   for (const raw of lines) {
     const l = raw.trim();
+    if (l.startsWith('|')) { if (list) { html += '</ul>'; list = false; } (table = table || []).push(l); continue; }
+    flushTable();
     if (!l) continue;
     const li = /^[-*]\s+(.*)$/.exec(l);
     if (li) { if (!list) { html += '<ul>'; list = true; } html += `<li>${md(li[1])}</li>`; continue; }
     if (list) { html += '</ul>'; list = false; }
     html += `<p>${md(l)}</p>`;
   }
+  flushTable();
   return html + (list ? '</ul>' : '');
 }
+window.TNmd = { md, blocks, fracs };
 const TF_KEY = { 'ĐÚNG': 'D', 'Đ': 'D', 'SAI': 'S', 'S': 'S', 'KXĐ': 'K' };
 const TF2 = [['D', 'Đúng'], ['S', 'Sai']];
 const TF3 = [['D', 'Đúng'], ['S', 'Sai'], ['K', 'Không xác định']];
