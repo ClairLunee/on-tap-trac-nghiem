@@ -35,7 +35,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 function typeset(root) {
   if (!window.katex) return;
   root.querySelectorAll('.m:not([data-k])').forEach(el => {
-    try { katex.render(el.textContent, el, { throwOnError: false, strict: 'ignore' }); } catch (e) {}
+    try { katex.render(el.textContent, el, { throwOnError: false, strict: 'ignore', displayMode: el.classList.contains('d') }); } catch (e) {}
     el.dataset.k = '1';
   });
 }
@@ -60,39 +60,43 @@ function ringSVG(p, r, w) {
 /* ========== Phiên làm bài ========== */
 let S = null; // { quiz, answers, cur, startedAt, elapsed, tick, finished, milestone }
 function newSession(quiz) {
-  S = { quiz, answers: {}, skipped: {}, cur: 0, startedAt: Date.now(), elapsed: 0, tick: Date.now(), finished: false };
+  S = { quiz, answers: {}, skipped: {}, drafts: {}, cur: 0, startedAt: Date.now(), elapsed: 0, tick: Date.now(), finished: false };
   save();
 }
 function loadSession(quiz) {
   const p = store.get(kProg(quiz.id));
   if (!p) return false;
-  S = { quiz, answers: p.answers || {}, skipped: p.skipped || {}, cur: p.cur || 0, startedAt: p.startedAt, elapsed: p.elapsed || 0, tick: Date.now(), finished: false };
+  S = { quiz, answers: p.answers || {}, skipped: p.skipped || {}, drafts: p.drafts || {}, cur: p.cur || 0, startedAt: p.startedAt, elapsed: p.elapsed || 0, tick: Date.now(), finished: false };
   return true;
 }
 function save() {
   if (!S || S.finished) return;
   const now = Date.now();
   S.elapsed += now - S.tick; S.tick = now;
-  store.set(kProg(S.quiz.id), { answers: S.answers, skipped: S.skipped, cur: S.cur, startedAt: S.startedAt, elapsed: S.elapsed });
+  store.set(kProg(S.quiz.id), { answers: S.answers, skipped: S.skipped, drafts: S.drafts, cur: S.cur, startedAt: S.startedAt, elapsed: S.elapsed });
 }
+// Mỗi câu trắc nghiệm là 1 ý; bài điền số có nhiều ý (mỗi ô đáp số là 1 ý)
+const qItems = q => q.type === 'num' ? q.items.length : 1;
+const qOk = (q, a) => !a ? 0 : q.type === 'num' ? q.items.filter(it => a.ok && a.ok[it.key]).length : (a === q.answer ? 1 : 0);
 function counts(quiz, answers, skipped = {}) {
-  let done = 0, ok = 0, skip = 0;
+  let done = 0, ok = 0, skip = 0, items = 0, doneItems = 0;
   for (const q of quiz.questions) {
-    if (answers[q.n]) { done++; if (answers[q.n] === q.answer) ok++; }
+    const n = qItems(q); items += n;
+    if (answers[q.n]) { done++; doneItems += n; ok += qOk(q, answers[q.n]); }
     else if (skipped[q.n]) skip++;
   }
-  return { total: quiz.questions.length, done, left: quiz.questions.length - done, ok, bad: done - ok, skip };
+  return { total: quiz.questions.length, done, left: quiz.questions.length - done, ok, bad: doneItems - ok, skip, items, leftItems: items - doneItems };
 }
 // Các câu chưa trả lời, theo thứ tự số câu tăng dần
 const unanswered = () => S.quiz.questions.filter(q => !S.answers[q.n]).map(q => q.n).sort((a, b) => a - b);
 function finalize() {
   save();
   const qz = S.quiz, c = counts(qz, S.answers);
-  const grp = f => { let ok = 0, n = 0; for (const q of qz.questions) if (f(q)) { n++; if (S.answers[q.n] === q.answer) ok++; } return [ok, n]; };
+  const grp = f => { let ok = 0, n = 0; for (const q of qz.questions) if (f(q)) { n += qItems(q); ok += qOk(q, S.answers[q.n]); } return [ok, n]; };
   const m = {
-    id: Date.now(), at: new Date().toISOString(), total: c.total, correct: c.ok, wrong: c.bad, skipped: c.left,
-    pct: pct(c.ok, c.total), elapsed: S.elapsed,
-    parts: { I: grp(q => q.part === 'I'), II: grp(q => q.part === 'II') },
+    id: Date.now(), at: new Date().toISOString(), total: c.items, correct: c.ok, wrong: c.bad, skipped: c.leftItems,
+    pct: pct(c.ok, c.items), elapsed: S.elapsed, unit: qz.type === 'num' ? 'ý' : 'câu',
+    parts: Object.fromEntries([...new Set(qz.questions.map(q => q.part))].filter(Boolean).map(p => [p, grp(q => q.part === p)])),
     chapters: Object.fromEntries([...new Set(qz.questions.map(q => q.chapter))].filter(Boolean).map(ch => [ch, grp(q => q.chapter === ch)])),
   };
   addMilestone(qz.id, m);
@@ -144,7 +148,7 @@ function renderPreface() {
       return `<div>
         <button class="card" data-open="${esc(q.id)}">
           <div class="t">${esc(q.title)}</div>
-          <div class="s">${q.questions.length} câu · ${esc(q.meta || '')}</div>
+          <div class="s">${q.questions.length} ${q.type === 'num' ? 'bài' : 'câu'} · ${esc(q.meta || '')}</div>
           <div class="st">${st}${tries}</div>
         </button>
         ${h.length ? `<button class="hist-link" data-hist="${esc(q.id)}">Xem các cột mốc</button>` : ''}
@@ -177,7 +181,7 @@ function openQuiz(id) {
   showModal(`
     <button class="x" data-act="close" aria-label="Đóng">×</button>
     <h3 id="dlg-t">Bạn đang làm dở bài trắc nghiệm</h3>
-    <p>Bộ đề <b>${esc(qz.title)}</b> đã làm ${done}/${qz.questions.length} câu. Bạn có muốn tiếp tục không?</p>
+    <p>Bộ đề <b>${esc(qz.title)}</b> đã làm ${done}/${qz.questions.length} ${qz.type === 'num' ? 'bài' : 'câu'}. Bạn có muốn tiếp tục không?</p>
     <div class="acts">
       <button class="btn" data-act="drop">Bỏ</button>
       <button class="btn primary" data-act="go">Tiếp tục</button>
@@ -214,14 +218,121 @@ function closeModal() {
   if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
 }
 
+
+/* ========== Bài điền đáp số ========== */
+const LEGEND = '<div class="lg">' + [['#0000bf', 'Đẳng áp'], ['#bf0000', 'Đẳng tích'], ['#008000', 'Đẳng nhiệt'], ['#d96c00', 'Đoạn nhiệt'], ['#000', 'Quá trình khác']]
+  .map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('') + '</div>';
+const fmtN = x => { if (!isFinite(x)) return '–'; const s = String(+x.toPrecision(4)); return s.includes('e') ? x.toExponential(3) : s; };
+const pow10 = e => `× 10<sup>${e}</sup>`;
+function fmtAns(it) {
+  if (it.mode === 'sci' || it.mode === 'sciboth') return `${fmtN(it.value / 10 ** it.exp)} ${pow10(it.exp)}`;
+  return fmtN(it.value);
+}
+function fmtRange(it) {
+  if (it.mode === 'sci' || it.mode === 'sciboth') return `${fmtN(it.lo / 10 ** it.exp)} đến ${fmtN(it.hi / 10 ** it.exp)} (${pow10(it.exp)})`;
+  return `${fmtN(it.lo)} đến ${fmtN(it.hi)}`;
+}
+function numItem(q, it, a) {
+  const done = !!a, d = (S.drafts[q.n] || {})[it.key] || {}, v = done ? (a.v[it.key] || {}) : d;
+  const ok = done && a.ok[it.key];
+  const box = (f, cls) => done ? `<span class="nv ${cls}">${esc(v[f] || '')}</span>` : `<span class="nbw"><input class="nb ${cls}" data-k="${it.key}" data-f="${f}" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="${esc(v[f] || '')}" aria-label="${f === 'm' ? 'Số mũ' : 'Giá trị'}"><button type="button" class="sgn" data-k="${it.key}" data-f="${f}" aria-label="Đổi dấu">±</button></span>`;
+  let field = box('n', '');
+  if (it.mode === 'sci') field += `<span class="x10">${pow10(it.exp)}</span>`;
+  if (it.mode === 'sciboth') field += `<span class="x10">× 10<sup>${box('m', 'exp')}</sup></span>`;
+  const hint = it.mode === 'int' ? '<span class="nh">số nguyên</span>' : '';
+  return `<div class="ni${done ? (ok ? ' right' : ' wrong') : ''}">
+    <div class="nl">${it.label} ${hint}</div>
+    <div class="nf"><span class="eq">=</span>${field}<span class="unit">${it.unit || '<i class="nu">(không có đơn vị)</i>'}</span>${done ? (ok ? ICON_OK : ICON_BAD) : ''}</div>
+    ${done ? `<div class="nans">Đáp số: ${fmtAns(it)} ${it.unit}${it.mode === 'int' ? '' : ` · chấp nhận từ ${fmtRange(it)}`}</div>` : ''}
+  </div>`;
+}
+function numBody(q, a) {
+  if (!q._svg) q._svg = q.figs.map(f => ({ svg: window.TNTex.tikz(f.tikz), mh: f.mh }));
+  const items = p => q.items.filter(it => it.part === p).map(it => numItem(q, it, a)).join('');
+  const figs = q._svg.map(f => `<figure class="nfig">${f.svg}${f.mh ? '<figcaption>Hình minh họa thêm, tượng trưng.</figcaption>' : ''}${LEGEND}</figure>`).join('');
+  const parts = q.parts.map(p => {
+    const its = items(p.label);
+    return `<div class="npart"><div class="pt"><b>${p.label})</b><div>${p.html}${its ? '' : '<p class="nograde">Ý này không chấm điểm.</p>'}</div></div>${its}</div>`;
+  }).join('');
+  return `<div class="nstem"><div class="pt"><b>Bài ${esc(q.id)}.</b><div>${q.intro}</div></div></div>
+    ${figs}
+    ${q.notes.map(n => `<p class="nnote">${n}</p>`).join('')}
+    ${items('')}${parts}
+    ${a ? '' : `<div class="chk"><button class="btn primary" data-nav="check" hidden>Kiểm tra</button><span class="hint">Điền đủ các ô để hiện nút Kiểm tra.</span></div>`}`;
+}
+const numOk = (s, exp) => s != null && (exp ? /^-?\d+$/.test(s) : /^-?(\d+\.?\d*|\.\d+)$/.test(s));
+function numFilled(q) {
+  const d = S.drafts[q.n] || {};
+  return q.items.every(it => { const v = d[it.key] || {}; return numOk(v.n) && (it.mode !== 'sciboth' || numOk(v.m, true)); });
+}
+function cleanNum(s, exp) {
+  s = s.replace(/,/g, '.').replace(/[^0-9.\-]/g, '');
+  const neg = s.startsWith('-'); s = s.replace(/-/g, '');
+  if (exp) s = s.replace(/\./g, '');
+  const k = s.indexOf('.');
+  if (k >= 0) s = s.slice(0, k + 1) + s.slice(k + 1).replace(/\./g, '').slice(0, 5);
+  return (neg ? '-' : '') + s;
+}
+function bindNum(q) {
+  const upd = () => {
+    const f = numFilled(q), b = app.querySelector('[data-nav="check"]'), h = app.querySelector('.chk .hint');
+    if (b) b.hidden = !f; if (h) h.hidden = f;
+  };
+  const put = el => {
+    const d = S.drafts[q.n] = S.drafts[q.n] || {}, k = el.dataset.k;
+    (d[k] = d[k] || {})[el.dataset.f] = el.value;
+    save(); upd();
+  };
+  app.querySelectorAll('input.nb').forEach(el => {
+    el.addEventListener('input', () => {
+      const c = cleanNum(el.value, el.dataset.f === 'm');
+      if (c !== el.value) el.value = c;
+      put(el);
+    });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' && numFilled(q)) { e.preventDefault(); checkNum(); } });
+  });
+  app.querySelectorAll('button.sgn').forEach(b => b.addEventListener('click', () => {
+    const el = app.querySelector(`input.nb[data-k="${b.dataset.k}"][data-f="${b.dataset.f}"]`);
+    el.value = el.value.startsWith('-') ? el.value.slice(1) : '-' + el.value;
+    put(el); el.focus();
+  }));
+  upd();
+}
+function checkNum() {
+  const q = S.quiz.questions[S.cur];
+  if (q.type !== 'num' || S.answers[q.n] || !numFilled(q)) return;
+  const d = S.drafts[q.n] || {}, a = { v: {}, ok: {} };
+  for (const it of q.items) {
+    const v = d[it.key] || {}, n = parseFloat(v.n);
+    let ok;
+    if (it.mode === 'int') ok = Number.isInteger(n) && n === it.value;
+    else {
+      const val = it.mode === 'sciboth' ? n * 10 ** parseInt(v.m, 10) : it.mode === 'sci' ? n * 10 ** it.exp : n;
+      const eps = 1e-9 * Math.max(1, Math.abs(it.lo), Math.abs(it.hi));
+      ok = val >= it.lo - eps && val <= it.hi + eps;
+    }
+    a.v[it.key] = { n: v.n, m: v.m }; a.ok[it.key] = !!ok;
+  }
+  S.answers[q.n] = a;
+  delete S.skipped[q.n];
+  save();
+  renderQuiz(false);
+  const nb = app.querySelector('.acts-row .btn.primary') || app.querySelector('.side.next:not(:disabled)');
+  if (nb) nb.focus({ preventScroll: true });
+  const fb = document.getElementById('fb');
+  if (fb && fb.getBoundingClientRect().top > innerHeight) fb.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
 /* ========== Trang làm bài ========== */
 function renderQuiz(scrollTop) {
   const qz = S.quiz, q = qz.questions[S.cur], c = counts(qz, S.answers, S.skipped);
   const ans = S.answers[q.n], answered = !!ans, isOk = ans === q.answer;
-  document.title = `Câu ${q.n} · ${qz.title}`;
+  const NUM = q.type === 'num';
+  document.title = `${q.label || 'Câu ' + q.n} · ${qz.title}`;
 
   let body;
-  if (q.type === 'mc') {
+  if (NUM) body = numBody(q, ans);
+  else if (q.type === 'mc') {
     body = `<div class="opts" role="group" aria-label="Các phương án">` + q.options.map(o => {
       let cls = '', ic = '<span></span>';
       if (answered) {
@@ -244,7 +355,11 @@ function renderQuiz(scrollTop) {
   }
 
   let fb = '';
-  if (answered) {
+  if (answered && NUM) {
+    const ok = qOk(q, ans), all = q.items.length;
+    fb = `<p class="verdict ${ok === all ? 'ok' : 'bad'}">${ok === all ? 'Chính xác cả ' + all + ' ý.' : `Đúng ${ok}/${all} ý.`}</p>`
+      + (q.explain ? `<details class="exp" ${ok === all ? '' : 'open'}><summary><span>Lời giải</span></summary><div class="body">${q.explain}</div></details>` : '');
+  } else if (answered) {
     const label = q.type === 'mc' ? q.answer : ((q.choices || TF_CHOICES).find(c => c[0] === q.answer) || [, q.answer])[1];
     const verdict = isOk
       ? `<p class="verdict ok">Chính xác.</p>`
@@ -264,42 +379,44 @@ function renderQuiz(scrollTop) {
   const last = qz.questions.length - 1, isLast = S.cur === last;
   const lastDone = !!S.answers[qz.questions[last].n];
   const acts = [];
-  if (!answered && !isLast) acts.push(`<button class="btn" data-nav="skip">Bỏ qua câu này</button>`);
+  if (!answered && !isLast) acts.push(`<button class="btn" data-nav="skip">Bỏ qua ${NUM ? 'bài' : 'câu'} này</button>`);
   if (lastDone) acts.push(`<button class="btn primary" data-nav="finish">Hoàn thành</button>`);
   const side = `
-    <button class="side prev" data-nav="prev" ${S.cur === 0 ? 'disabled' : ''} aria-label="Câu trước"><span class="ar">←</span><span>Câu trước</span></button>
-    <button class="side next" data-nav="next" ${isLast ? 'disabled' : ''} aria-label="Câu sau"><span class="ar">→</span><span>Câu sau</span></button>`;
+    <button class="side prev" data-nav="prev" ${S.cur === 0 ? 'disabled' : ''} aria-label="${NUM ? 'Bài' : 'Câu'} trước"><span class="ar">←</span><span>${NUM ? 'Bài' : 'Câu'} trước</span></button>
+    <button class="side next" data-nav="next" ${isLast ? 'disabled' : ''} aria-label="${NUM ? 'Bài' : 'Câu'} sau"><span class="ar">→</span><span>${NUM ? 'Bài' : 'Câu'} sau</span></button>`;
 
-  const w = n => (n / c.total * 100).toFixed(3) + '%';
+  const w = n => (n / c.items * 100).toFixed(3) + '%';
   app.innerHTML = `
   <div class="bar"><div class="wrap">
     <div class="row">
       <button class="btn ghost" data-nav="exit" aria-label="Thoát về Preface">× Thoát</button>
       <div class="ttl">${esc(qz.title)}</div>
-      <div class="pos">Câu ${q.n}/${c.total}</div>
+      <div class="pos">${NUM ? `Bài ${esc(q.id)} · ${S.cur + 1}/${c.total}` : `Câu ${q.n}/${c.total}`}</div>
     </div>
     <div class="stats" aria-label="Thống kê">
-      <span>Tổng <b>${c.total}</b></span><span>Đã làm <b>${c.done}</b></span><span>Chưa làm <b>${c.left}</b></span>
-      <span class="sk">Bỏ qua <b>${c.skip}</b></span><span class="ok">Đúng <b>${c.ok}</b></span><span class="bad">Sai <b>${c.bad}</b></span>
+      <span>Tổng <b>${c.total}</b>${NUM ? ' bài' : ''}</span><span>Đã làm <b>${c.done}</b></span><span>Chưa làm <b>${c.left}</b></span>
+      <span class="sk">Bỏ qua <b>${c.skip}</b></span><span class="ok">Đúng <b>${c.ok}</b>${NUM ? ' ý' : ''}</span><span class="bad">Sai <b>${c.bad}</b>${NUM ? ' ý' : ''}</span>
     </div>
     <div class="track" aria-hidden="true"><i class="g" style="width:${w(c.ok)}"></i><i class="r" style="width:${w(c.bad)}"></i></div>
   </div></div>
   ${side}
   <div class="wrap quizpage">
     <article class="q">
-      ${S.cur === 0 && qz.convention ? `<p class="conv">Quy ước: ${qz.convention}</p>` : ''}
-      <div class="lab">Phần ${q.part} · ${esc(q.section)}${q.type === 'tf' ? ((q.choices || []).length > 2 ? ' · Xét Đúng, Sai hoặc Không xác định' : ' · Xét Đúng hoặc Sai') : ''}${!answered && S.skipped[q.n] ? ' <span class="sknote">· Đã bỏ qua</span>' : ''}</div>
+      ${NUM && qz.convention ? `<details class="rules conv2" ${S.cur === 0 ? 'open' : ''}><summary>Quy ước, hằng số và cách nhập đáp số</summary><p>${qz.convention}</p></details>`
+        : S.cur === 0 && qz.convention ? `<p class="conv">Quy ước: ${qz.convention}</p>` : ''}
+      <div class="lab">${q.part ? `Phần ${q.part} · ` : ''}${esc(q.section)}${q.type === 'tf' ? ((q.choices || []).length > 2 ? ' · Xét Đúng, Sai hoặc Không xác định' : ' · Xét Đúng hoặc Sai') : ''}${!answered && S.skipped[q.n] ? ' <span class="sknote">· Đã bỏ qua</span>' : ''}</div>
       ${q.type === 'tf' && qz.tfRules ? `<details class="rules" ${firstTf ? 'open' : ''}><summary>Quy ước chọn Đúng / Sai / Không xác định</summary>${qz.tfRules}</details>` : ''}
-      <p class="stem"><b>Câu ${q.n}.</b>${q.stem}</p>
+      ${NUM ? '' : `<p class="stem"><b>Câu ${q.n}.</b>${q.stem}</p>`}
       ${body}
       <div id="fb">${fb}</div>
     </article>
     <div class="acts-row">${acts.join('')}</div>
-    <p class="keys">Phím tắt: ${q.type === 'mc' ? 'A, B, C, D' : 'Đ (phím D), S' + ((q.choices || []).length > 2 ? ', KXĐ (phím K)' : '')} để chọn · ← → để chuyển câu</p>
+    <p class="keys">${NUM ? 'Enter để kiểm tra khi đã điền đủ · ← → để chuyển bài (khi không ở trong ô nhập)' : `Phím tắt: ${q.type === 'mc' ? 'A, B, C, D' : 'Đ (phím D), S' + ((q.choices || []).length > 2 ? ', KXĐ (phím K)' : '')} để chọn · ← → để chuyển câu`}</p>
   </div>`;
   typeset(app);
   app.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => pick(b.dataset.pick)));
   app.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => nav(b.dataset.nav)));
+  if (NUM && !answered) bindNum(q);
   if (scrollTop) window.scrollTo(0, 0);
 }
 function pick(k) {
@@ -318,6 +435,7 @@ function nav(a) {
   const qs = S.quiz.questions, q = qs[S.cur], isLast = S.cur === qs.length - 1;
   if (a === 'exit') { save(); return go('preface'); }
   if (a === 'finish') return askFinish();
+  if (a === 'check') return checkNum();
   if (a === 'prev' && S.cur > 0) S.cur--;
   else if ((a === 'next' || a === 'skip') && !isLast) {
     // rời một câu chưa trả lời để đi tiếp = ghi nhận là đã bỏ qua
@@ -334,13 +452,16 @@ function finishNow() {
 function askFinish() {
   const left = unanswered();
   if (!left.length) return finishNow();
+  const W = S.quiz.type === 'num' ? 'bài' : 'câu';
+  const lab = n => { const q = S.quiz.questions.find(x => x.n === n); return q && q.id ? q.id : n; };
+  const shown = left.map(lab);
   showModal(`
     <button class="x" data-act="close" aria-label="Đóng">×</button>
-    <h3 id="dlg-t">Còn ${left.length} câu chưa làm</h3>
-    <p>Bạn đã bỏ qua các câu: <b>${left.length > 15 ? left.slice(0, 15).join(', ') + '…' : left.join(', ')}</b>${left.length > 15 ? ` (và ${left.length - 15} câu khác)` : ''}. Bạn có muốn bỏ qua các câu này và hoàn thành bài không? Các câu bỏ qua được tính là không đúng.</p>
+    <h3 id="dlg-t">Còn ${left.length} ${W} chưa làm</h3>
+    <p>Bạn đã bỏ qua các ${W}: <b>${shown.length > 15 ? shown.slice(0, 15).join(', ') + '…' : shown.join(', ')}</b>${shown.length > 15 ? ` (và ${shown.length - 15} ${W} khác)` : ''}. Bạn có muốn bỏ qua các ${W} này và hoàn thành bài không? Các ${W} bỏ qua được tính là không đúng.</p>
     <div class="acts">
       <button class="btn" data-act="done">Có, hoàn thành bài</button>
-      <button class="btn primary" data-act="back">Không, cho tôi làm lại câu ${left[0]}</button>
+      <button class="btn primary" data-act="back">Không, cho tôi làm lại ${W} ${shown[0]}</button>
     </div>`, act => {
     closeModal();
     if (act === 'done') finishNow();
@@ -377,13 +498,14 @@ function renderResult(qz) {
   } else {
     const L = h[0];
     const row = (name, [ok, n]) => `<div class="row"><span>${name}</span><span class="meter"><i style="width:${pct(ok, n)}%"></i></span><span class="v">${ok}/${n}</span></div>`;
+    const U = L.unit || 'câu';
     const list = h.map((m, i) => `
       <div class="ms ${i === 0 ? 'new' : ''}">
         <div class="mini">${ringSVG(m.pct, 26, 6)}<span>${Math.round(m.pct)}%</span></div>
         <div>
-          <div class="h">Lần ${h.length - i} · ${m.correct}/${m.total} câu đúng</div>
+          <div class="h">Lần ${h.length - i} · ${m.correct}/${m.total} ${m.unit || 'câu'} đúng</div>
           <div class="d">${fmtDate(m.at)} · Sai ${m.wrong} · Bỏ qua ${m.skipped || 0} · ${fmtDur(m.elapsed)}</div>
-          <div class="d">${[`Phần I ${m.parts.I[0]}/${m.parts.I[1]}`, `Phần II ${m.parts.II[0]}/${m.parts.II[1]}`, ...Object.entries(m.chapters).map(([ch, v]) => `Ch. ${ch} ${v[0]}/${v[1]}`)].join(' · ')}</div>
+          <div class="d">${[...Object.entries(m.parts).map(([p, v]) => `Phần ${p} ${v[0]}/${v[1]}`), ...Object.entries(m.chapters).map(([ch, v]) => `Ch. ${ch} ${v[0]}/${v[1]}`)].join(' · ')}</div>
         </div>
         ${i === 0 ? '<span class="badge">Mới nhất</span>' : ICON_LOCK}
       </div>`).join('');
@@ -393,11 +515,11 @@ function renderResult(qz) {
         <p class="when">${esc(qz.title)} · lần ${h.length} · ${fmtDate(L.at)}</p>
         <div class="ring" role="img" aria-label="Đúng ${fmtPct(L.pct)}">
           ${ringSVG(0, 96, 14)}
-          <div class="in"><div class="pct">${fmtPct(L.pct)}</div><div class="sub">${L.correct}/${L.total} câu đúng</div></div>
+          <div class="in"><div class="pct">${fmtPct(L.pct)}</div><div class="sub">${L.correct}/${L.total} ${U} đúng</div></div>
         </div>
-        <p class="muted" style="margin:0">Sai ${L.wrong} câu · bỏ qua ${L.skipped || 0} câu · thời gian làm ${fmtDur(L.elapsed)}</p>
+        <p class="muted" style="margin:0">Sai ${L.wrong} ${U} · bỏ qua ${L.skipped || 0} ${U} · thời gian làm ${fmtDur(L.elapsed)}</p>
         <div class="brk">
-          ${row('Phần I', L.parts.I)}${row('Phần II', L.parts.II)}${Object.entries(L.chapters).map(([ch, v]) => row('Chương ' + ch, v)).join('')}
+          ${Object.entries(L.parts).map(([p, v]) => row('Phần ' + p, v)).join('')}${Object.entries(L.chapters).map(([ch, v]) => row('Chương ' + ch, v)).join('')}
         </div>
         <div class="acts">
           <button class="btn" data-a="home">Về Preface</button>
@@ -428,8 +550,9 @@ function renderResult(qz) {
 app.innerHTML = '<div class="wrap"><p class="front muted">Đang tải bộ đề…</p></div>';
 const getText = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status + ' ' + u); return r.text(); });
 Promise.all((window.TN_SOURCES || []).map(s =>
-  Promise.all([getText(s.de), getText(s.da)])
-    .then(([de, da]) => window.TNParse(s, de, da))
+  (s.type === 'num'
+    ? Promise.all([getText(s.de), getText(s.dapso), getText(s.loigiai)]).then(([de, ds, lg]) => window.TNParseNum(s, de, ds, lg))
+    : Promise.all([getText(s.de), getText(s.da)]).then(([de, da]) => window.TNParse(s, de, da)))
     .catch(e => { console.error(e); LOAD_ERR.push(s.de.split('/').pop()); return null; })
 )).then(list => { QUIZZES = list.filter(Boolean); READY = true; route(); });
 }
