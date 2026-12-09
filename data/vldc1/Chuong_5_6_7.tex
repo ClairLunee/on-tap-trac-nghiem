@@ -1,0 +1,1144 @@
+% =====================================================================
+%  BÀI TẬP NHIỆT HỌC — CHƯƠNG 5, 6, 7 (chỉ đề, không có đáp số)
+%  Biên dịch bằng XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX)
+% =====================================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}            % dấu phẩy thập phân: $19,5$
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,calc}
+\usepackage{titlesec}
+\titleformat{\section}{\centering\large\bfseries}{}{0pt}{}
+
+\setlength{\parindent}{0pt}
+\linespread{1.15}
+
+% ---------- Bật/tắt các hình minh họa thêm (không có trong đề gốc) ----------
+\newif\ifminhhoa
+\minhhoatrue      % đổi thành \minhhoafalse để ẩn các hình minh họa thêm
+
+% ---------- Lệnh trình bày ----------
+\newcommand{\cau}[1]{\par\medskip\noindent\textbf{#1.}~}
+\newenvironment{ycau}%
+  {\begin{enumerate}[label=\alph*),leftmargin=2.2em,itemsep=0pt,topsep=1pt,parsep=1pt]}%
+  {\end{enumerate}}
+\newcommand{\oC}{\ensuremath{\,^{\circ}\mathrm{C}}}
+
+% Đề bên trái, hình bên phải
+\newcommand{\canhhinh}[3][0.6]{%
+  \par\noindent
+  \begin{minipage}[c]{#1\linewidth}#2\end{minipage}\hfill
+  \begin{minipage}[c]{\dimexpr\linewidth-#1\linewidth-1em\relax}\centering#3\end{minipage}%
+  \par\medskip}
+% Như trên nhưng hình là minh họa thêm (ẩn được bằng \minhhoafalse)
+\newcommand{\canhhinhmh}[2]{%
+  \ifminhhoa
+    \canhhinh{#1}{#2\\[2pt]{\footnotesize\itshape (hình minh họa thêm, tượng trưng)}}%
+  \else
+    #1\par
+  \fi}
+
+% ---------- Kiểu nét TikZ ----------
+\tikzset{
+  >={Stealth[length=2mm]},
+  truc/.style={->,thick},
+  muiten/.style={postaction={decorate},
+    decoration={markings,mark=at position #1 with {\arrow{Stealth[length=2.6mm,width=2mm]}}}},
+  muiten/.default=0.55,
+  dap/.style={very thick,blue!75!black,muiten=#1},     dap/.default=0.55,
+  dtich/.style={very thick,red!75!black,muiten=#1},    dtich/.default=0.55,
+  dnhiet/.style={very thick,green!50!black,muiten=#1}, dnhiet/.default=0.55,
+  doan/.style={very thick,orange!85!black,muiten=#1},  doan/.default=0.55,
+  thuong/.style={very thick,black,muiten=#1},          thuong/.default=0.55,
+  phu/.style={dashed,gray!70!black,thin},
+  diem/.style={circle,fill=black,inner sep=1.2pt},
+  every picture/.append style={font=\small},
+}
+% Hệ trục: \hetruc{xmax}{ymax}{nhãn trục ngang}{nhãn trục đứng}
+\newcommand{\hetruc}[4]{%
+  \draw[truc] (0,0)--(#1,0) node[right] {#3};
+  \draw[truc] (0,0)--(0,#2) node[above] {#4};
+  \node[below left] at (0,0) {$O$};}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries BÀI TẬP NHIỆT HỌC}\\[2pt]
+  {\large Chương 5 -- Chương 6 -- Chương 7}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[dap]    (0,0)--(1,0) node[right,black] {Đẳng áp};
+  \draw[dtich]  (3,0)--(4,0) node[right,black] {Đẳng tích};
+  \draw[dnhiet] (6.2,0)--(7.2,0) node[right,black] {Đẳng nhiệt};
+  \draw[doan]   (9.6,0)--(10.6,0) node[right,black] {Đoạn nhiệt};
+  \draw[thuong] (13,0)--(14,0) node[right,black] {Quá trình khác};
+\end{tikzpicture}\\[2pt]
+{\footnotesize\itshape Các đồ thị được vẽ tượng trưng (không theo tỉ lệ), màu nét cho biết loại quá trình.}
+\end{center}
+
+% =====================================================================
+\section*{CHƯƠNG 5}
+% =====================================================================
+
+\cau{5.1} Có 10 g khí ôxi ở áp suất 3 atm. Sau khi hơ nóng đẳng áp khối khí chiếm thể tích 10~$\ell$. Tìm nhiệt độ sau khi hơ nóng. Coi khối khí ôxi là lý tưởng.
+
+\cau{5.2} Một khối khí ôxi có áp suất 10 atm và nhiệt độ 19,5\oC.
+\begin{ycau}
+  \item Tính khối lượng riêng của khối khí.
+  \item Hơ nóng đẳng tích khối khí đó đến nhiệt độ 100\oC. Tính áp suất của khối khí sau khi hơ nóng.
+\end{ycau}
+
+\cau{5.3} Bình A có dung tích $V_1 = 3~\ell$ chứa một chất khí có áp suất $P_1 = 2$ atm. Bình B có dung tích $V_2 = 4~\ell$ chứa một chất khí có áp suất $P_2 = 1$ atm. Nối hai bình lại với nhau bằng một ống dẫn nhỏ. Biết rằng nhiệt độ hai bình như nhau và không xảy ra phản ứng hóa học. Hãy tính áp suất của hỗn hợp khí.
+
+\cau{5.4} Một bình thể tích 10 lít chứa khí hidro ở nhiệt độ 7\oC, áp suất trong bình là 50 atm. Khi nung nóng bình thì một phần khí bị thoát ra ngoài, phần khí còn lại có nhiệt độ 17\oC{} và áp suất như cũ. Tìm khối lượng khí hidro thoát ra.
+
+\cau{5.5} Một bình chứa khí nén ở nhiệt độ 27\oC, áp suất trong bình là 40 atm. Tìm nhiệt độ của khối khí sau khi đã có một nửa lượng khí thoát ra khỏi bình và áp suất hạ xuống 19 atm.
+
+\cau{5.6} Có hai bình cầu được nối với nhau bằng một ống có khóa, đựng cùng một chất khí. Áp suất ở bình thứ nhất là $2\cdot10^{5}$ N/m$^2$, ở bình thứ hai là $10^{6}$ N/m$^2$. Mở khóa nhẹ nhàng để hai bình thông với nhau sao cho nhiệt độ khí vẫn không đổi. Khi đã cân bằng, áp suất ở hai bình là $4\cdot10^{5}$ N/m$^2$. Tìm thể tích của bình cầu thứ hai nếu biết thể tích của bình cầu thứ nhất là 15 dm$^3$.
+
+\cau{5.7} Một bóng đèn dây tóc chứa khí trơ ở 17\oC{} và dưới áp suất 1,3 atm. Khi đèn cháy sáng, áp suất khí trong đèn là 2,3 atm. Coi thể tích đèn là không đổi. Tính nhiệt độ trong đèn khi cháy sáng.
+
+\cau{5.8} Có hai bình cầu đựng cùng 1 khối khí, được nối với nhau bằng 1 ống có khoá. Áp suất ở bình I là $2\cdot10^{5}$ Pa, bình II là $10^{6}$ Pa. Mở khoá nhẹ nhàng để 2 bình thông nhau sao cho nhiệt độ không đổi. Khi đã cân bằng, áp suất ở hai bình là $4\cdot10^{5}$ Pa. Tìm thể tích của bình II, biết thể tích bình I là 15 lít.
+
+\cau{5.9} Một bình kín chứa 14,0 g khí nitơ ở áp suất 1,0 atm và nhiệt độ 27\oC. Sau khi hơ nóng, áp suất trong bình lên đến 5,0 atm. Hỏi:
+\begin{ycau}
+  \item Nhiệt độ khối khí sau khi hơ nóng.
+  \item Thể tích bình.
+  \item Độ tăng nội năng.
+\end{ycau}
+
+\cau{5.10} Có 40 g khí ôxy chiếm thể tích 3 lít ở nhiệt độ $T = 292,5$ K.
+\begin{ycau}
+  \item Tính áp suất của khối khí ôxy.
+  \item Cho khối khí nở đẳng áp đến thể tích 4 lít. Hỏi nhiệt độ của khối khí sau khi dãn nở là bao nhiêu?
+\end{ycau}
+
+\cau{5.11} Có 10,0 g khí hydrô ở áp suất 8,2 atm đựng trong bình kín (dãn nở kém) ở nhiệt độ $T = 390$ K.
+\begin{ycau}
+  \item Tính thể tích của bình.
+  \item Hơ nóng khối khí trong bình đến khi nhiệt độ của nó đạt 425 K. Tính áp suất của khối khí ở nhiệt độ này.
+\end{ycau}
+
+\cau{5.12} Có 10 kg khí đựng trong một bình, ở áp suất $10^{7}$ N/m$^2$. Người ta lấy ở bình ra một lượng khí cho tới khi áp suất của khí còn lại trong bình bằng $2,5\cdot10^{6}$ N/m$^2$. Coi nhiệt độ của khối khí không đổi. Tìm khối lượng khí đã lấy ra.
+
+\cau{5.13} Một bình chứa khí nén ở nhiệt độ 27\oC, áp suất 40 at. Tìm nhiệt độ của khối khí sau khi đã có một nửa lượng khí thoát ra khỏi bình và áp suất hạ xuống 19 at.
+
+\cau{5.14} Một bình có thể tích $V = 30,0$ lít chứa chất khí lý tưởng ở áp suất 1,0 atm. Sau khi một phần khí đã được lấy khỏi bình, áp suất của bình giảm đi một lượng $\Delta p = 0,78$ atm, nhiệt độ vẫn không đổi. Tìm khối lượng của khí bị lấy đi. Cho biết khối lượng riêng của khí trước khi lấy khí ra là 3,0 g/l.
+
+\cau{5.15} Một khinh khí cầu có thể tích $V$. Người ta bơm vào nó khí hydrô ở 20\oC{} dưới áp suất 750 mmHg. Nếu mỗi giây bơm vào khí cầu được 25 g, hỏi thể tích $V$ của khinh khí cầu sau thời gian bơm 2 giờ 45 phút là bao nhiêu?
+
+\cau{5.16} Trong một bình kín có 20 g khí nitơ và 32 g khí oxy. Tìm độ biến thiên nội năng của hỗn hợp khí đó khi làm lạnh nó xuống 28 độ.
+
+\cau{5.17} Trong bình thể tích 2 lít chứa 10 g khí oxy ở áp suất 680 mmHg. Tìm: số phân tử khí chứa trong bình, khối lượng riêng của khối khí và nhiệt độ của khối khí.
+
+\cau{5.18} Khối lượng riêng của không khí trong phòng (ở 27\oC) lớn hơn khối lượng riêng của không khí ngoài sân nắng (42\oC) bao nhiêu lần? Biết áp suất không khí trong và ngoài phòng là như nhau.
+
+\cau{5.19} 12,0 g khí chiếm thể tích 4,0 lít ở 7\oC. Sau khi đun nóng đẳng áp, khối lượng riêng của khí là 1,2 g/l. Tìm nhiệt độ của khí sau khi nung?
+
+\cau{5.20} Một lượng khí đựng trong xilanh có pittông chuyển động được. Các thông số của lượng khí: 1,5 atm, 13,5 lít, 300 K. Khi pittông bị nén, áp suất tăng lên 3,7 atm, thể tích giảm còn 10 lít. Xác định nhiệt độ khi nén.
+
+\cau{5.21} Người ta bơm khí ôxi ở điều kiện chuẩn vào một bình có thể tích 5000 lít. Sau nửa giờ bình chứa đầy khí ở nhiệt độ 24\oC{} và áp suất 765 mmHg. Xác định khối lượng khí bơm vào sau mỗi giây. Coi quá trình bơm diễn ra một cách đều đặn.
+
+\cau{5.22} Nén 10 lít khí ở nhiệt độ 27\oC{} để cho thể tích của nó chỉ là 4 lít, vì nén nhanh khí bị nóng lên đến 60\oC. Hỏi áp suất của khí tăng lên bao nhiêu lần?
+
+\cau{5.23} Tính khối lượng riêng của không khí ở 80\oC{} và áp suất $2,5\cdot10^{5}$ Pa. Biết khối lượng riêng của không khí ở điều kiện tiêu chuẩn là 1,29 kg/m$^3$.
+
+\cau{5.24} Một quả bóng có dung tích 2 lít, lúc đầu chứa không khí ở áp suất khí quyển bằng 1 atm. Người ta bơm không khí ở áp suất khí quyển vào bóng, mỗi lần bơm được 0,2 dm$^3$. Tìm áp suất của không khí trong bóng sau 50 lần bơm, coi nhiệt độ không khí là không đổi.
+
+\cau{5.25} Một bọt khí có thể tích tăng gấp rưỡi khi nổi từ đáy hồ lên mặt nước. Nhiệt độ ở đáy hồ và mặt nước là như nhau. Hãy tính độ sâu của hồ. Cho áp suất khí quyển là 1 atm.
+
+\cau{5.26} Ở độ sâu $h_1 = 1$ m dưới mặt nước có một bọt không khí hình cầu. Hỏi ở độ sâu nào, bọt khí có bán kính nhỏ đi 2 lần? Cho khối lượng riêng của nước $\rho = 10^{3}$ kg/m$^3$, áp suất khí quyển $p_0 = 10^{5}$ N/m$^2$, $g = 10$ m/s$^2$. Xem nhiệt độ nước không đổi theo độ sâu.
+
+\cau{5.27} Một quả bóng thám không có thể tích $V_1 = 200$ lít ở nhiệt độ 27\oC{} trên mặt đất. Bóng được thả ra và bay lên độ cao mà ở đó áp suất khí quyển chỉ còn bằng 0,6 áp suất khí quyển ở mặt đất và nhiệt độ là $t_2 = 5$\oC. Tính thể tích của quả bóng ở độ cao đó (bỏ qua áp suất phụ gây ra bởi vỏ bóng).
+
+\cau{5.28} Một chai chứa không khí được nút kín bằng một nút có trọng lượng không đáng kể, tiết diện 2,5 cm$^2$. Hỏi phải đun nóng không khí trong chai lên tới nhiệt độ tối thiểu bằng bao nhiêu để nút bật ra? Biết lực ma sát giữa nút và chai có độ lớn là 12 N, áp suất ban đầu của không khí trong chai bằng áp suất khí quyển và bằng $9,8\cdot10^{4}$ Pa, nhiệt độ ban đầu của không khí trong chai là $-3$\oC.
+
+\cau{5.29} Một bình chứa không khí ở điều kiện chuẩn, được đậy kín bằng nắp có khối lượng $m$. Tiết diện của miệng bình là 10 cm$^2$. Khi nung nóng không khí trong bình lên đến nhiệt độ 100\oC{} thì nắp bắt đầu bị đẩy lên, không khí nóng thoát ra ngoài. Tìm khối lượng $m$ của nắp đậy. Biết áp suất khí quyển là $p_0 = 1,0$ atm.
+
+\cau{5.30} Một bình đầy không khí ở điều kiện chuẩn, được đậy bằng một nắp có khối lượng $m = 2,0$ kg. Tiết diện của miệng bình là 10 cm$^2$. Tìm nhiệt độ cực đại của không khí trong bình để không khí không đẩy nắp bình lên và thoát ra ngoài. Biết áp suất khí quyển là $p_0 = 1,0$ atm.
+
+\cau{5.31} Một gian phòng dài 8 m, rộng 6 m, cao 4 m. Khi nhiệt độ tăng từ 10\oC{} lên 30\oC{} thì có bao nhiêu lít khí tràn ra khỏi phòng? Coi áp suất khí quyển là không đổi.
+
+\cau{5.32} Trong xi lanh của một động cơ đốt trong có 2,0 dm$^3$ hỗn hợp khí dưới áp suất 1,0 atm và nhiệt độ 47\oC. Pittông nén xuống làm cho thể tích của hỗn hợp khí chỉ còn 0,2 dm$^3$ và áp suất tăng lên tới 15 atm. Tìm nhiệt độ của hỗn hợp khí nén.
+
+\cau{5.33} Một xilanh kín được chia làm hai phần bằng nhau bởi một pittông cách nhiệt. Mỗi phần có chiều dài 30 cm, chứa một lượng khí giống nhau ở 47\oC. Nung nóng một phần thêm 10\oC{} và làm lạnh phần kia đi 10\oC{} thì pittông di chuyển một đoạn bao nhiêu?
+
+\cau{5.34} Bình A có dung tích 3 lít chứa khí Hêli có áp suất 2 atm. Bình B có dung tích 4 lít chứa khí nitơ có áp suất 1 atm. Nhiệt độ hai bình như nhau. Cho hai bình thông nhau bằng một ống nhỏ thì áp suất của hỗn hợp khí trong mỗi bình là bao nhiêu?
+
+\cau{5.35} Một bình chứa không khí ở điều kiện chuẩn, được đậy kín bằng nắp có khối lượng $m$. Tiết diện của miệng bình là 10 cm$^2$. Khi đun nóng không khí trong bình lên đến nhiệt độ 100\oC{} thì nắp bắt đầu bị đẩy lên. Tìm khối lượng $m$ của nắp đậy? Biết áp suất khí quyển là $10^{5}$ Pa.
+
+\cau{5.36} Một cột không khí trong một ống nhỏ, dài, tiết diện đều. Cột không khí được ngăn cách với khí quyển bởi một cột thủy ngân có chiều dài $d = 150$ mm. Áp suất khí quyển là $p_0 = 750$ mmHg. Chiều dài cột không khí khi ống nằm ngang là $\ell_0 = 144$ mm. Giả sử ống đủ dài để cột thủy ngân luôn ở trong ống và nhiệt độ không đổi. Hãy tính chiều dài cột không khí nếu:
+\begin{ycau}
+  \item Ống thẳng đứng, miệng ống ở trên.
+  \item Ống thẳng đứng, miệng ống ở dưới.
+  \item Ống đặt nghiêng góc $\alpha = 30^{\circ}$ so với phương ngang, miệng ống ở dưới.
+\end{ycau}
+
+\cau{5.37} Ở chính giữa một ống thủy tinh nằm ngang, tiết diện nhỏ, chiều dài $L = 100$ cm, hai đầu bịt kín có một cột thủy ngân dài $h = 20$ cm, trong ống có không khí. Khi đặt ống thẳng đứng cột thủy ngân chuyển xuống dưới một đoạn $\ell = 10$ cm. Tìm áp suất của không khí trong ống khi ống nằm ngang. Coi nhiệt độ của không khí trong ống không đổi và khối lượng riêng của thủy ngân là $D = 1,36\cdot10^{4}$ kg/m$^3$.
+
+\cau{5.38} Một ống nhỏ tiết diện đều, một đầu kín. Một cột thủy ngân cao 75 mm đứng cân bằng, cách đáy 180 mm khi ống thẳng đứng miệng ống ở trên và cách đáy 220 mm khi ống thẳng đứng miệng ống ở dưới. Tìm áp suất khí quyển và độ dài cột khí trong ống khi ống nằm ngang.
+
+\cau{5.39} Mỗi lần bơm đưa được $V_0 = 80$ cm$^3$ không khí vào ruột xe. Sau khi bơm, diện tích tiếp xúc của các vỏ lốp xe với mặt đường là 30 cm$^2$. Thể tích các ruột xe sau khi bơm là 2000 cm$^3$. Áp suất khí quyển $p_0 = 1$ atm. Trọng lượng xe là 600 N. Coi nhiệt độ là không đổi. Tìm số lần bơm.
+
+\cau{5.40} Một bình dung tích $V = 15$ cm$^3$ chứa không khí ở nhiệt độ $t_1 = 177$\oC, nối 1 ống nằm ngang chứa đầy thủy ngân, đầu kia của ống thông với khí quyển. Tính khối lượng thủy ngân chảy vào bình, khi không khí trong bình làm lạnh đến nhiệt độ $t_2 = 27$\oC. Dung tích coi như không đổi, khối lượng riêng của thủy ngân $\rho = 13,6$ g/cm$^3$.
+
+\cau{5.41} Một xi lanh đặt thẳng đứng, diện tích tiết diện là $S = 100$ cm$^2$, chứa không khí ở nhiệt độ $t_1 = 27$\oC. Ban đầu xi lanh được đậy bằng một pit tông cách đáy $h = 50$ cm. Pit tông có thể trượt không ma sát dọc theo mặt trong của xi lanh. Đặt lên trên pit tông một quả cân có trọng lượng $P = 500$ N. Pit tông dịch chuyển xuống đoạn $\ell = 10$ cm rồi dừng lại. Tính nhiệt độ của khí trong xi lanh sau khi pit tông dừng lại. Biết áp suất khí quyển là $p_0 = 10^{5}$ N/m$^2$. Bỏ qua khối lượng của pit tông.
+
+\cau{5.42} Một chất khí có khối lượng 1 g ở 27\oC{} dưới áp suất 0,5 atm và có thể tích 1,8 lít. Hỏi khí đó là khí gì? Biết rằng đó là một đơn chất.
+
+\cau{5.43} Bình chứa được 4 g hidro ở 53\oC{} dưới áp suất $44,4\cdot10^{5}$ Pa. Thay hidro bởi khí khác thì bình chứa được 8 g khí mới ở 27\oC{} dưới áp suất $5\cdot10^{5}$ Pa. Khí thay hidro là khí gì? Biết khí này là đơn chất.
+
+% ---------- 5.44 ----------
+\canhhinhmh{%
+\cau{5.44} Một lượng khí oxi ở 130\oC{} dưới áp suất $10^{5}$ N/m$^2$ được nén đẳng nhiệt đến áp suất $1,3\cdot10^{5}$ N/m$^2$. Cần làm lạnh đẳng tích khí đến nhiệt độ nào để áp suất bằng lúc đầu? Biểu diễn quá trình biến đổi trên các hệ tọa độ $(p, V)$; $(p, T)$; $(V, T)$.
+}{%
+\begin{tikzpicture}[x=1.2cm,y=1.1cm]
+  \hetruc{3.6}{2.6}{$V$}{$p$}
+  \draw[phu] (0,1)--(3,1); \draw[phu] (0,2)--(1.5,2);
+  \draw[phu] (1.5,0)--(1.5,1); \draw[phu] (3,0)--(3,1);
+  \draw[dnhiet] plot[domain=3:1.5,samples=40] (\x,{3/\x});
+  \draw[dtich] (1.5,2)--(1.5,1);
+  \node[diem,label=right:1] at (3,1) {};
+  \node[diem,label=above:2] at (1.5,2) {};
+  \node[diem,label=below left:3] at (1.5,1) {};
+  \node[left] at (0,1) {$p_1$}; \node[left] at (0,2) {$p_2$};
+\end{tikzpicture}}
+
+% ---------- 5.45 ----------
+\canhhinhmh{%
+\cau{5.45} Một khối khí lí tưởng có thể tích 10 lít, nhiệt độ 27\oC, áp suất 1 atm biến đổi qua 2 quá trình:
+\begin{itemize}[leftmargin=2.2em,itemsep=0pt,topsep=1pt]
+  \item[--] Đẳng tích, áp suất tăng gấp 2;
+  \item[--] Đẳng áp, thể tích sau cùng là 5 lít.
+\end{itemize}
+Tìm nhiệt độ sau cùng của khí.
+}{%
+\begin{tikzpicture}[x=1.4cm,y=1.1cm]
+  \hetruc{2.7}{2.6}{$V$}{$p$}
+  \draw[phu] (0,1)--(2,1); \draw[phu] (0,2)--(1,2);
+  \draw[phu] (1,0)--(1,2); \draw[phu] (2,0)--(2,1);
+  \draw[dtich] (2,1)--(2,2);
+  \draw[dap] (2,2)--(1,2);
+  \node[diem,label=right:1] at (2,1) {};
+  \node[diem,label=right:2] at (2,2) {};
+  \node[diem,label=above:3] at (1,2) {};
+  \node[below] at (1,0) {5}; \node[below] at (2,0) {10};
+  \node[left] at (0,1) {1}; \node[left] at (0,2) {2};
+\end{tikzpicture}}
+
+% ---------- 5.46 ----------
+\canhhinhmh{%
+\cau{5.46} Một khối khí lý tưởng có thể tích 100 cm$^3$, nhiệt độ 177\oC, áp suất 1 atm, được biến đổi qua 2 quá trình sau:
+\begin{itemize}[leftmargin=2.2em,itemsep=0pt,topsep=1pt]
+  \item[--] Từ trạng thái đầu, khối khí được biến đổi đẳng tích sang trạng thái 2 có áp suất tăng gấp 2 lần.
+  \item[--] Từ trạng thái 2 biến đổi đẳng nhiệt, thể tích sau cùng là 50 cm$^3$.
+\end{itemize}
+\begin{ycau}
+  \item Tìm các thông số trạng thái chưa biết của khối khí.
+  \item Vẽ đồ thị biểu diễn các quá trình biến đổi trong hệ tọa độ $(pOV)$.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=1.4cm,y=0.75cm]
+  \hetruc{2.7}{4.7}{$V$}{$p$}
+  \draw[phu] (0,1)--(2,1); \draw[phu] (0,2)--(2,2); \draw[phu] (0,4)--(1,4);
+  \draw[phu] (1,0)--(1,4); \draw[phu] (2,0)--(2,1);
+  \draw[dtich] (2,1)--(2,2);
+  \draw[dnhiet] plot[domain=2:1,samples=40] (\x,{4/\x});
+  \node[diem,label=right:1] at (2,1) {};
+  \node[diem,label=right:2] at (2,2) {};
+  \node[diem,label=above right:3] at (1,4) {};
+  \node[below] at (1,0) {50}; \node[below] at (2,0) {100};
+\end{tikzpicture}}
+
+% ---------- 5.47 ----------
+\canhhinhmh{%
+\cau{5.47} Một lượng khí Heli ($\mu = 4$ g/mol) có khối lượng $m = 1,0$ g, nhiệt độ $t_1 = 127$\oC{} và thể tích $V_1 = 4$ lít biến đổi qua 2 giai đoạn:
+\begin{itemize}[leftmargin=2.2em,itemsep=0pt,topsep=1pt]
+  \item[--] Đẳng nhiệt, thể tích tăng gấp hai lần.
+  \item[--] Đẳng áp, thể tích trở về giá trị ban đầu.
+\end{itemize}
+\begin{ycau}
+  \item Vẽ đồ thị biểu diễn các quá trình biến đổi trong hệ tọa độ $(p, T)$.
+  \item Tìm đồ thị và áp suất thấp nhất trong quá trình biến đổi.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=1.4cm,y=1.1cm]
+  \hetruc{2.7}{2.6}{$V$}{$p$}
+  \draw[phu] (0,2)--(1,2); \draw[phu] (0,1)--(1,1);
+  \draw[phu] (1,0)--(1,1); \draw[phu] (2,0)--(2,1);
+  \draw[dnhiet] plot[domain=1:2,samples=40] (\x,{2/\x});
+  \draw[dap] (2,1)--(1,1);
+  \node[diem,label=above:1] at (1,2) {};
+  \node[diem,label=right:2] at (2,1) {};
+  \node[diem,label=below right:3] at (1,1) {};
+  \node[below] at (1,0) {$V_1$}; \node[below] at (2,0) {$2V_1$};
+\end{tikzpicture}}
+
+% ---------- 5.48 ----------
+\canhhinhmh{%
+\cau{5.48} 6,0 gam khí ở trạng thái có $p_1 = 6$ atm; $V_1 = 2$ lít; $T_1 = 27$\oC{} biến đổi đẳng áp sang trạng thái 2 có nhiệt độ $T_2 = 627$\oC, sau đó biến đổi đẳng tích sang trạng thái 3 có áp suất $p_3 = 2$ atm. Cuối cùng biến đổi đẳng nhiệt sang trạng thái 4 mà khối lượng riêng của khí lúc đó là $D = 2$ g/l.
+\begin{ycau}
+  \item Tìm thể tích của khí sau khi biến đổi đẳng áp.
+  \item Tìm nhiệt độ của khí sau khi biến đổi đẳng tích.
+  \item Tìm áp suất của khí sau khi biến đổi đẳng nhiệt.
+  \item Vẽ đường biểu diễn các biến đổi trên trên các hệ tọa độ $(p, V)$; $(p, T)$; $(V, T)$.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=0.6cm,y=0.5cm]
+  \hetruc{7}{7}{$V$}{$p$}
+  \draw[phu] (0,6)--(2,6); \draw[phu] (0,2)--(6,2);
+  \draw[phu] (2,0)--(2,6); \draw[phu] (6,0)--(6,2);
+  \draw[gray,thin,dotted] plot[domain=2:3,samples=20] (\x,{12/\x});
+  \draw[dap] (2,6)--(6,6);
+  \draw[dtich] (6,6)--(6,2);
+  \draw[dnhiet] plot[domain=6:3,samples=40] (\x,{12/\x});
+  \node[diem,label=above:1] at (2,6) {};
+  \node[diem,label=above:2] at (6,6) {};
+  \node[diem,label=right:3] at (6,2) {};
+  \node[diem,label=above right:4] at (3,4) {};
+  \node[left] at (0,6) {$p_1$}; \node[left] at (0,2) {$p_3$};
+\end{tikzpicture}}
+
+% ---------- 5.49 ----------
+\canhhinhmh{%
+\cau{5.49} Một khối lượng $m = 1,0$ g Heli trong xi lanh, ban đầu có thể tích $V_1 = 4,2$ lít, nhiệt độ $t_1 = 27$\oC. Khí được biến đổi theo một chu trình kín gồm 3 giai đoạn:
+\begin{itemize}[leftmargin=2.2em,itemsep=0pt,topsep=1pt]
+  \item[--] Giai đoạn 1: Dãn nở đẳng áp, thể tích tăng lên đến 6,3 lít.
+  \item[--] Giai đoạn 2: Nén đẳng nhiệt.
+  \item[--] Giai đoạn 3: Làm lạnh đẳng tích.
+\end{itemize}
+\begin{ycau}
+  \item Vẽ đồ thị biểu diễn các quá trình biến đổi trong các hệ tọa độ $(V, T)$; $(p, T)$; $(p, V)$.
+  \item Tìm nhiệt độ và áp suất (tính theo đơn vị atm) lớn nhất đạt được trong chu trình biến đổi.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=1.3cm,y=1.1cm]
+  \hetruc{3.6}{3}{$V$}{$p$}
+  \draw[phu] (0,1.6)--(2,1.6); \draw[phu] (0,2.4)--(2,2.4);
+  \draw[phu] (3,0)--(3,1.6); \draw[phu] (2,0)--(2,1.6);
+  \draw[dap] (2,1.6)--(3,1.6);
+  \draw[dnhiet] plot[domain=3:2,samples=40] (\x,{4.8/\x});
+  \draw[dtich] (2,2.4)--(2,1.6);
+  \node[diem,label=below left:1] at (2,1.6) {};
+  \node[diem,label=right:2] at (3,1.6) {};
+  \node[diem,label=above:3] at (2,2.4) {};
+  \node[below] at (2,0) {4,2}; \node[below] at (3,0) {6,3};
+\end{tikzpicture}}
+
+% ---------- 5.50 ----------
+\canhhinh{%
+\cau{5.50} Một mol khí lý tưởng thực hiện chu trình 1-2-3-4 như hình vẽ (hình 0), trong đó $P_1 = 1$ atm, $T_1 = 300$ K, $T_2 = 600$ K, $T_3 = 1200$ K. Xác định đầy đủ các thông số trạng thái.
+}{%
+\begin{tikzpicture}[x=1cm,y=1.2cm]
+  \hetruc{4.7}{2.6}{$T$}{$P$}
+  \draw[phu] (0,0)--(1,1); \draw[phu] (0,0)--(2,1);
+  \draw[dap] (1,1)--(2,1);
+  \draw[dtich] (2,1)--(4,2);
+  \draw[dap] (4,2)--(2,2);
+  \draw[dtich] (2,2)--(1,1);
+  \node[diem,label=above left:1] at (1,1) {};
+  \node[diem,label=below right:2] at (2,1) {};
+  \node[diem,label=right:3] at (4,2) {};
+  \node[diem,label=above:4] at (2,2) {};
+  \node at (2.3,-0.45) {Hình 0};
+\end{tikzpicture}}
+
+% ---------- 5.51 ----------
+\cau{5.51} Cho các đồ thị sau biểu diễn chu trình biến đổi trạng thái của các khối khí lý tưởng.
+\begin{ycau}
+  \item Vẽ lại đồ thị (hình 1) trong hệ tọa độ $(V, T)$; $(P, V)$.
+  \item Vẽ lại đồ thị (hình 2) trong hệ tọa độ $(V, T)$; $(P, T)$.
+  \item Vẽ lại đồ thị (hình 3) trong hệ tọa độ $(P, T)$; $(P, V)$.
+  \item Vẽ lại đồ thị (hình 4) trong hệ tọa độ $(V, T)$; $(P, V)$.
+\end{ycau}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % Hình 1 (P-T)
+  \begin{scope}
+    \hetruc{4.6}{2.7}{$T$}{$P$}
+    \draw[phu] (0,0)--(1.5,0.75);
+    \draw[dtich] (1.5,0.75)--(4,2);
+    \draw[dap] (4,2)--(1.5,2);
+    \draw[dnhiet] (1.5,2)--(1.5,0.75);
+    \node[diem,label=below right:1] at (1.5,0.75) {};
+    \node[diem,label=right:2] at (4,2) {};
+    \node[diem,label=above:3] at (1.5,2) {};
+    \node at (2.3,-0.5) {Hình 1};
+  \end{scope}
+  % Hình 2 (P-V)
+  \begin{scope}[xshift=8cm]
+    \hetruc{4.3}{3.6}{$V$}{$P$}
+    \draw[dap] (0.8,3)--(1.8,3);
+    \draw[dnhiet] plot[domain=1.8:3.4,samples=40] (\x,{5.4/\x});
+    \draw[dtich] (3.4,{5.4/3.4})--(3.4,{2.4/3.4});
+    \draw[dnhiet=0.6] plot[domain=3.4:0.8,samples=50] (\x,{2.4/\x});
+    \node[diem,label=above:1] at (0.8,3) {};
+    \node[diem,label=above:2] at (1.8,3) {};
+    \node[diem,label=right:3] at (3.4,{5.4/3.4}) {};
+    \node[diem,label=right:4] at (3.4,{2.4/3.4}) {};
+    \node at (2.1,-0.5) {Hình 2};
+  \end{scope}
+  % Hình 3 (V-T)
+  \begin{scope}[yshift=-4.6cm]
+    \hetruc{4.6}{3.6}{$T$}{$V$}
+    \draw[phu] (0,0)--(0.6,1.5); \draw[phu] (0,0)--(2,1.5);
+    \draw[dtich] (1.2,3)--(4,3);
+    \draw[dap] (4,3)--(2,1.5);
+    \draw[dtich] (2,1.5)--(0.6,1.5);
+    \draw[dap] (0.6,1.5)--(1.2,3);
+    \node[diem,label=above:1] at (1.2,3) {};
+    \node[diem,label=above:2] at (4,3) {};
+    \node[diem,label=below right:3] at (2,1.5) {};
+    \node[diem,label=below:4] at (0.6,1.5) {};
+    \node at (2.3,-0.5) {Hình 3};
+  \end{scope}
+  % Hình 4 (P-T)
+  \begin{scope}[xshift=8cm,yshift=-4.6cm]
+    \hetruc{4.6}{3.6}{$T$}{$P$}
+    \draw[dap] (3.5,2.8)--(1.2,2.8);
+    \draw[dnhiet] (1.2,2.8)--(1.2,0.8);
+    \draw[dap] (1.2,0.8)--(3.5,0.8);
+    \draw[dnhiet] (3.5,0.8)--(3.5,2.8);
+    \node[diem,label=above:1] at (3.5,2.8) {};
+    \node[diem,label=above:2] at (1.2,2.8) {};
+    \node[diem,label=below:3] at (1.2,0.8) {};
+    \node[diem,label=below:4] at (3.5,0.8) {};
+    \node at (2.3,-0.5) {Hình 4};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+% ---------- 5.52 ----------
+\canhhinh{%
+\cau{5.52} Có $m = 20$ g khí Hêli chứa trong xy lanh đậy kín bởi pittông biến đổi chậm từ (1) đến (2) theo đồ thị mô tả như hình bên. Biết $V_1 = 30$ lít, $P_1 = 5$ atm, $V_2 = 10$ lít, $P_2 = 15$ atm. Tìm nhiệt độ cao nhất mà khí đạt được trong quá trình biến đổi.
+}{%
+\begin{tikzpicture}[x=1cm,y=0.9cm]
+  \hetruc{3.8}{3.7}{$V$}{$P$}
+  \draw[phu] (0,3)--(1,3)--(1,0);
+  \draw[phu] (0,1)--(3,1)--(3,0);
+  \draw[thuong] (3,1)--(1,3);
+  \node[diem,label=right:(1)] at (3,1) {};
+  \node[diem,label=above right:(2)] at (1,3) {};
+  \node[left] at (0,3) {$P_2$}; \node[left] at (0,1) {$P_1$};
+  \node[below] at (1,0) {$V_2$}; \node[below] at (3,0) {$V_1$};
+\end{tikzpicture}}
+
+% =====================================================================
+\newpage
+\section*{CHƯƠNG 6}
+% =====================================================================
+
+\cau{6.1} 160 g khí ôxy được đun nóng từ nhiệt độ 0\oC{} đến 60\oC. Tìm nhiệt lượng mà khí nhận được và độ biến thiên nội năng của khối khí trên trong hai quá trình:
+\begin{ycau}
+  \item Đẳng tích.
+  \item Đẳng áp.
+\end{ycau}
+
+\cau{6.2} Biết nhiệt dung riêng đẳng tích của một chất khí đa nguyên tử là $c_V = 1400$ J$\cdot$kg$^{-1}\cdot$K$^{-1}$. Tìm khối lượng riêng của khí đó ở điều kiện tiêu chuẩn.
+
+\cau{6.3} Tìm nhiệt dung riêng đẳng áp của một chất khí, nếu biết khối lượng của một kilomol khí đó là 30 kg/kmol và hệ số Poisson $\gamma = 1,4$.
+
+\cau{6.4} Người ta cung cấp 20,9 J nhiệt lượng cho một khí lý tưởng, thể tích khối khí nở ra từ 50 đến 100 cm$^3$ trong khi áp suất được giữ không đổi ở 1,0 atm. Nội năng của khí biến thiên bao nhiêu?
+
+\cau{6.5} Một lít khí có $\gamma = 1,3$ ở nhiệt độ 273 K và áp suất 1 atm. Nó được nén tức thời tới nửa thể tích ban đầu.
+\begin{ycau}
+  \item Tìm áp suất và nhiệt độ cuối của khối khí.
+  \item Khí được làm lạnh đẳng áp trở lại nhiệt độ 273 K. Thể tích cuối của nó bằng bao nhiêu?
+\end{ycau}
+
+\cau{6.6} Một mol khí dãn nở ở nhiệt độ không đổi $T = 310$ K từ thể tích ban đầu $V_1 = 12$ lít tới thể tích $V_2 = 19$ lít. Tính:
+\begin{ycau}
+  \item Công do khí thực hiện trong quá trình dãn nở.
+  \item Công do khí thực hiện trong quá trình nén từ 19 lít đến 12 lít.
+\end{ycau}
+
+\cau{6.7} Có 10 g oxy ở áp suất 3,0 atm, nhiệt độ 10\oC. Người ta đốt nóng đẳng áp và cho dãn nở đến thể tích 10 lít. Hỏi:
+\begin{ycau}
+  \item Nhiệt lượng cung cấp cho khối khí.
+  \item Độ biến thiên nội năng.
+  \item Công khối khí sinh ra khi dãn nở.
+\end{ycau}
+
+\cau{6.8} Người ta dãn đoạn nhiệt không khí sao cho thể tích khối khí tăng gấp đôi. Tính nhiệt độ cuối của quá trình. Biết nhiệt độ ban đầu là 0\oC.
+
+\cau{6.9} Cho 6,5 g hidro ở nhiệt độ 27\oC. Nhận được nhiệt nên thể tích nở gấp đôi, trong điều kiện áp suất không đổi. Tính:
+\begin{ycau}
+  \item Công khối khí sinh ra.
+  \item Độ biến thiên nội năng của khối khí.
+  \item Nhiệt lượng đã cung cấp cho khối khí.
+\end{ycau}
+
+\cau{6.10} Một bình kín chứa 14 g nitơ ở áp suất 1 atm và nhiệt độ 27\oC. Sau khi hơ nóng, nhiệt độ lên đến 1500 K. Tính thể tích của bình và độ tăng nội năng của khí.
+
+\cau{6.11} Nén đẳng nhiệt 3,0 lít không khí ở áp suất 1,0 atm thì nhiệt lượng tỏa ra là 676 J. Tìm thể tích cuối cùng của khối khí.
+
+\cau{6.12} Một bình kín có thể tích 2,0 lít, đựng 12,0 g khí nitơ ở nhiệt độ 10\oC. Sau khi hơ nóng, áp suất trong bình lên đến $10^{4}$ mmHg. Tìm nhiệt lượng mà khối khí nhận được, biết rằng bình dãn nở kém.
+
+\cau{6.13} Hơ nóng 16 g khí oxy trong một bình kín dãn nở kém ở nhiệt độ 37\oC, áp suất $10^{5}$ N/m$^2$ lên tới áp suất $3\cdot10^{5}$ N/m$^2$. Tìm nhiệt lượng đã cung cấp cho khối khí.
+
+\cau{6.14} Sau khi nhận được nhiệt lượng 150 cal, nhiệt độ của 40,0 g khí oxy tăng từ 16\oC{} đến 40\oC. Hỏi quá trình hơ nóng đó tiến hành trong điều kiện nào?
+
+\cau{6.15} Có 6,5 g hydro ở nhiệt độ 27\oC, nhận được nhiệt nên thể tích dãn nở gấp đôi, trong điều kiện áp suất không đổi. Tính:
+\begin{ycau}
+  \item Công mà khí sinh ra.
+  \item Độ biến thiên nội năng của khối khí.
+  \item Nhiệt lượng đã cung cấp cho khối khí.
+\end{ycau}
+
+\cau{6.16} Có 10 g khí oxy ở nhiệt độ 10\oC, áp suất $3\cdot10^{5}$ N/m$^2$. Sau khi hơ nóng đẳng áp nhiệt lượng mà khối khí nhận được là $7,9\cdot10^{3}$ J. Tìm:
+\begin{ycau}
+  \item Thể tích khối khí trước và sau khi dãn nở.
+  \item Nội năng của khối khí trước và sau khi hơ nóng.
+\end{ycau}
+
+\cau{6.17} Có 2,0 kmol khí được hơ nóng đẳng áp cho tới khi nhiệt độ tăng thêm 50\oC. Độ biến thiên nội năng của khối khí trong quá trình này là 2500 kJ.
+\begin{ycau}
+  \item Tìm bậc tự do của khí.
+  \item Công do khí dãn nở sinh ra.
+  \item Nhiệt lượng truyền cho khối khí.
+\end{ycau}
+
+\cau{6.18} Có 7,0 g khí cacbonic được hơ nóng cho tới khi nhiệt độ tăng thêm 10\oC{} trong điều kiện dãn nở tự do. Tìm công do khí sinh ra và độ biến thiên nội năng của nó.
+
+\cau{6.19} Khối khí dãn nở đẳng nhiệt từ áp suất 5,0 atm đến áp suất 4,0 atm. Khí sinh ra một công $2,2\cdot10^{5}$ J. Hỏi thể tích sau cùng và nhiệt lượng cần thiết cung cấp cho khối khí trong quá trình dãn nở?
+
+% ---------- 6.20 ----------
+\canhhinhmh{%
+\cau{6.20} Một khối khí nitơ ở áp suất $p_1 = 1,0$ atm, thể tích $V_1 = 10$ lít được dãn nở đến thể tích gấp đôi. Tìm áp suất cuối cùng và công do khí sinh ra, nếu quá trình dãn nở đó là:
+\begin{ycau}
+  \item Đẳng áp.
+  \item Đẳng nhiệt.
+  \item Đoạn nhiệt.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=1.8cm,y=1.1cm]
+  \hetruc{2.6}{2.7}{$V$}{$p$}
+  \draw[phu] (1,0)--(1,2); \draw[phu] (2,0)--(2,2);
+  \draw[dap=0.6] (1,2)--(2,2);
+  \draw[dnhiet=0.6] plot[domain=1:2,samples=40] (\x,{2/\x});
+  \draw[doan=0.6] plot[domain=1:2,samples=40] (\x,{2*pow(\x,-1.4)});
+  \node[diem,label=left:$p_1$] at (1,2) {};
+  \node[right] at (2,2) {a}; \node[right] at (2,1) {b};
+  \node[right] at (2,{2*pow(2,-1.4)}) {c};
+  \node[below] at (1,0) {$V_1$}; \node[below] at (2,0) {$2V_1$};
+\end{tikzpicture}}
+
+% ---------- 6.21 ----------
+\canhhinhmh{%
+\cau{6.21} Nén 10,0 g khí oxy từ điều kiện tiêu chuẩn đến thể tích 4,0 lít. Tìm:
+\begin{ycau}
+  \item Áp suất và nhiệt độ của khối khí sau mỗi quá trình nén đẳng nhiệt và đoạn nhiệt.
+  \item Công cần thiết để nén khí trong mỗi quá trình trên. Từ đó suy ra nên nén theo cách nào thì lợi hơn.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=1.2cm,y=1.1cm]
+  \hetruc{4.1}{2.8}{$V$}{$p$}
+  \draw[phu] (3.5,0)--(3.5,1); \draw[phu] (2,0)--(2,{pow(1.75,1.4)});
+  \draw[dnhiet=0.6] plot[domain=3.5:2,samples=40] (\x,{3.5/\x});
+  \draw[doan=0.6] plot[domain=3.5:2,samples=40] (\x,{pow(3.5/\x,1.4)});
+  \node[diem] at (3.5,1) {};
+  \node[below] at (3.5,0) {$V_0$}; \node[below] at (2,0) {$V$};
+  \node[left,font=\footnotesize] at (2,{pow(1.75,1.4)}) {đoạn nhiệt};
+  \node[left,font=\footnotesize] at (2,1.6) {đẳng nhiệt};
+\end{tikzpicture}}
+
+\cau{6.22} Nén đoạn nhiệt một khối khí có khối lượng $M = 2$ kg cho tới khi thể tích của nó bằng $1/10$ thể tích ban đầu thì nhiệt độ của khối khí tăng từ 300 K lên đến 753,5 K. Cho biết công tiêu thụ khi nén khí là 673 kJ. Hỏi chất khí đó là khí gì?
+
+\cau{6.23} Người ta nung nóng đẳng áp 10 g khí oxy ở áp suất 3 atm, nhiệt độ là 10\oC{} để khí dãn nở đến thể tích bằng 10 lít. Hãy xác định:
+\begin{ycau}
+  \item Nhiệt lượng cung cấp cho khối khí.
+  \item Độ biến thiên nội năng của khí.
+  \item Công do khí sinh ra khi dãn nở.
+\end{ycau}
+
+\cau{6.24} Có 56 g khí nitơ (N$_2$) ở áp suất 1,0 atm và nhiệt độ 27\oC, được đựng trong bình kín. Biết rằng sau khi hơ nóng thì áp suất trong bình đạt 5,0 atm. Hỏi:
+\begin{ycau}
+  \item Nhiệt độ của khối khí trong bình lên đến bao nhiêu?
+  \item Thể tích của bình?
+  \item Độ tăng nội năng của khí trong bình.
+\end{ycau}
+
+% ---------- 6.25 ----------
+\canhhinhmh{%
+\cau{6.25} Một chất khí 2 nguyên tử có thể tích $V_1 = 0,5$ lít và áp suất $p_1 = 0,5$ atm. Nó bị nén đoạn nhiệt tới thể tích $V_2$ và áp suất $p_2$. Sau đó người ta giữ nguyên thể tích $V_2$ và làm lạnh nó đến nhiệt độ ban đầu, khi đó áp suất của khí là $p_3 = 1,0$ atm. Hãy vẽ đồ thị của quá trình đó trong mặt phẳng $(p,V)$, $(V,T)$. Tính $V_2$ và $p_2$.
+}{%
+\begin{tikzpicture}[x=1.3cm,y=1cm]
+  \hetruc{3}{2.9}{$V$}{$p$}
+  \draw[phu] (2.4,0)--(2.4,0.9); \draw[phu] (1.2,0)--(1.2,1.8);
+  \draw[phu] (0,0.9)--(2.4,0.9); \draw[phu] (0,1.8)--(1.2,1.8);
+  \draw[phu] (0,{0.9*pow(2,1.4)})--(1.2,{0.9*pow(2,1.4)});
+  \draw[gray,thin,dotted] plot[domain=1.2:2.4,samples=30] (\x,{2.16/\x});
+  \draw[doan] plot[domain=2.4:1.2,samples=40] (\x,{0.9*pow(\x/2.4,-1.4)});
+  \draw[dtich] (1.2,{0.9*pow(2,1.4)})--(1.2,1.8);
+  \node[diem,label=right:1] at (2.4,0.9) {};
+  \node[diem,label=right:2] at (1.2,{0.9*pow(2,1.4)}) {};
+  \node[diem,label=left:3] at (1.2,1.8) {};
+  \node[left] at (0,0.9) {$p_1$}; \node[left] at (0,1.8) {$p_3$};
+  \node[left] at (0,{0.9*pow(2,1.4)}) {$p_2$};
+  \node[below] at (1.2,0) {$V_2$}; \node[below] at (2.4,0) {$V_1$};
+\end{tikzpicture}}
+
+\cau{6.26} Nén đoạn nhiệt một khối khí CO$_2$ có $M = 3,0$ kg ở nhiệt độ $T_1 = 300$ K tới khi thể tích của nó bằng $1/10$ thể tích ban đầu. Xác định công tiêu tốn cho quá trình nén đó. Giả thiết CO$_2$ là khí lý tưởng.
+
+\cau{6.27} Một kilomol khí nitơ ở điều kiện chuẩn, dãn đoạn nhiệt sao cho thể tích của nó tăng lên gấp năm lần. Tính công do khối khí thực hiện và độ biến thiên nội năng của khối khí.
+
+\cau{6.28} Đối với một khí lý tưởng, $C_V$ và $C_P$ khác nhau do có công liên quan đến sự thay đổi thể tích trong một quá trình đẳng áp. Để khảo sát sự khác biệt giữa $C_V$ và $C_P$ đối với chất lỏng hoặc chất rắn, hãy xem xét quá trình trong đó 5,00 mol ethanol được làm nóng từ 10,0\oC{} đến 60,0\oC, trong khi áp suất duy trì không đổi ở 1,00 atm. Khối lượng mol của ethanol là $M = 46,1$ g/mol.
+\begin{ycau}
+  \item Tính khối lượng của 5,00 mol ethanol?
+  \item Tính nhiệt lượng $Q$ đã truyền vào ethanol?
+  \item Tính công $A$ được ethanol thực hiện do sự nở vì nhiệt?
+  \item Tính tỷ số $A/Q$?
+\end{ycau}
+
+% ---------- 6.29 ----------
+\canhhinh{%
+\cau{6.29} Đồ thị trong hình bên là biểu đồ $p$--$V$ đối với 3,25 mol khí heli (He) lý tưởng. Đoạn $ca$ của quá trình này là đẳng nhiệt.
+\begin{ycau}
+  \item Tính áp suất của khí He tại điểm $a$.
+  \item Tính nhiệt độ của khí He tại các điểm $a$, $b$ và $c$.
+  \item Tính nhiệt lượng đã truyền vào hoặc tỏa ra khỏi khí He trong các đoạn $ab$, $bc$ và $ca$? Trong mỗi đoạn, hãy cho biết khí He đã thu hay tỏa nhiệt lượng?
+  \item Tính nội năng của khí He trong các quá trình từ $a$ đến $b$, từ $b$ đến $c$, và từ $c$ đến $a$? Hãy cho biết năng lượng này đã tăng hay giảm.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \hetruc{4.8}{3.5}{$V\,(\mathrm{m^3})$}{$p\,(\mathrm{Pa}\times10^5)$}
+  \draw[phu] (1,0)--(1,2.8); \draw[phu] (0,0.7)--(4,0.7);
+  \draw[dap] (1,2.8)--(4,2.8);
+  \draw[dtich] (4,2.8)--(4,0.7);
+  \draw[dnhiet] plot[domain=4:1,samples=50] (\x,{2.8/\x});
+  \node[diem,label=above:$a$] at (1,2.8) {};
+  \node[diem,label=above:$b$] at (4,2.8) {};
+  \node[diem,label=right:$c$] at (4,0.7) {};
+  \node[below] at (1,0) {0,010}; \node[below] at (4,0) {0,040};
+  \node[left] at (0,0.7) {2,0};
+\end{tikzpicture}}
+
+% ---------- 6.30 ----------
+\canhhinh{%
+\cau{6.30} Ba mol khí lý tưởng được thực hiện một chu trình $acb$ theo hình bên. Đối với chất khí này, $C_p = 29,1$ J$\cdot$mol$^{-1}\cdot$K$^{-1}$. Quá trình $ac$ là đẳng áp, quá trình $ba$ là đẳng tích, và quá trình $cb$ là đoạn nhiệt (adiabatic). Nhiệt độ của khí tại các trạng thái $a$, $c$ và $b$ lần lượt là: $T_a = 300$ K, $T_c = 492$ K, $T_b = 600$ K.
+
+Tính công toàn phần thực hiện trong cả chu trình.
+}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \hetruc{4}{3.6}{$V$}{$p$}
+  \draw[dap] (1,1)--(3.2,1);
+  \draw[doan] (3.2,1) to[out=172,in=-80] (1,3.1);
+  \draw[dtich] (1,3.1)--(1,1);
+  \node[diem,label=below left:$a$] at (1,1) {};
+  \node[diem,label=below right:$c$] at (3.2,1) {};
+  \node[diem,label=left:$b$] at (1,3.1) {};
+\end{tikzpicture}}
+
+% ---------- 6.31 ----------
+\canhhinh{%
+\cau{6.31} Một lượng khí oxy có thể tích $V_1 = 3$ lít, ở nhiệt độ 27\oC{} và áp suất $p_1 = 8,2\cdot10^{5}$ N/m$^2$. Ở trạng thái thứ hai, khí có các thông số $V_2 = 4,5$ lít và $p_2 = 6\cdot10^{5}$ N/m$^2$. Tìm nhiệt lượng mà khí sinh ra khi dãn nở và độ biến thiên nội năng của khối khí. Giải bài toán trong trường hợp biến đổi chất khí từ trạng thái thứ nhất sang trạng thái thứ hai theo hai con đường là ACB và ADB.
+}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \hetruc{4.4}{3.2}{$V$}{$p$}
+  \draw[phu] (0,2.4)--(1.2,2.4); \draw[phu] (0,1.4)--(1.2,1.4);
+  \draw[phu] (1.2,0)--(1.2,1.4); \draw[phu] (3.6,0)--(3.6,1.4);
+  \draw[dap] (1.2,2.4)--(3.6,2.4);
+  \draw[dtich] (3.6,2.4)--(3.6,1.4);
+  \draw[dtich] (1.2,2.4)--(1.2,1.4);
+  \draw[dap] (1.2,1.4)--(3.6,1.4);
+  \node[diem,label=above:A] at (1.2,2.4) {};
+  \node[diem,label=above:D] at (3.6,2.4) {};
+  \node[diem,label=right:B] at (3.6,1.4) {};
+  \node[diem,label=below right:C] at (1.2,1.4) {};
+  \node[left] at (0,2.4) {$p_1$}; \node[left] at (0,1.4) {$p_2$};
+  \node[below] at (1.2,0) {$V_1$}; \node[below] at (3.6,0) {$V_2$};
+\end{tikzpicture}}
+
+% ---------- 6.32 ----------
+\canhhinh{%
+\cau{6.32} Một khí lý tưởng được đưa qua một quá trình gần cân bằng (quasi-static) được mô tả bởi phương trình $P = aV^2$, với $a = 5,00$ atm/m$^6$, như biểu diễn trong hình bên. Khí được giãn nở đến gấp đôi thể tích ban đầu là 1,00 m$^3$. Tính công được thực hiện lên khí trong quá trình giãn nở này?
+}{%
+\begin{tikzpicture}[x=1.8cm,y=1cm]
+  \hetruc{2.6}{3}{$V$}{$P$}
+  \fill[orange!15] (1,0)--plot[domain=1:2,samples=40] (\x,{0.6*\x*\x})--(2,0)--cycle;
+  \draw[phu] (2,0)--(2,2.4); \draw[phu] (1,0)--(1,0.6);
+  \draw[thuong] plot[domain=1:2,samples=40] (\x,{0.6*\x*\x});
+  \node[diem,label=above left:$i$] at (1,0.6) {};
+  \node[diem,label=above:$f$] at (2,2.4) {};
+  \node at (1.2,1.7) {$P = aV^2$};
+  \node[below] at (1,0) {1,00 m$^3$}; \node[below] at (2,0) {2,00 m$^3$};
+\end{tikzpicture}}
+
+\cau{6.33} Cơ thể con người phải duy trì nhiệt độ lõi (core temperature) trong một khoảng hẹp xung quanh 37\oC. Các quá trình trao đổi chất, đặc biệt là hoạt động cơ bắp, chuyển hóa năng lượng hóa học thành nội năng bên trong cơ thể. Từ bên trong, năng lượng phải được dẫn ra da hoặc phổi để đẩy ra môi trường.
+
+Khi vận động ở mức độ vừa phải, một người trưởng thành nặng 80 kg có thể nhận năng lượng từ thức ăn với tốc độ 300 kcal/giờ, thực hiện công cơ học 60 kcal/giờ, và thải ra phần năng lượng còn lại 240 kcal/giờ dưới dạng nhiệt.
+
+Phần lớn năng lượng này được đưa từ bên trong cơ thể ra ngoài da bằng quá trình đối lưu cưỡng bức (để làm tăng hiệu quả truyền nhiệt), trong đó máu được làm nóng ở bên trong và làm nguội tại lớp da -- vốn có nhiệt độ thấp hơn vài độ so với nhiệt độ lõi cơ thể.
+
+Nếu không có dòng máu, các mô sống của cơ thể là một chất cách nhiệt khá tốt, với độ dẫn nhiệt khoảng 0,210 W$\cdot$m$^{-1}\cdot$K$^{-1}$.
+
+Chứng minh rằng dòng máu là thiết yếu để làm mát cơ thể người bằng cách tính tốc độ dẫn nhiệt, tính bằng kcal/giờ, qua lớp mô dưới da. Giả sử diện tích lớp mô là 1,40 m$^2$, độ dày 2,50 cm, và nhiệt độ được giữ ở 37,0\oC{} ở một mặt và 34,0\oC{} ở mặt còn lại của lớp mô.
+
+% =====================================================================
+\newpage
+\section*{CHƯƠNG 7}
+% =====================================================================
+
+\cau{7.1} Máy hơi nước có công suất 14,7 W, dùng than có hiệu suất thực tế là 20\%, nhiệt độ nguồn nóng là 200\oC, nhiệt độ nguồn lạnh là 58\oC. Tìm lượng than tiêu thụ trong 1 giờ, biết năng suất tỏa nhiệt của than là 7800 cal/kg. So sánh hiệu suất thực tế với hiệu suất lý tưởng của máy làm việc theo chu trình Carnot.
+
+\cau{7.2} Có 22 g khí nitơ sau khi được hơ nóng nhiệt độ tuyệt đối của nó tăng lên 2 lần, và entropy tăng lên 18,48 J/độ. Xét xem quá trình hơ nóng là đẳng tích hay đẳng áp?
+
+\cau{7.3} Khí hydro được dùng trong chu trình Carnot như một tác nhân. Tìm hiệu suất của chu trình, nếu trong quá trình dãn nở đoạn nhiệt:
+\begin{ycau}
+  \item thể tích khí gia tăng $n = 2$ lần.
+  \item áp suất giảm đi $n = 2$ lần.
+\end{ycau}
+
+\cau{7.4} Entropy của 4 mol khí lý tưởng gia tăng 23 J/K do dãn nở đẳng nhiệt. Khi đó thể tích của 4 mol khí gia tăng bao nhiêu lần?
+
+% ---------- 7.5 ----------
+\canhhinh{%
+\cau{7.5} Cho 1,0 kmol khí lý tưởng đơn nguyên tử ($i = 3$) thực hiện một chu trình thuận nghịch như hình bên. Trong đó quá trình `1-2' là quá trình đoạn nhiệt; quá trình `2-3' là quá trình đẳng áp; quá trình `3-1' là quá trình đẳng tích. Cho biết tại trạng thái (1), áp suất khối khí là $p_1 = p_0$, và thể tích $V_1 = V_0$. Tại trạng thái (2) áp suất của khối khí $p_2$, và thể tích $V_2 = 8V_1$. Xác định:
+\begin{ycau}
+  \item Nhiệt lượng khối khí nhận được và tỏa ra trong các quá trình trên theo $p_0$ và $V_0$.
+  \item Công sinh ra trong cả chu trình theo $p_0$ và $V_0$.
+  \item Hiệu suất của chu trình này.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \hetruc{4.3}{3.6}{$V$}{$p$}
+  \draw[phu] (0,3)--(1,3); \draw[phu] (0,0.9)--(1,0.9);
+  \draw[phu] (1,0)--(1,0.9); \draw[phu] (3.6,0)--(3.6,0.9);
+  \draw[doan] plot[domain=1:3.6,samples=50] (\x,{3*pow(\x,-0.94)});
+  \draw[dap] (3.6,0.9)--(1,0.9);
+  \draw[dtich] (1,0.9)--(1,3);
+  \node[diem,label=above:1] at (1,3) {};
+  \node[diem,label=right:2] at (3.6,0.9) {};
+  \node[diem,label=below left:3] at (1,0.9) {};
+  \node[left] at (0,3) {$p_1$}; \node[left] at (0,0.9) {$p_2$};
+  \node[below] at (1,0) {$V_1$}; \node[below] at (3.6,0) {$V_2$};
+\end{tikzpicture}}
+
+% ---------- 7.6 ----------
+\canhhinh{%
+\cau{7.6} Khối khí lý tưởng dùng làm chất tải nhiệt (tác nhân) cho động cơ nhiệt, thực hiện chu trình như hình vẽ. Trong đó quá trình `1-2' và `3-4' là các quá trình đẳng áp; quá trình `2-3' và `4-1' là các quá trình đoạn nhiệt. Cho biết trạng thái `1', áp suất của khối khí là $p_1 = p_0$, và thể tích $V_1 = V_0$. Tại trạng thái `2' thể tích $V_2 = 2V_0$, trạng thái `3' thể tích khối khí $V_3 = 16V_0$, tại trạng thái `4' thể tích $V_4 = 8V_0$ và áp suất $p_4 = p_0/32$. Xác định:
+\begin{ycau}
+  \item Khí lý tưởng trên là khí đơn nguyên tử, lưỡng nguyên tử hay là khí đa nguyên tử.
+  \item Tính công sinh ra trong cả chu trình trên theo $p_0$ và $V_0$.
+  \item Tính hiệu suất của động cơ nhiệt.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=0.95cm,y=1cm]
+  \hetruc{5.7}{3.6}{$V$}{$p$}
+  \draw[phu] (0,3)--(1,3); \draw[phu] (0,0.8)--(2.5,0.8);
+  \draw[phu] (1,0)--(1,3); \draw[phu] (2,0)--(2,3);
+  \draw[phu] (2.5,0)--(2.5,0.8); \draw[phu] (5,0)--(5,0.8);
+  \draw[dap] (1,3)--(2,3);
+  \draw[doan] plot[domain=2:5,samples=50] (\x,{3*pow(\x/2,-1.4426)});
+  \draw[dap] (5,0.8)--(2.5,0.8);
+  \draw[doan] plot[domain=2.5:1,samples=50] (\x,{3*pow(\x,-1.4426)});
+  \node[diem,label=above:1] at (1,3) {};
+  \node[diem,label=above:2] at (2,3) {};
+  \node[diem,label=right:3] at (5,0.8) {};
+  \node[diem,label=below right:4] at (2.5,0.8) {};
+  \node[left] at (0,3) {$p_1$}; \node[left] at (0,0.8) {$p_4$};
+  \node[below] at (1,0) {$V_1$}; \node[below] at (2,0) {$V_2$};
+  \node[below] at (2.6,0) {$V_4$}; \node[below] at (5,0) {$V_3$};
+\end{tikzpicture}}
+
+% ---------- 7.7 ----------
+\canhhinh{%
+\cau{7.7} Một khối khí lý tưởng ($i = 3$) dùng làm tác nhân của động cơ nhiệt thực hiện chu trình như hình bên, trong đó quá trình `1-2' và `3-4' là các quá trình đoạn nhiệt, quá trình `2-3' là quá trình đẳng áp, quá trình `4-1' là quá trình đẳng tích. Khối khí ở trạng thái `1' có nhiệt độ $t_1 = 27$\oC, thể tích $V_1$, ở trạng thái `2' có thể tích $V_2$, ở trạng thái `3' thể tích $V_3$. Biết $V_1 = 4\sqrt{2}\,V_2$ và $V_3 = 1,5V_2$.
+\begin{ycau}
+  \item Tìm các nhiệt độ $T_2$, $T_3$, $T_4$ của tác nhân ở các trạng thái `2', `3', `4' tương ứng.
+  \item Tính hiệu suất của động cơ nhiệt này.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+  \hetruc{4}{3.6}{$V$}{$p$}
+  \draw[phu] (0,3)--(1,3); \draw[phu] (1,0)--(1,3); \draw[phu] (1.6,0)--(1.6,3);
+  \draw[phu] (0,{3*pow(1.6/3.4,1.6)})--(3.4,{3*pow(1.6/3.4,1.6)});
+  \draw[phu] (0,{3*pow(1/3.4,1.6)})--(3.4,{3*pow(1/3.4,1.6)});
+  \draw[phu] (3.4,0)--(3.4,{3*pow(1/3.4,1.6)});
+  \draw[doan] plot[domain=3.4:1,samples=50] (\x,{3*pow(\x,-1.6)});
+  \draw[dap] (1,3)--(1.6,3);
+  \draw[doan] plot[domain=1.6:3.4,samples=50] (\x,{3*pow(\x/1.6,-1.6)});
+  \draw[dtich] (3.4,{3*pow(1.6/3.4,1.6)})--(3.4,{3*pow(1/3.4,1.6)});
+  \node[diem,label=above:2] at (1,3) {};
+  \node[diem,label=above:3] at (1.6,3) {};
+  \node[diem,label=right:4] at (3.4,{3*pow(1.6/3.4,1.6)}) {};
+  \node[diem,label=right:1] at (3.4,{3*pow(1/3.4,1.6)}) {};
+  \node[left] at (0,3) {$p_2$};
+  \node[left] at (0,{3*pow(1.6/3.4,1.6)}) {$p_4$};
+  \node[left] at (0,{3*pow(1/3.4,1.6)}) {$p_1$};
+  \node[below] at (1,0) {$V_2$}; \node[below] at (1.6,0) {$V_3$};
+  \node[below] at (3.4,0) {$V_1$};
+\end{tikzpicture}}
+
+% ---------- 7.8 ----------
+\canhhinh{%
+\cau{7.8} Một chất khí lý tưởng mà phân tử có số bậc tự do $i = 5$ thực hiện một chu trình thuận nghịch như hình vẽ. Cho biết quá trình `2-3' là đẳng áp, quá trình `3-1' là đẳng tích và quá trình `1-2' là đoạn nhiệt. Nhiệt độ của chất khí ở các trạng thái 1, 2, 3 lần lượt là $T_1 = 300$ K, $T_2 = 900$ K, $T_3 = 200$ K. Hãy tính hiệu suất chu trình này.
+}{%
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+  \hetruc{3.7}{3.6}{$V$}{$p$}
+  \draw[dap] (1,3)--(3,3);
+  \draw[dtich] (3,3)--(3,0.7);
+  \draw[doan] plot[domain=3:1,samples=50] (\x,{3*pow(\x,-1.3247)});
+  \node[diem,label=above:2] at (1,3) {};
+  \node[diem,label=above:3] at (3,3) {};
+  \node[diem,label=right:1] at (3,0.7) {};
+\end{tikzpicture}}
+
+\cau{7.9} Một động cơ nhiệt hoạt động theo chu trình Carnot có công suất $P = 73600$ W, nhiệt độ nguồn nóng $T_1 = 100$\oC, nhiệt độ nguồn lạnh $T_2 = 0$\oC. Tính:
+\begin{ycau}
+  \item Hiệu suất động cơ.
+  \item Nhiệt lượng tác nhân nhận được trong 1 phút.
+  \item Nhiệt lượng tác nhân thải cho nguồn lạnh trong 1 phút.
+\end{ycau}
+
+% ---------- 7.10 ----------
+\canhhinh{%
+\cau{7.10} Một khối khí lý tưởng thực hiện một chu trình gồm các quá trình: quá trình 1 đến 2 là quá trình đẳng áp; quá trình 2 đến 3 là đẳng tích; quá trình từ 3 đến 1 là nén đoạn nhiệt. Tính hiệu suất của động cơ nhiệt theo nhiệt độ $T_1$, $T_2$, $T_3$ và hệ số Poisson $\gamma$.
+}{%
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+  \hetruc{3.7}{3.6}{$V$}{$p$}
+  \draw[dap] (1,3)--(3,3);
+  \draw[dtich] (3,3)--(3,0.7);
+  \draw[doan] plot[domain=3:1,samples=50] (\x,{3*pow(\x,-1.3247)});
+  \node[diem,label=above:1] at (1,3) {};
+  \node[diem,label=above:2] at (3,3) {};
+  \node[diem,label=below:3] at (3,0.7) {};
+  \node at (2.3,1.55) {$Q = 0$};
+\end{tikzpicture}}
+
+% ---------- 7.11 ----------
+\canhhinh{%
+\cau{7.11} Hình bên biểu diễn hai quá trình biến đổi của khí lý tưởng từ trạng thái 1 sang trạng thái 2. Chứng minh độ tăng entropy $\Delta S$ trong hai quá trình là như nhau.
+}{%
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+  \hetruc{3.7}{3.6}{$V$}{$p$}
+  \draw[phu] (1,0)--(1,3); \draw[phu] (3,0)--(3,1);
+  \draw[dap] (1,3)--(3,3);
+  \draw[dtich] (3,3)--(3,1);
+  \draw[dnhiet] plot[domain=1:3,samples=50] (\x,{3/\x});
+  \node[diem,label=above:1] at (1,3) {};
+  \node[diem,label=above:3] at (3,3) {};
+  \node[diem,label=right:2] at (3,1) {};
+  \node[font=\footnotesize] at (1.75,0.95) {$T = \text{const}$};
+  \node[below] at (1,0) {$V_1$}; \node[below] at (3,0) {$V_2$};
+\end{tikzpicture}}
+
+\cau{7.12} Các ngoại lực trong máy làm lạnh lý tưởng thực hiện một công bằng bao nhiêu để lấy đi nhiệt lượng $10^{5}$ J từ buồng làm lạnh, nếu nhiệt độ trong nguồn là 263 K, còn nhiệt độ của nước làm lạnh là 285 K.
+
+% ---------- 7.13 ----------
+\canhhinh{%
+\cau{7.13} Một động cơ nhiệt có tác nhân là khí lý tưởng thực hiện một chu trình gồm ba quá trình: đẳng áp từ $1 \to 2$, đoạn nhiệt từ $2 \to 3$ và đẳng nhiệt từ $3 \to 1$. Tính hiệu suất của động cơ theo các nhiệt độ $T_1$, $T_2$ (xem hình bên).
+}{%
+\begin{tikzpicture}[x=1.15cm,y=1cm]
+  \hetruc{4.3}{3.8}{$V$}{$p$}
+  \draw[phu] (1,0)--(1,3); \draw[phu] (3,0)--(3,3); \draw[phu] (3.6,0)--(3.6,0.833);
+  \draw[dap] (1,3)--(3,3);
+  \draw[doan] plot[domain=3:3.6,samples=50] (\x,{3*pow(\x/3,-7.03)});
+  \draw[dnhiet] plot[domain=3.6:1,samples=60] (\x,{3/\x});
+  \node[diem,label=above:(1)] at (1,3) {};
+  \node[diem,label=above:(2)] at (3,3) {};
+  \node[diem,label=right:(3)] at (3.6,0.833) {};
+  \node[below right,font=\footnotesize] at (1,3) {$T_1$};
+  \node[right,font=\footnotesize] at (3,2.7) {$T_2$};
+  \node[left] at (0,3) {$p_1 = p_2$};
+  \node[below] at (1,0) {$V_1$}; \node[below] at (3,0) {$V_2$}; \node[below] at (3.65,0) {$V_3$};
+  \node[font=\footnotesize] at (2,3.4) {Nhận nhiệt};
+  \node[font=\footnotesize] at (1.8,0.95) {Nhả nhiệt};
+  \node[font=\footnotesize] at (3.85,2) {$Q = 0$};
+\end{tikzpicture}}
+
+\cau{7.14} Một kilôgam nước ở 0\oC{} được đun nóng lên tới 100\oC. Hãy tính sự thay đổi của entropy. Cho biết nhiệt dung riêng đẳng tích của nước là $c_V = 4190$ J$\cdot$kg$^{-1}\cdot$K$^{-1}$.
+
+\cau{7.15} Một động cơ hoạt động theo chu trình Carnot lấy một nhiệt lượng 2000 J từ một nguồn nóng có nhiệt độ 500 K và sinh ra một công nào đó sau khi đã nhả một lượng nhiệt dư thừa cho một nguồn lạnh có nhiệt độ 350 K. Hãy tính hiệu suất của động cơ và sự thay đổi của entropy sau một chu trình.
+
+% ---------- 7.16 ----------
+\canhhinh{%
+\cau{7.16} Một động cơ nhiệt mà tác nhân là một chất khí lưỡng nguyên tử thực hiện một chu trình Carnot như ở hình bên. Biết $V_1 = 2$ lít, $p_1 = 7$ atm, $T_1 = 400$ K, $V_2 = 5$ lít, $V_3 = 8$ lít.
+\begin{ycau}
+  \item Hãy xác định $p_2$, $p_3$, $p_4$, $V_4$ và $T_2$.
+  \item Nhiệt lượng mà khối khí nhận vào hoặc nhả ra trong từng quá trình đẳng nhiệt.
+  \item Tổng công mà khối khí thực hiện trong cả chu trình.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=1.15cm,y=0.85cm]
+  \pgfmathsetmacro{\Vb}{2.4}\pgfmathsetmacro{\Vc}{3.6}
+  \pgfmathsetmacro{\pb}{4/\Vb}
+  \pgfmathsetmacro{\pc}{\pb*pow(\Vb/\Vc,3)}
+  \pgfmathsetmacro{\Cc}{\Vc*\pc}
+  \pgfmathsetmacro{\Vd}{pow(4/\Cc,0.5)}
+  \pgfmathsetmacro{\pd}{\Cc/\Vd}
+  \hetruc{4.2}{4.7}{$V$}{$p$}
+  \draw[phu] (0,4)--(1,4)--(1,0);
+  \draw[phu] (0,\pb)--(\Vb,\pb)--(\Vb,0);
+  \draw[phu] (0,\pc)--(\Vc,\pc)--(\Vc,0);
+  \draw[phu] (0,\pd)--(\Vd,\pd)--(\Vd,0);
+  \draw[dnhiet] plot[domain=1:\Vb,samples=50] (\x,{4/\x});
+  \draw[doan] plot[domain=\Vb:\Vc,samples=40] (\x,{\pb*pow(\x/\Vb,-3)});
+  \draw[dnhiet] plot[domain=\Vc:\Vd,samples=50] (\x,{\Cc/\x});
+  \draw[doan] plot[domain=\Vd:1,samples=40] (\x,{\pd*pow(\x/\Vd,-3)});
+  \node[diem,label=above:(1)] at (1,4) {};
+  \node[diem,label=above right:(2)] at (\Vb,\pb) {};
+  \node[diem,label=right:(3)] at (\Vc,\pc) {};
+  \node[diem,label=below left:(4)] at (\Vd,\pd) {};
+  \node[left] at (0,4) {$p_1$}; \node[left] at (0,\pb) {$p_2$};
+  \node[left] at (0,\pc) {$p_3$}; \node[left] at (0,\pd) {$p_4$};
+  \node[below] at (0.9,0) {$V_1$}; \node[below] at (\Vd+0.12,0) {$V_4$};
+  \node[below] at (\Vb-0.05,0) {$V_2$}; \node[below] at (\Vc+0.05,0) {$V_3$};
+  \node[font=\footnotesize,above right] at (1.6,{4/1.6}) {$T_1$ (400 K)};
+  \node[font=\footnotesize,above] at (2.0,{\Cc/2.0}) {$T_2$};
+\end{tikzpicture}}
+
+% ---------- 7.17 ----------
+\cau{7.17} Một động cơ nhiệt hoạt động theo một chu trình Stirling gồm hai quá trình đẳng nhiệt và hai quá trình đẳng tích như ở hình bên dưới. Cho biết hệ số dãn nở $a = V_2/V_1$, nhiệt độ ban đầu $T_1$ và nhiệt độ cuối $T_2$, nhiệt dung phân tử đẳng tích $C_V$ của tác nhân. Hãy tính hiệu suất của động cơ và so sánh với hiệu suất của động cơ hoạt động theo chu trình Carnot.
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=1.1cm]
+  \hetruc{5.6}{4.3}{$V$}{$p$}
+  \draw[phu] (2.2,0)--(2.2,2.1); \draw[phu] (4.5,0)--(4.5,1.027);
+  \draw[dnhiet] plot[domain=2.2:4.5,samples=50] (\x,{7.92/\x});
+  \draw[dtich] (4.5,1.76)--(4.5,1.027);
+  \draw[dnhiet] plot[domain=4.5:2.2,samples=50] (\x,{4.62/\x});
+  \draw[dtich] (2.2,2.1)--(2.2,3.6);
+  \node[diem,label=above:(1)] at (2.2,3.6) {};
+  \node[diem,label=above right:{(2)\; $T_1$}] at (4.5,1.76) {};
+  \node[diem,label=below right:{(3)\; $T_2$}] at (4.5,1.027) {};
+  \node[diem,label=below left:(4)] at (2.2,2.1) {};
+  \node[below] at (2.2,0) {$V_1$}; \node[below] at (4.5,0) {$V_2$};
+  \node[font=\footnotesize] at (3.6,2.75) {$Q_{12}$ (dãn nở đẳng nhiệt)};
+  \node[font=\footnotesize,align=center,left] at (2.1,2.9) {$Q_{41}$\\(nung nóng\\đẳng tích)};
+  \node[font=\footnotesize,right] at (4.55,1.39) {$Q_{23}$ (làm lạnh đẳng tích)};
+  \node[font=\footnotesize] at (3.3,0.75) {$Q_{34}$ (nén đẳng nhiệt)};
+\end{tikzpicture}
+\end{center}
+
+% ---------- 7.18 ----------
+\canhhinhmh{%
+\cau{7.18} Một động cơ nhiệt thực hiện chu trình thuận nghịch gồm 3 quá trình, với tác nhân được xem là một chất khí lý tưởng có bậc tự do $i = 6$. Đầu tiên, tác nhân được biến đổi đẳng tích từ trạng thái ban đầu có $P_1 = 1$ atm và $V_1 = 2$ lít đến trạng thái thứ hai có áp suất tăng gấp ba. Sau đó, cho chất khí biến đổi đoạn nhiệt đến trạng thái thứ 3. Cuối cùng, biến đổi đẳng áp để trở về trạng thái ban đầu.
+\begin{ycau}
+  \item Tính áp suất $P_3$ và thể tích $V_3$ ở trạng thái thứ 3.
+  \item Tính công và nhiệt lượng của toàn bộ quá trình.
+  \item Tính hiệu suất của động cơ nhiệt trên.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=1.3cm,y=1cm]
+  \hetruc{3.2}{3.6}{$V$}{$P$}
+  \draw[phu] (0,3)--(1,3); \draw[phu] (1,0)--(1,1); \draw[phu] (2.2795,0)--(2.2795,1);
+  \draw[dtich] (1,1)--(1,3);
+  \draw[doan] plot[domain=1:2.2795,samples=50] (\x,{3*pow(\x,-4/3)});
+  \draw[dap] (2.2795,1)--(1,1);
+  \node[diem,label=below left:1] at (1,1) {};
+  \node[diem,label=above:2] at (1,3) {};
+  \node[diem,label=right:3] at (2.2795,1) {};
+  \node[left] at (0,1) {$P_1$}; \node[left] at (0,3) {$3P_1$};
+  \node[below] at (1,0) {$V_1$}; \node[below] at (2.2795,0) {$V_3$};
+\end{tikzpicture}}
+
+% ---------- 7.19 ----------
+\canhhinhmh{%
+\cau{7.19} Một động cơ nhiệt hoạt động theo chu trình gồm 3 quá trình. Ban đầu, tại trạng thái A, 2,34 mol chất khí lý tưởng đơn nguyên tử có áp suất $P_A = 1400$ kPa và thể tích $V_A = 9$ lít. Sau đó, chất khí biến đổi đẳng tích đến trạng thái B, rồi được nén đoạn nhiệt về trạng thái C có $V_C = 4$ lít. Cuối cùng, quá trình đẳng nhiệt đưa chất khí đó trở về trạng thái A ban đầu.
+\begin{ycau}
+  \item Xác định nhiệt độ $T_A$, $T_B$ và áp suất $P_C$ của chất khí trên.
+  \item Tính công và nhiệt lượng của từng quá trình và hiệu suất thực tế của động cơ trên.
+  \item So sánh hiệu suất thực tế với hiệu suất của một động cơ hoạt động theo chu trình Carnot thuận nghịch hoạt động giữa hai nhiệt độ của chu trình trên.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+  \hetruc{4.3}{3.7}{$V$}{$P$}
+  \draw[phu] (1.6,0)--(1.6,3.15); \draw[phu] (3.6,0)--(3.6,0.815);
+  \draw[dtich] (3.6,1.4)--(3.6,0.815);
+  \draw[doan] plot[domain=3.6:1.6,samples=50] (\x,{0.815*pow(\x/3.6,-5/3)});
+  \draw[dnhiet] plot[domain=1.6:3.6,samples=50] (\x,{5.04/\x});
+  \node[diem,label=above right:A] at (3.6,1.4) {};
+  \node[diem,label=right:B] at (3.6,0.815) {};
+  \node[diem,label=above:C] at (1.6,3.15) {};
+  \node[below] at (1.6,0) {$V_C$}; \node[below] at (3.6,0) {$V_A$};
+\end{tikzpicture}}
+
+% ---------- 7.20 ----------
+\canhhinh{%
+\cau{7.20} Hình bên biểu diễn sơ đồ biến đổi trạng thái của 1 mol khí lý tưởng đơn nguyên tử. Biết nhiệt độ ở trạng thái 1, 2, 3 lần lượt là $T_1 = 300$ K, $T_2 = 600$ K, và $T_3 = 455$ K.
+\begin{ycau}
+  \item Tính nhiệt lượng, công và độ biến thiên nội năng của chất khí trong toàn bộ quá trình.
+  \item Biết áp suất tại trạng thái (1) là 1 atm. Tính thể tích và áp suất của chất khí ở trạng thái (2) và (3).
+  \item Tính hiệu suất của động cơ nếu hoạt động theo chu trình trên.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+  \hetruc{3.8}{3.6}{}{}
+  \node[below] at (1.9,-0.25) {Thể tích};
+  \node[rotate=90,above] at (-0.2,1.8) {Áp suất};
+  \draw[dtich] (1,1)--(1,3);
+  \draw[doan] plot[domain=1:3,samples=50] (\x,{3/\x});
+  \draw[dap] (3,1)--(1,1);
+  \node[diem,label=left:1] at (1,1) {};
+  \node[diem,label=left:2] at (1,3) {};
+  \node[diem,label=right:3] at (3,1) {};
+  \node[font=\footnotesize,align=center] at (2.65,2.2) {Đoạn\\nhiệt};
+\end{tikzpicture}}
+
+% ---------- 7.21 ----------
+\canhhinhmh{%
+\cau{7.21} Một động cơ hoạt động theo chu trình Carnot thuận nghịch, có các thông số trạng thái như sau: $V_1 = 7,50~\ell$, $V_2 = 15,0~\ell$, $T_2 = 467$\oC{} và $T_3 = 258$\oC. Chất khí sử dụng trong động cơ là khí lưỡng nguyên tử, có $n = 0,50$ mol. Tính:
+\begin{ycau}
+  \item Áp suất của chất khí tại trạng thái 1 và 2.
+  \item Thể tích của chất khí tại trạng thái 3 và 4.
+  \item Công mà động cơ thực hiện trong quá trình $1 \to 2$.
+  \item Nhiệt lượng và chất khí bị mất trong quá trình $3 \to 4$.
+  \item Công của động cơ trong toàn bộ chu trình và hiệu suất của động cơ.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=1.15cm,y=0.85cm]
+  \pgfmathsetmacro{\Vb}{2.4}\pgfmathsetmacro{\Vc}{3.6}
+  \pgfmathsetmacro{\pb}{4/\Vb}
+  \pgfmathsetmacro{\pc}{\pb*pow(\Vb/\Vc,3)}
+  \pgfmathsetmacro{\Cc}{\Vc*\pc}
+  \pgfmathsetmacro{\Vd}{pow(4/\Cc,0.5)}
+  \pgfmathsetmacro{\pd}{\Cc/\Vd}
+  \hetruc{4.2}{4.7}{$V$}{$p$}
+  \draw[phu] (1,0)--(1,4); \draw[phu] (\Vb,0)--(\Vb,\pb);
+  \draw[dnhiet] plot[domain=1:\Vb,samples=50] (\x,{4/\x});
+  \draw[doan] plot[domain=\Vb:\Vc,samples=40] (\x,{\pb*pow(\x/\Vb,-3)});
+  \draw[dnhiet] plot[domain=\Vc:\Vd,samples=50] (\x,{\Cc/\x});
+  \draw[doan] plot[domain=\Vd:1,samples=40] (\x,{\pd*pow(\x/\Vd,-3)});
+  \node[diem,label=above:1] at (1,4) {};
+  \node[diem,label=above right:2] at (\Vb,\pb) {};
+  \node[diem,label=right:3] at (\Vc,\pc) {};
+  \node[diem,label=below left:4] at (\Vd,\pd) {};
+  \node[below] at (1,0) {$V_1$}; \node[below] at (\Vb,0) {$V_2$};
+\end{tikzpicture}}
+
+% ---------- 7.22 ----------
+\canhhinh{%
+\cau{7.22} Hình bên biểu diễn sơ đồ biến đổi trạng thái của 0,6 mol khí lý tưởng lưỡng nguyên tử. Biết quá trình từ trạng thái 2 sang trạng thái 3 là quá trình đoạn nhiệt.
+\begin{ycau}
+  \item Tính áp suất của chất khí ở trạng thái (2) và nhiệt độ ở trạng thái (1) và (3).
+  \item Tính nhiệt lượng, công và độ biến thiên nội năng của chất khí trong toàn bộ quá trình.
+  \item Tính hiệu suất của động cơ nếu hoạt động theo chu trình trên.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+  \hetruc{3.8}{3.6}{$V\,(\ell)$}{$P\,(\mathrm{atm})$}
+  \draw[phu] (0,1)--(1,1); \draw[phu] (0,2.8)--(1,2.8);
+  \draw[phu] (1,0)--(1,1); \draw[phu] (3,0)--(3,1);
+  \draw[dtich] (1,1)--(1,2.8);
+  \draw[doan] plot[domain=1:3,samples=50] (\x,{2.8*pow(\x,-0.937)});
+  \draw[dap] (3,1)--(1,1);
+  \node[diem,label=below left:1] at (1,1) {};
+  \node[diem,label=above:2] at (1,2.8) {};
+  \node[diem,label=right:3] at (3,1) {};
+  \node[left] at (0,1) {1,8};
+  \node[below] at (1,0) {8}; \node[below] at (3,0) {24};
+  \node[font=\footnotesize,align=center] at (2.6,2.1) {Đoạn\\nhiệt};
+\end{tikzpicture}}
+
+% ---------- 7.23 ----------
+\canhhinh{%
+\cau{7.23} Chu trình Otto là chu trình nhiệt động lý tưởng cho các động cơ đốt trong. Chu trình Otto gồm 4 quá trình nhiệt động theo thứ tự: đoạn nhiệt, đẳng tích, đoạn nhiệt và đẳng tích như hình vẽ. Động cơ của một xe ô tô hoạt động theo chu trình Otto lý tưởng có tỉ số nén $k = V_1/V_2 = 8,0$, sử dụng khí lý tưởng lưỡng nguyên tử. Biết $T_1 = 20$\oC, $T_3 = 750$\oC.
+\begin{ycau}
+  \item Tính áp suất và nhiệt độ khí ở trạng thái 2 và 4.
+  \item Tính công và nhiệt lượng của từng quá trình.
+  \item Tính hiệu suất của động cơ xe trên.
+  \item Chứng minh rằng hiệu suất của chu trình Otto có thể được tính theo công thức:
+  \[\eta = 1 - k^{1-\gamma}\]
+  với $k$ là tỉ số nén và $\gamma$ là hệ số Poisson. So sánh kết quả tính được ở câu (c).
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \hetruc{4.7}{3.7}{$V\,(\ell)$}{$P\,(\mathrm{kPa})$}
+  \draw[phu] (0,0.4)--(4,0.4); \draw[phu] (4,0)--(4,0.4);
+  \draw[phu] (0,3.2)--(0.6,3.2);
+  \draw[doan] plot[domain=4:0.6,samples=60] (\x,{0.4*pow(\x/4,-0.793)});
+  \draw[dtich] (0.6,{0.4*pow(0.15,-0.793)})--(0.6,3.2);
+  \draw[doan] plot[domain=0.6:4,samples=60] (\x,{3.2*pow(\x/0.6,-0.793)});
+  \draw[dtich] (4,{3.2*pow(4/0.6,-0.793)})--(4,0.4);
+  \node[diem,label=right:1] at (4,0.4) {};
+  \node[diem,label=left:2] at (0.6,{0.4*pow(0.15,-0.793)}) {};
+  \node[diem,label=right:3] at (0.6,3.2) {};
+  \node[diem,label=right:4] at (4,{3.2*pow(4/0.6,-0.793)}) {};
+  \node[left] at (0,0.4) {100}; \node[below] at (4,0) {0,5};
+  \node[font=\footnotesize,align=center] at (2.4,2) {Đoạn nhiệt};
+  \node[font=\scriptsize] at (2.6,0.2) {Đoạn nhiệt};
+\end{tikzpicture}}
+
+% ---------- 7.24 ----------
+\canhhinh{%
+\cau{7.24} Một khối khí lý tưởng ($i = 3$) dùng làm tác nhân của động cơ nhiệt thực hiện chu trình như hình bên, trong đó, quá trình (1-2), (3-4) là các quá trình đoạn nhiệt, quá trình (2-3) là quá trình đẳng áp, quá trình (4-1) là quá trình đẳng tích. Khối khí ở trạng thái (1) có nhiệt độ $t_1 = 27$\oC, thể tích $V_1$; ở trạng thái (2) có thể tích $V_2$; ở trạng thái (3) có thể tích $V_3$. Biết $V_1 = 4V_2$ và $V_3 = 1,5V_2$.
+\begin{ycau}
+  \item Tìm các nhiệt độ $T_2$, $T_3$, $T_4$ của tác nhân ở các trạng thái (2), (3), (4) tương ứng.
+  \item Tính hiệu suất nhiệt của động cơ này.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+  \hetruc{4}{3.6}{$V$}{$P$}
+  \draw[phu] (0,3)--(1,3); \draw[phu] (1,0)--(1,3); \draw[phu] (1.6,0)--(1.6,3);
+  \draw[phu] (0,{3*pow(1.6/3.4,1.6)})--(3.4,{3*pow(1.6/3.4,1.6)});
+  \draw[phu] (0,{3*pow(1/3.4,1.6)})--(3.4,{3*pow(1/3.4,1.6)});
+  \draw[phu] (3.4,0)--(3.4,{3*pow(1/3.4,1.6)});
+  \draw[doan] plot[domain=3.4:1,samples=50] (\x,{3*pow(\x,-1.6)});
+  \draw[dap] (1,3)--(1.6,3);
+  \draw[doan] plot[domain=1.6:3.4,samples=50] (\x,{3*pow(\x/1.6,-1.6)});
+  \draw[dtich] (3.4,{3*pow(1.6/3.4,1.6)})--(3.4,{3*pow(1/3.4,1.6)});
+  \node[diem,label=above:2] at (1,3) {};
+  \node[diem,label=above:3] at (1.6,3) {};
+  \node[diem,label=right:4] at (3.4,{3*pow(1.6/3.4,1.6)}) {};
+  \node[diem,label=right:1] at (3.4,{3*pow(1/3.4,1.6)}) {};
+  \node[left] at (0,3) {$P_2$};
+  \node[left] at (0,{3*pow(1.6/3.4,1.6)}) {$P_4$};
+  \node[left] at (0,{3*pow(1/3.4,1.6)}) {$P_1$};
+  \node[below] at (1,0) {$V_2$}; \node[below] at (1.6,0) {$V_3$};
+  \node[below] at (3.4,0) {$V_1$};
+\end{tikzpicture}}
+
+% ---------- 7.25 ----------
+\canhhinhmh{%
+\cau{7.25} Một động cơ nhiệt có $n = 2,34$ mol chất khí lý tưởng đơn nguyên tử hoạt động theo chu trình gồm 3 quá trình. Ban đầu, khí ở trạng thái (1), có áp suất $p_1 = 14\cdot10^{5}$ N/m$^2$ và thể tích $V_1 = 9,0$ lít. Sau đó, chất khí được biến đổi đẳng tích đến trạng thái (2), rồi được nén đoạn nhiệt về trạng thái (3) có thể tích $V_3 = 4,0$ lít. Cuối cùng, bằng quá trình đẳng nhiệt đưa chất khí đó trở về trạng thái (1) ban đầu. Cho $R = 8,31\cdot10^{3}$ J$\cdot$kmol$^{-1}\cdot$K$^{-1}$.
+\begin{ycau}
+  \item Xác định nhiệt độ $T_1$, $T_2$ và áp suất $p_3$ ở các trạng thái (1), (2), (3) của chất khí trên.
+  \item Tính công và nhiệt lượng khí nhận hoặc tỏa của từng quá trình.
+  \item Tính hiệu suất của động cơ trên.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+  \hetruc{4.3}{3.7}{$V$}{$p$}
+  \draw[phu] (1.6,0)--(1.6,3.15); \draw[phu] (3.6,0)--(3.6,0.815);
+  \draw[dtich] (3.6,1.4)--(3.6,0.815);
+  \draw[doan] plot[domain=3.6:1.6,samples=50] (\x,{0.815*pow(\x/3.6,-5/3)});
+  \draw[dnhiet] plot[domain=1.6:3.6,samples=50] (\x,{5.04/\x});
+  \node[diem,label=above right:(1)] at (3.6,1.4) {};
+  \node[diem,label=right:(2)] at (3.6,0.815) {};
+  \node[diem,label=above:(3)] at (1.6,3.15) {};
+  \node[below] at (1.6,0) {$V_3$}; \node[below] at (3.6,0) {$V_1$};
+\end{tikzpicture}}
+
+% ---------- 7.26 ----------
+\canhhinhmh{%
+\cau{7.26} Cho 2,0 kmol khí lý tưởng đơn nguyên tử thực hiện chu trình thuận nghịch khép kín. Trong đó, quá trình (1-2) là nén đẳng nhiệt, đưa khối khí đến trạng thái ``2'' có áp suất $P_2$, thể tích $V_2$. Sau đó, bằng quá trình dãn nở đẳng áp (2-3) đưa khối khí về trạng thái ``3'' có nhiệt độ $T_3$, thể tích $V_3$. Cuối cùng, thực hiện quá trình đẳng tích (3-1). Biết trạng thái ``1'' có nhiệt độ $T_1 = 600$ K, áp suất $P_1 = 10^{5}$ N/m$^2$, tỷ lệ giữa thể tích cực đại và cực tiểu của chu trình là $V_{\max}/V_{\min} = 4$. Biết $R = 8,31\cdot10^{3}$ J$\cdot$kmol$^{-1}\cdot$K$^{-1}$.
+\begin{ycau}
+  \item Vẽ chu trình trên mặt phẳng $(P, V)$.
+  \item Tính các thông số trạng thái $V_1$, $P_2$, $V_2$, $T_3$.
+  \item Tính nhiệt lượng thu hoặc toả trong mỗi quá trình.
+  \item Tính hiệu suất chu trình.
+\end{ycau}
+}{%
+\begin{tikzpicture}[x=0.9cm,y=0.75cm]
+  \hetruc{4.8}{4.8}{$V$}{$P$}
+  \draw[phu] (0,4)--(1,4); \draw[phu] (0,1)--(4,1);
+  \draw[phu] (1,0)--(1,4); \draw[phu] (4,0)--(4,1);
+  \draw[dnhiet] plot[domain=4:1,samples=60] (\x,{4/\x});
+  \draw[dap] (1,4)--(4,4);
+  \draw[dtich] (4,4)--(4,1);
+  \node[diem,label=right:1] at (4,1) {};
+  \node[diem,label=above:2] at (1,4) {};
+  \node[diem,label=above:3] at (4,4) {};
+  \node[left] at (0,1) {$P_1$}; \node[left] at (0,4) {$P_2$};
+  \node[below] at (1,0) {$V_2$}; \node[below] at (4,0) {$V_1$};
+\end{tikzpicture}}
+
+\end{document}
