@@ -78,7 +78,7 @@ const TF3 = [['D', 'Đúng'], ['S', 'Sai'], ['K', 'Không xác định']];
 window.TNParse = function (src, deText, daText) {
   const qs = [];
   const hasKXD = /KXĐ/.test(deText);
-  let part = 'I', section = '', heading = '', source = '', convention = '', m, cur = null;
+  let part = 'I', sawPart = false, section = '', heading = '', source = '', convention = '', m, cur = null;
   const rules = [];
   for (const raw of deText.replace(/\r/g, '').split('\n')) {
     const l = raw.replace(/^>\s?/, '');           // phần đầu đề có thể nằm trong khối trích dẫn
@@ -86,8 +86,8 @@ window.TNParse = function (src, deText, daText) {
     if ((m = /^\*\*Căn cứ:\*\*\s*(.*)$/.exec(l))) { source = md(m[1]); continue; }
     if ((m = /^\*\*Quy ước[^*]*:\*\*\s*(.*)$/.exec(l))) { convention = md(m[1]); continue; }
     if ((m = /^\s*-\s+(\*\*(?:Đ|S|KXĐ)[\s(][^*]*\*\*.*)$/.exec(l)) && hasKXD) { rules.push(m[1]); continue; }
-    if (/^#{1,3}\s*PH[ẦA]N\s+II\b/.test(l)) { part = 'II'; section = ''; cur = null; continue; }
-    if (/^#{1,3}\s*PH[ẦA]N\s+I\b/.test(l)) { part = 'I'; section = ''; cur = null; continue; }
+    if (/^#{1,3}\s*PH[ẦA]N\s+II\b/.test(l)) { part = 'II'; sawPart = true; section = ''; cur = null; continue; }
+    if (/^#{1,3}\s*PH[ẦA]N\s+I\b/.test(l)) { part = 'I'; sawPart = true; section = ''; cur = null; continue; }
     if ((m = /^#{2,4}\s+(.+)/.exec(l))) { section = m[1].replace(/\s*\(Câu[^)]*\)\s*$/, '').trim(); cur = null; continue; }
     if ((m = /^\*\*Câu (\d+)\.\*\*\s*(.*)$/.exec(l))) {
       cur = { n: +m[1], type: part === 'I' ? 'mc' : 'tf', part, section,
@@ -103,6 +103,8 @@ window.TNParse = function (src, deText, daText) {
   for (const q of qs) {
     q.stem = md(q.stemLines.join(' '));
     delete q.stemLines;
+    // đề không chia Phần I/II: câu không có phương án A–D là câu Đúng/Sai
+    if (!sawPart) { q.part = ''; if (!q.options.length) q.type = 'tf'; }
     if (q.type === 'tf') q.choices = hasKXD ? TF3 : TF2;
   }
 
@@ -120,7 +122,9 @@ window.TNParse = function (src, deText, daText) {
       close();
       a = byN[+m[1]] || null;
       if (!a) continue;
-      const v = m[2].trim();
+      let v = m[2].trim();
+      const par = /\(([^)]+)\)\s*$/.exec(v);           // "Đúng (Đ)", "Không xác định (KXĐ)"
+      if (par && TF_KEY[par[1].trim()]) v = par[1].trim();
       if (a.type === 'mc') { a.answer = v; a.wrong = {}; a.whyLines = []; mode = 'why'; }
       else a.answer = TF_KEY[v.toUpperCase()] || TF_KEY[v];
       continue;
@@ -128,6 +132,11 @@ window.TNParse = function (src, deText, daText) {
     if (/^#{1,2}\s/.test(l) || /^#{3}\s/.test(l)) { close(); continue; }   // hết phần đáp án của câu
     if (!a || !l || /^-{3,}$/.test(l) || l.startsWith('>')) continue;
     if ((m = /^\*(Module [^*]+)\*$/.exec(l))) { a.module = m[1]; continue; }
+    // "*Chương 19 — Tên chương · H Module 19-9 · Loại câu hỏi*"
+    if ((m = /^\*Chương\s+(\d+)\s*[—–-]\s*([^*·]+?)\s*·\s*([^*]+)\*$/.exec(l))) {
+      a.chapter = +m[1]; a.section = `Chương ${m[1]} · ${m[2]}`; a.module = m[3].replace(/^H\s+/, '');
+      continue;
+    }
     if (a.type === 'tf') { body.push(l); continue; }
     // câu bốn lựa chọn
     if ((m = /^\*\*(?:Vì sao đúng|Lời giải)\.\*\*\s*(.*)$/.exec(l))) { mode = 'why'; if (m[1]) a.whyLines.push(m[1]); continue; }

@@ -20,6 +20,13 @@ window.TN_SOURCES = [
     meta: 'Chương 19 và 20 · 60 câu bốn lựa chọn, 40 mệnh đề Đúng/Sai/Không xác định',
   },
   {
+    id: 'vldc1-xacminh-ch9-20',
+    course: 'vldc1',
+    de: 'data/vldc1/TracNghiem_XacMinh_Ch9-10-11-19-20_De.md',
+    da: 'data/vldc1/TracNghiem_XacMinh_Ch9-10-11-19-20_DapAn.md',
+    meta: 'Chương 9, 10, 11, 19 và 20 · 100 mệnh đề Đúng/Sai/Không xác định',
+  },
+  {
     id: 'vldc1-nhiet-ch5-7',
     course: 'vldc1',
     type: 'num',
