@@ -379,7 +379,6 @@ function renderQuiz(scrollTop) {
   const last = qz.questions.length - 1, isLast = S.cur === last;
   const lastDone = !!S.answers[qz.questions[last].n];
   const acts = [];
-  if (!answered && !isLast) acts.push(`<button class="btn" data-nav="skip">Bỏ qua ${NUM ? 'bài' : 'câu'} này</button>`);
   if (lastDone) acts.push(`<button class="btn primary" data-nav="finish">Hoàn thành</button>`);
   const side = `
     <button class="side prev" data-nav="prev" ${S.cur === 0 ? 'disabled' : ''} aria-label="${NUM ? 'Bài' : 'Câu'} trước"><span class="ar">←</span><span>${NUM ? 'Bài' : 'Câu'} trước</span></button>
