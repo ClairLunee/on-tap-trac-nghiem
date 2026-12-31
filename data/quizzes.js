@@ -46,4 +46,13 @@ window.TN_SOURCES = [
     hinh: 'data/vldc2/hinh-ch21-22/',
     meta: 'Chương 21 và 22 · 60 câu bốn lựa chọn, 40 mệnh đề Đúng/Sai/Không xác định',
   },
+  {
+    id: 'vldc2-ch23-24',
+    course: 'vldc2',
+    type: 'tex',
+    de: 'data/vldc2/de-trac-nghiem-ch23-24.tex',
+    da: 'data/vldc2/dap-an-trac-nghiem-ch23-24.tex',
+    hinh: 'data/vldc2/hinh-ch23-24/',
+    meta: 'Chương 23 và 24 · 60 câu bốn lựa chọn, 40 mệnh đề Đúng/Sai/Không xác định',
+  },
 ];

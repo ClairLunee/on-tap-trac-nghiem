@@ -1,0 +1,739 @@
+% Đề trắc nghiệm chương 23 và 24
+% Biên dịch được bằng LuaLaTeX, XeLaTeX hoặc pdfLaTeX (chạy hai lần).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\renewcommand{\figurename}{Hình}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\hyphenpenalty=10000
+\emergencystretch=3em
+
+% Câu hỏi: \cau{số}{câu dẫn}. Phương án: mỗi dòng một, hai hoặc bốn phương án.
+\newcommand{\cau}[2]{\par\bigskip\textbf{Câu #1.} #2\par\nopagebreak}
+\newcommand{\pa}[2]{\textbf{#1.} #2}
+\newcommand{\mot}[4]{\hspace*{1em}\pa{A}{#1}\par\nopagebreak\hspace*{1em}\pa{B}{#2}\par\nopagebreak
+  \hspace*{1em}\pa{C}{#3}\par\nopagebreak\hspace*{1em}\pa{D}{#4}\par}
+\newcommand{\hai}[4]{\hspace*{1em}\makebox[0.48\linewidth][l]{\pa{A}{#1}}\makebox[0.48\linewidth][l]{\pa{B}{#2}}\par\nopagebreak
+  \hspace*{1em}\makebox[0.48\linewidth][l]{\pa{C}{#3}}\makebox[0.48\linewidth][l]{\pa{D}{#4}}\par}
+\newcommand{\bon}[4]{\hspace*{1em}\makebox[0.24\linewidth][l]{\pa{A}{#1}}\makebox[0.24\linewidth][l]{\pa{B}{#2}}\makebox[0.24\linewidth][l]{\pa{C}{#3}}\makebox[0.24\linewidth][l]{\pa{D}{#4}}\par}
+% Phần II: \md{số}{tình huống}{mệnh đề}
+\newcommand{\md}[3]{\par\bigskip\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}\textbf{Câu #1.} #2\par
+  \hspace*{1em}\textit{Mệnh đề:} #3\end{minipage}\par}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Trắc nghiệm chương 23 và 24}\\[4pt]
+{\large Định luật Gauss. Điện thế}\\[4pt]
+Theo \textit{Fundamentals of Physics} (Halliday, Resnick, Walker), ấn bản 11
+\end{center}
+
+\textbf{Quy ước chung.} Mọi hiện tượng xét trong tĩnh điện, trong chân không, trừ khi đề nói khác. Vật dẫn đã ở trạng thái cân bằng tĩnh điện. Điện thế lấy $V=0$ ở vô cực, trừ khi đề nói khác. $\varepsilon_0$ là hằng số điện môi chân không, $e$ là điện tích nguyên tố, $q_{\text{enc}}$ là điện tích tổng nằm trong mặt Gauss.
+
+\section*{Phần I. Chọn một phương án đúng (câu 1 đến 60)}
+
+\subsection*{Mục 23-1. Thông lượng điện}
+
+\cau{1}{Một mặt kín hình trụ nằm trong điện trường đều $\vec E$ hướng dọc theo trục. Xét đáy mà các đường sức đi vào. Vector diện tích $d\vec A$ và thông lượng qua đáy này có đặc điểm nào?}
+\hai
+{$d\vec A$ ngược hướng $\vec E$, thông lượng dương}
+{$d\vec A$ ngược hướng $\vec E$, thông lượng âm}
+{$d\vec A$ cùng hướng $\vec E$, thông lượng dương}
+{$d\vec A$ cùng hướng $\vec E$, thông lượng âm}
+
+\cau{2}{Một mặt hở (không kín) nằm trong điện trường. Người ta đổi cách chọn, cho vector diện tích ở mọi mảnh hướng về phía ngược lại. Thông lượng qua mặt thay đổi thế nào?}
+\hai
+{Đổi dấu, giữ nguyên độ lớn}
+{Đổi cả dấu lẫn độ lớn}
+{Giữ nguyên dấu, đổi độ lớn}
+{Giữ nguyên cả dấu lẫn độ lớn}
+
+\cau{3}{Một tấm phẳng diện tích $A$ nằm trong điện trường đều $E$. Đường sức hợp với \emph{mặt phẳng của tấm} góc $\alpha$. Độ lớn thông lượng qua tấm bằng bao nhiêu?}
+\bon
+{$EA$}
+{$EA\tan\alpha$}
+{$EA\sin\alpha$}
+{$EA\cos\alpha$}
+
+\cau{4}{Một mặt có dạng nửa mặt cầu hở, bán kính $R$, nằm trong điện trường đều $\vec E$ hợp với trục của nó góc $\theta$ như Hình~\ref{h:4}. Độ lớn thông lượng tổng qua mặt cong bằng bao nhiêu?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\draw[thick] (-1.6,0) arc[start angle=180,end angle=360,radius=1.6];
+\draw[thick] (0,0) ellipse (1.6 and 0.32);
+\draw[dash dot] (0,-2.1) -- (0,2.3); \node[right] at (0,-2.0) {trục};
+\draw[->] (0,0) -- (315:1.6); \node[font=\small] at (0.98,-0.62) {$R$};
+\foreach \x in {-3.1,-2.4}{\draw[-{Stealth}] (\x,-1.4) -- ++(0.95,2.6);}
+\node[left] at (-2.75,0.3) {$\vec E$};
+\draw[-{Stealth}] (0,0.35) -- ++(0.62,1.7) node[right] {$\vec E$};
+\draw (0,1.35) arc[start angle=90,end angle=70,radius=1.0]; \node at (0.2,1.6) {$\theta$};
+\end{tikzpicture}
+\captionof{figure}{Nửa mặt cầu hở trong điện trường đều}\label{h:4}
+\end{minipage}\end{center}
+
+\bon
+{$\pi R^2E\cos\theta$}
+{$0$}
+{$2\pi R^2E\cos\theta$}
+{$\pi R^2E\sin\theta$}
+
+\cau{5}{Điện trường trong một vùng là $\vec E=cx^2\,\hat i$. Trên mặt nào dưới đây $E$ có cùng một giá trị tại mọi điểm, nên đưa được ra ngoài dấu tích phân mặt?}
+\hai
+{Mặt phẳng $x+y=x_0$}
+{Mặt cầu $r=x_0$}
+{Mặt phẳng $x=x_0$}
+{Mặt phẳng $y=y_0$}
+
+\subsection*{Mục 23-2. Định luật Gauss}
+
+\cau{6}{Một mặt Gauss hình hộp chứa hai hạt $+3q$ và $-5q$. Ngay sát bên ngoài có một hạt $+4q$. Một quả cầu nhỏ tích điện đều, điện tích tổng $+6q$, có tâm nằm đúng trên một mặt phẳng của hộp, nên một nửa quả cầu ở trong hộp. Giá trị $q_{\text{enc}}$ bằng bao nhiêu?}
+\bon
+{$+q$}
+{$+5q$}
+{$-2q$}
+{$+4q$}
+
+\cau{7}{Một mặt cầu Gauss bao quanh hạt $+q$ ở tâm. Đưa một hạt $+Q$ từ rất xa đến ngay sát bên ngoài mặt cầu. Điện trường trên mặt cầu và thông lượng tổng qua mặt cầu thay đổi thế nào?}
+\mot
+{Điện trường thay đổi, thông lượng tổng giữ nguyên}
+{Điện trường giữ nguyên, thông lượng tổng giữ nguyên}
+{Điện trường thay đổi, thông lượng tổng thay đổi}
+{Điện trường giữ nguyên, thông lượng tổng thay đổi}
+
+\cau{8}{Hai mặt cầu Gauss bán kính $r$ và $2r$ cùng có tâm tại một hạt tích điện. So với mặt cầu nhỏ, thông lượng tổng và độ lớn điện trường trên mặt cầu lớn như thế nào?}
+\mot
+{Thông lượng gấp bốn lần, trường còn một phần tư}
+{Thông lượng bằng nhau, trường còn một nửa}
+{Thông lượng gấp bốn lần, trường bằng nhau}
+{Thông lượng bằng nhau, trường còn một phần tư}
+
+\cau{9}{Một hạt $q$ nằm đúng tại một đỉnh của hình lập phương. Thông lượng qua \emph{mỗi} mặt không chứa đỉnh đó bằng bao nhiêu?}
+\bon
+{$\dfrac{q}{24\varepsilon_0}$}
+{$\dfrac{q}{8\varepsilon_0}$}
+{$\dfrac{q}{6\varepsilon_0}$}
+{$\dfrac{q}{3\varepsilon_0}$}
+
+\cau{10}{Trong vùng có trường $\vec E=cx^2\,\hat i$, một hình lập phương cạnh $a$ có hai mặt nằm tại $x=b$ và $x=b+a$ (Hình~\ref{h:10}). Điện tích tổng trong hình lập phương bằng bao nhiêu?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\draw[->] (-0.8,0) -- (7,0) node[right] {$x$}; \draw[->] (0,-0.4) -- (0,2.9) node[left] {$y$};
+\draw[thick] (2.4,0) rectangle (4.4,2); \draw[thick] (2.4,2) -- (3.0,2.55) -- (5.0,2.55) -- (4.4,2); \draw[thick] (5.0,2.55) -- (5.0,0.55) -- (4.4,0);
+\node[below] at (2.4,-0.02) {$b$}; \node[below] at (4.4,-0.02) {$b+a$};
+\node[below left] at (0,0) {$O$};
+\draw[-{Stealth}] (1.3,1.3) -- (1.9,1.3); \draw[-{Stealth}] (5.4,1.3) -- (7.0,1.3); \node[above] at (6.2,1.3) {$\vec E$};
+\end{tikzpicture}
+\captionof{figure}{Hình lập phương cạnh $a$ trong trường $\vec E=cx^2\,\hat i$}\label{h:10}
+\end{minipage}\end{center}
+
+\hai
+{$\varepsilon_0ca^2(b+a)^2$}
+{$\varepsilon_0ca^3(2b+a)$}
+{$\varepsilon_0ca^2(2b^2+2ab+a^2)$}
+{$\varepsilon_0ca^4$}
+
+\cau{11}{Hạt $q$ nằm lệch tâm bên trong một mặt cầu Gauss bán kính $r$. Điều gì khiến ta không thể suy ra $E$ tại một điểm trên mặt từ $E\cdot4\pi r^2=q/\varepsilon_0$?}
+\mot
+{$E$ và góc giữa $\vec E$ với $d\vec A$ thay đổi trên mặt}
+{Điện tích được bao trong mặt nhỏ hơn giá trị $q$}
+{Thông lượng tổng qua mặt không còn bằng $q/\varepsilon_0$ như trước}
+{Diện tích mặt cầu tính từ hạt không còn bằng $4\pi r^2$}
+
+\cau{12}{Giả sử trường của một hạt có hướng xuyên tâm và độ lớn tỉ lệ với $1/r^n$. Thông lượng qua mặt cầu bán kính $r$ có tâm tại hạt tỉ lệ với biểu thức nào?}
+\bon
+{$r^{\,n-2}$}
+{$r^{\,0}$}
+{$r^{\,2-n}$}
+{$r^{\,-n}$}
+
+\cau{13}{Thông lượng điện tổng qua một mặt kín là số dương. Kết luận nào chắc chắn đúng?}
+\hai
+{Trường hướng ra ngoài tại mọi điểm}
+{Điện tích tổng bên trong mặt là dương}
+{Mọi hạt bên trong mặt đều dương}
+{Bên ngoài mặt không có điện tích nào}
+
+\subsection*{Mục 23-3. Vật dẫn tích điện cô lập}
+
+\cau{14}{Đặc điểm nào cho biết một vật dẫn đang ở trạng thái cân bằng tĩnh điện?}
+\hai
+{Trường tổng trong kim loại bằng 0}
+{Lực tổng lên cả vật bằng 0}
+{Điện tích dư trên vật bằng 0}
+{Trường sát mặt ngoài bằng 0}
+
+\cau{15}{Một khối kim loại trung hòa được đặt vào điện trường ngoài và đạt cân bằng. Trường tổng trong kim loại bằng 0 là do cơ chế nào?}
+\mot
+{Lớp mặt kim loại chặn không cho trường ngoài đi qua}
+{Electron dẫn hấp thụ dần năng lượng của trường ngoài}
+{Điện tích trên mặt tạo trường triệt tiêu trường ngoài}
+{Electron dẫn rời khỏi toàn bộ phần bên trong khối}
+
+\cau{16}{Trên mặt một vật dẫn tích điện có dạng quả trứng, mật độ điện tích mặt tại điểm $A$ gấp đôi tại điểm $B$. So sánh điện trường ngay sát mặt ngoài tại $A$ và $B$.}
+\hai
+{$E_A$ gấp đôi $E_B$, đều hướng từ tâm ra}
+{$E_A$ gấp đôi $E_B$, đều vuông góc với mặt}
+{$E_A$ gấp bốn $E_B$, đều vuông góc với mặt}
+{$E_A$ bằng $E_B$, đều vuông góc với mặt}
+
+\cau{17}{Hai vỏ cầu dẫn đồng tâm như Hình~\ref{h:17}. Vỏ trong mang điện tích tổng $Q_1$, vỏ ngoài mang điện tích tổng $Q_2$. Điện tích trên mặt trong và mặt ngoài của vỏ ngoài lần lượt bằng bao nhiêu?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\fill[gray!35,even odd rule] (0,0) circle (2.1) (0,0) circle (1.7);
+\fill[gray!35,even odd rule] (0,0) circle (1.0) (0,0) circle (0.7);
+\draw (0,0) circle (2.1) (0,0) circle (1.7) (0,0) circle (1.0) (0,0) circle (0.7);
+\draw[thin] (0.6,0.6) -- (2.5,1.7) node[right] {vỏ trong, điện tích tổng $Q_1$};
+\draw[thin] (1.85,-0.4) -- (2.5,-0.8) node[right] {vỏ ngoài, điện tích tổng $Q_2$};
+\end{tikzpicture}
+\captionof{figure}{Hai vỏ cầu dẫn đồng tâm (mặt cắt)}\label{h:17}
+\end{minipage}\end{center}
+
+\hai
+{$+Q_1$ và $Q_2-Q_1$}
+{$-Q_1$ và $Q_1+Q_2$}
+{$-Q_1$ và $Q_2$}
+{$0$ và $Q_2$}
+
+\cau{18}{Một bản kim loại mỏng, rộng, cô lập, mỗi mặt có diện tích $A$. Bản mang điện tích \emph{tổng} $Q>0$. Bỏ qua mép. Độ lớn điện trường ngay sát một mặt bằng bao nhiêu?}
+\bon
+{$\dfrac{Q}{\varepsilon_0A}$}
+{$\dfrac{Q}{4\varepsilon_0A}$}
+{$\dfrac{Q}{2\varepsilon_0A}$}
+{$\dfrac{2Q}{\varepsilon_0A}$}
+
+\cau{19}{Để tìm trường sát mặt vật dẫn, dùng một hình trụ Gauss nhỏ có một đáy trong kim loại, một đáy ở ngoài. Vì sao phần mặt cong nằm \emph{bên ngoài} kim loại không đóng góp thông lượng?}
+\hai
+{Trường ở đó có độ lớn bằng 0}
+{Các phần đối diện triệt tiêu lẫn nhau}
+{Trường ở đó vuông góc với $d\vec A$}
+{Phần mặt đó không bao điện tích nào}
+
+\subsection*{Mục 23-4. Đối xứng trụ}
+
+\cau{20}{Tại khoảng cách $r$, một đường điện tích dài vô hạn và một hạt cho điện trường có độ lớn bằng nhau. Tại khoảng cách $2r$, so sánh hai trường.}
+\hai
+{Trường của đường bằng trường của hạt}
+{Trường của đường gấp bốn của hạt}
+{Trường của đường bằng nửa của hạt}
+{Trường của đường gấp đôi của hạt}
+
+\cau{21}{Một ống nhựa rất dài có bán kính trong $a$, bán kính ngoài $b$, tích điện đều trong phần nhựa với mật độ khối $\rho$. Độ lớn điện trường tại khoảng cách $r$ đến trục, với $a<r<b$, bằng bao nhiêu?}
+\bon
+{$\dfrac{\rho(b^2-a^2)}{2\varepsilon_0r}$}
+{$\dfrac{\rho r}{2\varepsilon_0}$}
+{$\dfrac{\rho(r-a)}{2\varepsilon_0}$}
+{$\dfrac{\rho(r^2-a^2)}{2\varepsilon_0r}$}
+
+\cau{22}{Một thanh tích điện đều có chiều dài hữu hạn. Lấy mặt Gauss hình trụ đồng trục, bán kính cỡ chiều dài thanh. Bước nào trong cách suy ra $E=\lambda/2\pi\varepsilon_0r$ không còn dùng được?}
+\hai
+{Viết thông lượng tổng bằng $q_{\text{enc}}/\varepsilon_0$}
+{Đưa $E$ ra ngoài dấu tích phân mặt}
+{Tính điện tích bao trong bằng $\lambda h$}
+{Chọn mặt trụ làm mặt kín}
+
+\subsection*{Mục 23-5. Đối xứng phẳng}
+
+\cau{23}{Công thức $E=\sigma/2\varepsilon_0$ không dùng được ở gần mép một tấm nhựa tích điện đều. Nguyên nhân là gì?}
+\mot
+{Định luật Gauss không đúng ở gần mép}
+{Mật độ điện tích giảm về 0 ở mép}
+{Đường sức bị đứt đoạn ở gần mép}
+{Phân bố quanh điểm đó mất đối xứng phẳng}
+
+\cau{24}{Hai bản kim loại rộng, giống nhau. Khi ở xa nhau, bản thứ nhất có mật độ $+\sigma_1$ trên mỗi mặt, bản thứ hai có $-\sigma_1$ trên mỗi mặt. Đưa hai bản lại gần và song song. Độ lớn trường ở giữa và ở phía ngoài hai bản bằng bao nhiêu?}
+\hai
+{Giữa: $\sigma_1/\varepsilon_0$; ngoài: $\sigma_1/\varepsilon_0$}
+{Giữa: $2\sigma_1/\varepsilon_0$; ngoài: $\sigma_1/\varepsilon_0$}
+{Giữa: $\sigma_1/\varepsilon_0$; ngoài: $0$}
+{Giữa: $2\sigma_1/\varepsilon_0$; ngoài: $0$}
+
+\cau{25}{Ba tấm nhựa rộng song song có mật độ điện tích mặt lần lượt là $+\sigma$, $-2\sigma$, $+\sigma$ (Hình~\ref{h:25}). Độ lớn điện trường ở vùng giữa tấm thứ nhất và tấm thứ hai bằng bao nhiêu?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\foreach \x/\s in {0/{+\sigma},2.4/{-2\sigma},4.8/{+\sigma}}{\draw[line width=2.4pt] (\x,-1.1) -- (\x,1.1); \node[above] at (\x,1.15) {$\s$};}
+\node[font=\small,align=center] at (1.2,0) {vùng\\cần tìm};
+\end{tikzpicture}
+\captionof{figure}{Ba tấm nhựa rộng song song (nhìn cạnh)}\label{h:25}
+\end{minipage}\end{center}
+
+\bon
+{$\dfrac{\sigma}{\varepsilon_0}$}
+{$\dfrac{2\sigma}{\varepsilon_0}$}
+{$\dfrac{\sigma}{2\varepsilon_0}$}
+{$0$}
+
+\cau{26}{Một tấm nhựa rộng, tích điện đều với mật độ $\sigma$, được đặt trong một trường ngoài đều có hướng bất kỳ. Khi đi từ sát mặt này sang sát mặt kia của tấm, thành phần trường vuông góc với tấm thay đổi một lượng có độ lớn bằng bao nhiêu?}
+\bon
+{$\dfrac{2\sigma}{\varepsilon_0}$}
+{$\dfrac{\sigma}{2\varepsilon_0}$}
+{$0$}
+{$\dfrac{\sigma}{\varepsilon_0}$}
+
+\subsection*{Mục 23-6. Đối xứng cầu}
+
+\cau{27}{Một quả cầu nhựa bán kính $a$ tích điện đều nằm ở tâm một vỏ cầu kim loại trung hòa có bán kính trong $b$, bán kính ngoài $c$. Đồ thị nào trong Hình~\ref{h:27} biểu diễn đúng độ lớn $E$ theo khoảng cách $r$ đến tâm?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\foreach \i/\dx/\dy in {1/0/0,2/7.2/0,3/0/-3.7,4/7.2/-3.7}{
+\begin{scope}[shift={(\dx,\dy)}]
+\draw[->] (0,0) -- (5.6,0) node[right] {$r$}; \draw[->] (0,0) -- (0,2.3) node[left] {$E$};
+\foreach \p/\l in {1/a,2/b,2.8/c}{\draw (\p,0.06) -- (\p,-0.06); \node[below] at (\p,-0.06) {$\l$};}
+\node at (4.6,1.8) {(\i)};
+\end{scope}}
+\begin{scope}[very thick]
+\draw (0,0) -- (1,0); \draw[domain=1:2,samples=30] plot (\x,{1.9/\x/\x}); \draw (2,0) -- (2.8,0); \draw[domain=2.8:5.3,samples=30] plot (\x,{1.9/\x/\x});
+\begin{scope}[shift={(7.2,0)}]\draw (0,0) -- (1,1.9); \draw[domain=1:5.3,samples=50] plot (\x,{1.9/\x/\x});\end{scope}
+\begin{scope}[shift={(0,-3.7)}]\draw (0,0) -- (1,1.9); \draw[domain=1:2,samples=30] plot (\x,{1.9/\x/\x}); \draw (2,0) -- (2.8,0); \draw[domain=2.8:5.3,samples=30] plot (\x,{1.9/\x/\x});\end{scope}
+\begin{scope}[shift={(7.2,-3.7)}]\draw (0,0) -- (1,1.9); \draw[domain=1:2,samples=30] plot (\x,{1.9/\x/\x}); \draw (2,0) -- (5.3,0);\end{scope}
+\end{scope}
+\foreach \dx/\dy in {0/0,0/-3.7,7.2/-3.7}{\draw[densely dotted] (\dx+2,\dy) -- (\dx+2,{\dy+0.475});}
+\foreach \dx/\dy in {0/0,0/-3.7}{\draw[densely dotted] (\dx+2.8,\dy) -- (\dx+2.8,{\dy+0.242});}
+\draw[densely dotted] (1,0) -- (1,1.9);
+\end{tikzpicture}
+\captionof{figure}{Bốn đồ thị $E(r)$ cho hệ quả cầu nhựa và vỏ kim loại}\label{h:27}
+\end{minipage}\end{center}
+
+\hai
+{Đồ thị (1)}
+{Đồ thị (2)}
+{Đồ thị (3)}
+{Đồ thị (4)}
+
+\cau{28}{Một quả cầu nhựa bán kính $R$ có mật độ khối $\rho=\alpha/r$, với $\alpha$ là hằng số dương và $r$ là khoảng cách đến tâm. Độ lớn điện trường tại điểm có $0<r<R$ bằng bao nhiêu?}
+\bon
+{$\dfrac{\alpha}{3\varepsilon_0}$}
+{$\dfrac{\alpha r}{2\varepsilon_0}$}
+{$\dfrac{\alpha}{\varepsilon_0}$}
+{$\dfrac{\alpha}{2\varepsilon_0}$}
+
+\cau{29}{Một quả cầu nhựa bán kính $R$ mang điện tích $+Q$ phân bố đều. Tại đúng tâm có thêm một hạt $-Q$. Độ lớn điện trường tại $r=R/2$ bằng bao nhiêu?}
+\bon
+{$0$}
+{$\dfrac{7Q}{8\pi\varepsilon_0R^2}$}
+{$\dfrac{Q}{\pi\varepsilon_0R^2}$}
+{$\dfrac{Q}{8\pi\varepsilon_0R^2}$}
+
+\cau{30}{Một quả cầu nhựa bán kính $R$ có mật độ $\rho(r)$ thay đổi theo $r$. Muốn tìm $E$ tại điểm có $r<R$ từ $q'=\displaystyle\int\rho\,4\pi x^2\,dx$, phải lấy cận tích phân nào?}
+\hai
+{Từ $0$ đến $R$}
+{Từ $r$ đến $\infty$}
+{Từ $r$ đến $R$}
+{Từ $0$ đến $r$}
+
+\subsection*{Mục 24-1. Điện thế}
+
+\cau{31}{Một điện tích thử $q_0$ đặt tại $P$ có thế năng $U$, và điện thế tại $P$ do các nguồn cố định gây ra là $V$. Thay $q_0$ bằng $-2q_0$. Điện thế và thế năng mới bằng bao nhiêu?}
+\hai
+{Điện thế $V$, thế năng $-2U$}
+{Điện thế $-V/2$, thế năng $U$}
+{Điện thế $V$, thế năng $2U$}
+{Điện thế $-2V$, thế năng $-2U$}
+
+\cau{32}{Một proton và một hạt alpha (điện tích $+2e$, khối lượng gấp khoảng bốn lần) được tăng tốc từ trạng thái nghỉ qua cùng một hiệu điện thế có độ lớn 1 V. Động năng của chúng lần lượt bằng bao nhiêu?}
+\hai
+{1 eV và 1 eV}
+{1 eV và 2 eV}
+{1 eV và 4 eV}
+{1 eV và 8 eV}
+
+\cau{33}{Lực tĩnh điện là lực bảo toàn. Một hạt được mang đi một vòng kín trong trường tĩnh điện. Công của trường trên cả vòng có đặc điểm nào?}
+\mot
+{Bằng 0 với mọi vòng kín và mọi hạt}
+{Tỉ lệ thuận với độ dài của vòng kín}
+{Khác 0 khi vòng bao quanh một điện tích}
+{Bằng 0 chỉ với vòng nằm trên mặt đẳng thế}
+
+\cau{34}{Một electron chỉ chịu lực điện và đi từ nơi có điện thế thấp đến nơi có điện thế cao. Thế năng $U$ và động năng $K$ của electron thay đổi thế nào?}
+\hai
+{$U$ tăng, $K$ giảm}
+{$U$ giảm, $K$ giảm}
+{$U$ giảm, $K$ tăng}
+{$U$ tăng, $K$ tăng}
+
+\cau{35}{Một tác nhân ngoài đưa hạt $(m,q)$ từ trạng thái nghỉ tại nơi có điện thế $V_i$ đến nơi có điện thế $V_f$. Khi tới nơi, hạt có tốc độ $v$. Công của tác nhân ngoài bằng bao nhiêu?}
+\hai
+{$q(V_f-V_i)+\frac12mv^2$}
+{$q(V_i-V_f)+\frac12mv^2$}
+{$q(V_f-V_i)$}
+{$q(V_f-V_i)-\frac12mv^2$}
+
+\subsection*{Mục 24-2. Mặt đẳng thế và điện trường}
+
+\cau{36}{Điều nào chắc chắn đúng với một mặt đẳng thế?}
+\mot
+{Điện trường tại mọi điểm trên mặt bằng 0}
+{Điện thế tại mọi điểm trên mặt bằng 0}
+{Độ lớn trường tại mọi điểm trên mặt bằng nhau}
+{Công của trường giữa hai điểm trên mặt bằng 0}
+
+\cau{37}{Điện trường đều có độ lớn $E$, hướng theo chiều $+x$. Hiệu điện thế $V_B-V_A$ giữa $A(0,0)$ và $B(d,h)$, với $d,h>0$, bằng bao nhiêu?}
+\bon
+{$+Ed$}
+{$-Ed$}
+{$-E(d+h)$}
+{$-E\sqrt{d^2+h^2}$}
+
+\cau{38}{Hình~\ref{h:38} vẽ các mặt đẳng thế (nhìn cạnh) có hiệu điện thế giữa hai mặt liền nhau bằng nhau. Một electron được đặt lần lượt tại $M$, $N$, $P$. Lực điện lên nó lớn nhất ở đâu, và hướng nào?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\foreach \x/\v in {0/40,2.8/30,3.7/20,5.6/10,8.6/0}{\draw (\x,0) -- (\x,2.2); \node[above] at (\x,2.2) {\v{} V};}
+\fill (1.4,1) circle (2pt) node[above=2pt] {$M$}; \fill (3.25,1) circle (2pt) node[above=2pt] {$N$}; \fill (7.1,1) circle (2pt) node[above=2pt] {$P$};
+\end{tikzpicture}
+\captionof{figure}{Các mặt đẳng thế (nhìn cạnh) và ba điểm $M$, $N$, $P$}\label{h:38}
+\end{minipage}\end{center}
+
+\hai
+{Tại $P$, hướng sang phải}
+{Tại $N$, hướng sang phải}
+{Tại $M$, hướng sang trái}
+{Tại $N$, hướng sang trái}
+
+\cau{39}{Có người viết $\vec E=cy\,\hat i$, với $c\neq0$, cho một vùng không gian. Tính $\int\vec E\cdot d\vec s$ từ $(0,0)$ đến $(a,a)$ theo hai đường gấp khúc: qua $(a,0)$ được $0$, qua $(0,a)$ được $ca^2$. Từ đó kết luận được điều gì?}
+\hai
+{Trường này chỉ có điện thế khi $a$ nhỏ}
+{Điện thế tại $(a,a)$ có hai giá trị}
+{Đây không thể là một trường tĩnh điện}
+{Đường đi ngắn hơn cho kết quả đúng}
+
+\cau{40}{Trong điện trường đều $E$, một hạt được mang từ $i$ đến $f$ theo cung phần tư đường tròn bán kính $R$ như Hình~\ref{h:40}. Hiệu điện thế $V_f-V_i$ bằng bao nhiêu?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\foreach \y in {-0.4,0.6,1.6,2.6}{\draw[gray,-{Stealth}] (-1.2,\y) -- (4.2,\y);} \node[right] at (4.2,1.1) {$\vec E$};
+\draw[very thick] (0,2.2) arc[start angle=90,end angle=0,radius=2.2];
+\draw[dashed] (0,0) -- (0,2.2); \draw[dashed] (0,0) -- (2.2,0);
+\node[left] at (0,1.1) {$R$}; \node[below] at (1.1,0) {$R$};
+\fill (0,2.2) circle (2.2pt) node[above left] {$i$}; \fill (2.2,0) circle (2.2pt) node[below right] {$f$};
+\end{tikzpicture}
+\captionof{figure}{Cung phần tư đường tròn từ $i$ đến $f$ trong điện trường đều}\label{h:40}
+\end{minipage}\end{center}
+
+\bon
+{$-ER$}
+{$0$}
+{$-\sqrt2\,ER$}
+{$-\dfrac{\pi ER}{2}$}
+
+\subsection*{Mục 24-3. Điện thế của hạt tích điện}
+
+\cau{41}{Mốc $V=0$ được dời từ vô cực đến một điểm $A$ có điện thế cũ khác 0. Các giá trị $V$ tại từng điểm và hiệu điện thế giữa hai điểm bất kỳ thay đổi thế nào?}
+\mot
+{Giá trị $V$ đổi, hiệu điện thế giữ nguyên}
+{Giá trị $V$ đổi, hiệu điện thế đổi}
+{Giá trị $V$ giữ nguyên, hiệu điện thế đổi}
+{Giá trị $V$ giữ nguyên, hiệu điện thế giữ nguyên}
+
+\cau{42}{Mười hai electron rải đều trên một vòng tròn bán kính $R$. Sau đó chúng được dồn về một cung $120^\circ$ của chính vòng đó. Lấy $V=0$ ở vô cực. Điện thế và độ lớn điện trường tại tâm thay đổi thế nào?}
+\mot
+{Điện thế giữ nguyên, điện trường vẫn bằng 0}
+{Điện thế thay đổi, điện trường vẫn bằng 0}
+{Điện thế thay đổi, điện trường tăng từ 0}
+{Điện thế giữ nguyên, điện trường tăng từ 0}
+
+\cau{43}{Hạt $+q$ nằm tại $x=0$, hạt $-4q$ nằm tại $x=L$. Lấy $V=0$ ở vô cực. Điểm nằm \emph{giữa} hai hạt trên trục $x$ có điện thế bằng 0 ở tọa độ nào?}
+\bon
+{$\dfrac{4L}{5}$}
+{$\dfrac L5$}
+{$\dfrac L3$}
+{$\dfrac L4$}
+
+\cau{44}{Với một hạt, ta lấy được $V=0$ ở vô cực. Với một đường điện tích dài vô hạn thì không làm được như vậy. Nguyên nhân là gì?}
+\mot
+{Trường của đường không giảm về 0 ở xa}
+{Lực của đường điện tích không phải lực bảo toàn}
+{Điện thế quanh đường không có giá trị xác định}
+{Tích phân của $1/r$ đến vô cực không hữu hạn}
+
+\subsection*{Mục 24-4. Điện thế của lưỡng cực}
+
+\cau{45}{Một nguyên tử trung hòa được đặt trong điện trường hướng sang phải. Mômen lưỡng cực cảm ứng của nguyên tử có đặc điểm nào?}
+\mot
+{Hướng sang trái, mất đi khi bỏ trường}
+{Hướng sang trái, còn lại khi bỏ trường}
+{Hướng sang phải, mất đi khi bỏ trường}
+{Hướng sang phải, còn lại khi bỏ trường}
+
+\cau{46}{Điện thế tại một điểm trên trục lưỡng cực, về phía hạt dương, cách tâm $r\gg d$, là $V_0$. Tại điểm cách tâm $2r$ theo hướng $\theta=60^\circ$ so với $\vec p$, điện thế bằng bao nhiêu?}
+\bon
+{$\dfrac{V_0}{4}$}
+{$\dfrac{V_0}{8}$}
+{$\dfrac{V_0}{16}$}
+{$\dfrac{V_0}{2}$}
+
+\cau{47}{Trong Hình~\ref{h:47}, $P$ ở rất xa lưỡng cực, $r\gg d$. Phép gần đúng nào dẫn đến $r_{(-)}-r_{(+)}\approx d\cos\theta$?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\draw[dash dot] (0,-1.4) -- (0,3.2);
+\coordinate (P) at (4.6,3.0);
+\draw (0,0.7) -- node[above,sloped] {$r_{(+)}$} (P); \draw (0,-0.7) -- node[below,sloped] {$r_{(-)}$} (P); \draw[dashed] (0,0) -- (P);
+\fill (0,0.7) circle (2.6pt) node[left=3pt] {$+q$}; \fill (0,-0.7) circle (2.6pt) node[left=3pt] {$-q$};
+\fill (P) circle (2pt) node[right=2pt] {$P$}; \fill (0,0) circle (1.4pt) node[left=2pt] {$O$};
+\draw (0,0.42) arc[start angle=90,end angle=33.1,radius=0.42]; \node at (0.36,0.52) {$\theta$};
+\draw[<->] (-1.1,-0.7) -- node[left] {$d$} (-1.1,0.7);
+\end{tikzpicture}
+\captionof{figure}{Lưỡng cực và điểm $P$ ở xa}\label{h:47}
+\end{minipage}\end{center}
+
+\hai
+{Điểm $P$ nằm gần trục của lưỡng cực}
+{Góc $\theta$ giữa $OP$ và trục rất nhỏ}
+{Hai đoạn nối đến $P$ gần như song song}
+{Hai đoạn nối đến $P$ dài bằng nhau}
+
+\subsection*{Mục 24-5. Điện thế của phân bố liên tục}
+
+\cau{48}{Tính điện thế tại $P$ trên trục của đĩa tích điện đều bán kính $R$, cách tâm $z$, bằng cách chia đĩa thành các vòng bán kính $R'$. Trong $dV=\dfrac{1}{4\pi\varepsilon_0}\dfrac{dq}{r}$ của một vòng, $r$ bằng bao nhiêu?}
+\bon
+{$z$}
+{$\sqrt{z^2+R^2}$}
+{$\sqrt{z^2+R'^2}$}
+{$R'$}
+
+\cau{49}{Thanh nhựa dài $L$ có mật độ dài $\lambda=cx$, với $c>0$ và $x$ đo từ đầu gần $P$. Điểm $P$ nằm trên đường kéo dài, cách đầu này một khoảng $a$ (Hình~\ref{h:49}). Lấy $V=0$ ở vô cực. Điện thế tại $P$ bằng bao nhiêu?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\draw[line width=3pt] (2.2,0) -- (6.4,0); \draw[dashed] (0,0) -- (2.2,0);
+\fill (0,0) circle (2pt) node[above] {$P$};
+\draw[->] (2.2,0.45) -- (3.9,0.45) node[right] {$x$}; \draw (2.2,0.3) -- (2.2,0.6); \node[above,font=\small] at (2.2,0.6) {$x=0$};
+\draw[<->] (0,-0.45) -- node[below] {$a$} (2.2,-0.45); \draw[<->] (2.2,-0.45) -- node[below] {$L$} (6.4,-0.45);
+\end{tikzpicture}
+\captionof{figure}{Thanh có mật độ $\lambda=cx$ và điểm $P$ trên đường kéo dài}\label{h:49}
+\end{minipage}\end{center}
+
+\mot
+{$\dfrac{c}{4\pi\varepsilon_0}\left[L+a\ln\dfrac{a+L}{a}\right]$}
+{$\dfrac{c}{4\pi\varepsilon_0}\,\dfrac{L^2}{2a+L}$}
+{$\dfrac{c}{4\pi\varepsilon_0}\,L\ln\dfrac{a+L}{a}$}
+{$\dfrac{c}{4\pi\varepsilon_0}\left[L-a\ln\dfrac{a+L}{a}\right]$}
+
+\cau{50}{Để tính $\displaystyle\int_0^R\frac{R'\,dR'}{\sqrt{z^2+R'^2}}$, đặt $u=z^2+R'^2$. Tích phân theo $u$ có cận nào?}
+\mot
+{Từ $0$ đến $z^2+R^2$}
+{Từ $z$ đến $\sqrt{z^2+R^2}$}
+{Từ $z^2$ đến $z^2+R^2$}
+{Từ $0$ đến $R^2$}
+
+\cau{51}{Điện thế trên trục đĩa tích điện đều là $V=\dfrac{\sigma}{2\varepsilon_0}\left(\sqrt{z^2+R^2}-z\right)$. Khi $z\gg R$, biểu thức trong ngoặc gần bằng gì?}
+\bon
+{$\dfrac{R^2}{z}$}
+{$\dfrac{R^2}{2z^2}$}
+{$R$}
+{$\dfrac{R^2}{2z}$}
+
+\subsection*{Mục 24-6. Tính điện trường từ điện thế}
+
+\cau{52}{Tại một điểm, điện trường có độ lớn $E$. Khi đi một đoạn rất ngắn $ds$ theo hướng hợp với $\vec E$ góc $60^\circ$, tốc độ thay đổi $dV/ds$ bằng bao nhiêu?}
+\bon
+{$-\dfrac E2$}
+{$-E$}
+{$-\dfrac{\sqrt3}{2}E$}
+{$+\dfrac E2$}
+
+\cau{53}{Điện thế trong một vùng là $V=\alpha xy-\beta z^2$, với $\alpha$, $\beta$ là hằng số. Điện trường bằng biểu thức nào?}
+\hai
+{$\alpha y\,\hat i+\alpha x\,\hat j-2\beta z\,\hat k$}
+{$-\alpha y\,\hat i-\alpha x\,\hat j+2\beta z\,\hat k$}
+{$-\alpha x\,\hat i-\alpha y\,\hat j+2\beta z\,\hat k$}
+{$-\alpha y\,\hat i-\alpha x\,\hat j-2\beta z\,\hat k$}
+
+\cau{54}{Hình~\ref{h:54} cho điện thế $V$ dọc trục $x$, gồm bốn đoạn thẳng I, II, III, IV. Ở đoạn nào thành phần $E_x$ \emph{dương} và có giá trị lớn nhất?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\draw[->] (0,0) -- (8.6,0) node[right] {$x$}; \draw[->] (0,0) -- (0,3.3) node[left] {$V$};
+\draw[very thick] (0,1.7) -- (2.4,0.7) -- (3.3,2.8) -- (5.3,2.8) -- (7.3,0.8);
+\foreach \x/\y in {2.4/0.7,3.3/2.8,5.3/2.8,7.3/0.8}{\draw[densely dotted] (\x,0) -- (\x,\y);}
+\node at (1.3,1.62) {I}; \node at (2.55,2.0) {II}; \node at (4.3,3.08) {III}; \node at (6.65,2.0) {IV};
+\end{tikzpicture}
+\captionof{figure}{Điện thế dọc trục $x$}\label{h:54}
+\end{minipage}\end{center}
+
+\hai
+{Đoạn I}
+{Đoạn II}
+{Đoạn III}
+{Đoạn IV}
+
+\cau{55}{Xét điện thế dọc theo trục $x$, hàm $V(x,0,0)$ đạt cực đại tại $x=x_0$. Kết luận nào về điện trường tại điểm đó là chắc chắn?}
+\hai
+{$E_x$ lớn nhất, $E_y$ cũng lớn nhất}
+{$E_x$ bằng 0, $E_y$ cũng bằng 0}
+{$E_x$ bằng 0, $E_y$ chưa xác định được}
+{$E_x$ lớn nhất, $E_y$ chưa xác định được}
+
+\subsection*{Mục 24-7. Thế năng của hệ hạt}
+
+\cau{56}{Hai hạt đứng yên, cách nhau $r$, có thế năng $U<0$ (lấy $U=0$ khi chúng ở rất xa nhau). Điều này có nghĩa là gì?}
+\mot
+{Điện thế tại vị trí của cả hai hạt đều âm}
+{Phải cấp công dương để tách hai hạt ra xa}
+{Phải cấp công dương để đưa hai hạt lại gần}
+{Hai hạt tự rời xa nhau khi được thả ra}
+
+\cau{57}{Một hệ gồm ba hạt nằm ở ba đỉnh một tam giác, có thế năng $U$. Nếu mọi điện tích được nhân đôi và mọi khoảng cách cũng được nhân đôi, thế năng mới bằng bao nhiêu?}
+\bon
+{$U$}
+{$4U$}
+{$2U$}
+{$8U$}
+
+\cau{58}{Một hạt $(m,q)$ ở rất xa được bắn với tốc độ $v_0$ thẳng về phía một hạt $Q$ cố định, cùng dấu. Chỉ có lực điện. Khoảng cách nhỏ nhất giữa hai hạt bằng bao nhiêu?}
+\bon
+{$\dfrac{2\pi\varepsilon_0mv_0^2}{qQ}$}
+{$\dfrac{qQ}{2\pi\varepsilon_0mv_0^2}$}
+{$\sqrt{\dfrac{qQ}{2\pi\varepsilon_0mv_0^2}}$}
+{$\dfrac{qQ}{4\pi\varepsilon_0mv_0^2}$}
+
+\subsection*{Mục 24-8. Điện thế của vật dẫn cô lập}
+
+\cau{59}{Trên một vật dẫn tích điện, cô lập, có một mũi nhọn. So với chỗ phẳng của chính vật đó, mật độ điện tích mặt và điện thế tại mũi nhọn như thế nào?}
+\hai
+{Mật độ bằng nhau, điện thế bằng nhau}
+{Mật độ lớn hơn, điện thế bằng nhau}
+{Mật độ bằng nhau, điện thế cao hơn}
+{Mật độ lớn hơn, điện thế cao hơn}
+
+\cau{60}{Hình~\ref{h:60} cho điện thế $V(r)$ của một vỏ cầu kim loại mỏng tích điện, bán kính $R$; $V_s$ là điện thế trên vỏ. Độ lớn điện trường ngay bên trong và ngay bên ngoài mặt vỏ lần lượt bằng bao nhiêu?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\draw[->] (0,0) -- (7.4,0) node[right] {$r$}; \draw[->] (0,0) -- (0,2.7) node[left] {$V$};
+\draw[very thick] (0,2) -- (1.8,2); \draw[very thick,domain=1.8:7,samples=50,smooth] plot (\x,{3.6/\x});
+\draw[densely dotted] (1.8,0) -- (1.8,2); \node[below] at (1.8,0) {$R$}; \node[left] at (0,2) {$V_s$};
+\end{tikzpicture}
+\captionof{figure}{Điện thế $V(r)$ của một vỏ cầu kim loại mỏng tích điện}\label{h:60}
+\end{minipage}\end{center}
+
+\hai
+{$0$ và $V_s/R$}
+{$V_s/R$ và $V_s/R$}
+{$0$ và $0$}
+{$V_s/R$ và $0$}
+
+\section*{Phần II. Xác minh mệnh đề (câu 61 đến 100)}
+
+Mỗi câu gồm một tình huống và một mệnh đề về tình huống đó. Chọn một trong ba:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Đúng}: dữ kiện đủ để kết luận mệnh đề đúng.
+\item \textbf{Sai}: dữ kiện đủ để kết luận mệnh đề sai.
+\item \textbf{Không xác định}: dữ kiện chưa đủ. Có ít nhất hai tình huống cùng khớp với đề, một tình huống làm mệnh đề đúng, một tình huống làm mệnh đề sai.
+\end{itemize}
+
+\subsection*{Mục 23-1}
+
+\md{61}{Một mặt kín có hình dạng lồi lõm bất kỳ, bên trong không có điện tích, được đặt trong một điện trường đều.}
+{Thông lượng tổng qua mặt thay đổi khi xoay mặt sang hướng khác.}
+\md{62}{Một tấm hình chữ nhật cạnh $L$ và $w$ nằm trong mặt phẳng $yz$, với $0\le y\le L$. Điện trường vuông góc với tấm tại mọi điểm và có độ lớn $E=E_0\left(1+\dfrac yL\right)$.}
+{Thông lượng qua tấm bằng giá trị $E$ tại tâm tấm nhân với diện tích $Lw$.}
+\md{63}{Một khung phẳng nằm trong điện trường đều. Khung được xoay thêm $30^\circ$ quanh một trục nằm trong mặt khung và vuông góc với trường.}
+{Độ lớn thông lượng qua khung giảm.}
+\subsection*{Mục 23-2}
+
+\md{64}{Điện trường tổng bằng 0 tại \emph{mọi} điểm trên một mặt cầu Gauss.}
+{Bên trong mặt cầu không có hạt tích điện nào.}
+\md{65}{Hạt $q$ nằm ở tâm một mặt cầu Gauss. Thêm một hạt $Q$ nằm trên trục thẳng đứng, phía trên và bên ngoài mặt cầu.}
+{Thông lượng qua nửa trên của mặt cầu vẫn bằng $\dfrac{q}{2\varepsilon_0}$.}
+\md{66}{Hạt $q$ nằm bên trong một mặt cầu Gauss bán kính $r$, không nhất thiết ở tâm.}
+{Giá trị trung bình trên mặt cầu của thành phần trường vuông góc với mặt bằng $\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{r^2}$.}
+\md{67}{Một hạt tích điện ban đầu ở tâm một hình lập phương Gauss, sau đó được dời lên gần mặt trên nhưng vẫn ở bên trong.}
+{Độ lớn thông lượng qua mặt dưới tăng lên.}
+\md{68}{Phép đo trên bề mặt một chiếc hộp kín cho thấy thông lượng điện tổng đi ra ngoài là dương.}
+{Trong hộp có hạt mang điện tích âm.}
+\subsection*{Mục 23-3}
+
+\md{69}{Một buồng kim loại kín, rỗng, đặt trên giá cách điện. Một vật tích điện mạnh được đưa lại gần từ bên ngoài. Hệ đã đạt cân bằng.}
+{Điện trường trong khoang rỗng của buồng bằng 0.}
+\md{70}{Một quả cầu kim loại mang điện tích dư $Q$. Đề không nói gì về các vật xung quanh.}
+{Điện tích dư trải đều trên mặt quả cầu.}
+\md{71}{Một hạt tích điện nằm lệch tâm trong khoang của một vỏ cầu kim loại trung hòa, cô lập.}
+{Điện tích trên mặt ngoài của vỏ tập trung nhiều hơn ở phía gần hạt.}
+\md{72}{Một vỏ kim loại trung hòa có hạt $q$ nằm trong khoang. Nối đất mặt ngoài của vỏ, sau đó ngắt dây nối đất. Hạt vẫn ở nguyên chỗ và xung quanh không có vật tích điện nào khác.}
+{Điện tích tổng của vỏ lúc này bằng $-q$.}
+\subsection*{Mục 23-4}
+
+\md{73}{Một thanh nhựa thẳng dài $L$ tích điện đều. Xét điểm nằm trên đường trung trực của thanh, cách thanh $10L$.}
+{Công thức $E=\dfrac{\lambda}{2\pi\varepsilon_0r}$ cho kết quả lệch không quá 10\% so với giá trị thật.}
+\md{74}{Hai người đứng dưới một đám mây dông mang điện tích dư bằng nhau. Mỗi người được coi là một hình trụ thẳng đứng, tích điện đều. Người thứ nhất cao hơn.}
+{Điện trường sát thân người thứ nhất yếu hơn.}
+\subsection*{Mục 23-5}
+
+\md{75}{Hai bản kim loại rộng, song song, cô lập, mang điện tích $+Q$ và $-Q$. Khoảng cách giữa hai bản được tăng gấp đôi nhưng vẫn rất nhỏ so với kích thước bản.}
+{Độ lớn điện trường ở giữa hai bản giảm còn một nửa.}
+\md{76}{Đặt một bản kim loại rộng, dày, trung hòa song song với một tấm nhựa rộng tích điện đều với mật độ $\sigma$. Bỏ qua mép.}
+{Ở phía ngoài hai vật, độ lớn điện trường vẫn bằng $\dfrac{\sigma}{2\varepsilon_0}$ như khi chỉ có tấm nhựa.}
+\md{77}{Hai tấm nhựa rộng, song song, có mật độ điện tích mặt $+\sigma_1$ và $-\sigma_2$, với $\sigma_1\neq\sigma_2$. Xét vùng phía ngoài, bên cạnh tấm dương.}
+{Điện trường ở vùng này hướng ra xa hai tấm.}
+\subsection*{Mục 23-6}
+
+\md{78}{Một quả cầu nhựa bán kính $R$ tích điện đều. Xét hai điểm cách tâm $\dfrac R2$ và $\sqrt2\,R$.}
+{Hai điểm này có độ lớn điện trường bằng nhau.}
+\md{79}{Một quả cầu cách điện có phân bố điện tích dương đối xứng cầu trong toàn thể tích.}
+{Độ lớn điện trường tăng dần từ gần tâm ra đến mặt cầu.}
+\md{80}{Một quả cầu nhựa tích điện đều được khoét một khoang rỗng hình cầu có tâm trùng với tâm quả cầu. Phần nhựa còn lại giữ nguyên mật độ điện tích.}
+{Điện trường trong khoang khác 0 và hướng ra xa tâm.}
+\subsection*{Mục 24-1}
+
+\md{81}{Xét các hạt tích điện khác nhau, mỗi hạt được thả từ trạng thái nghỉ và chỉ chịu lực tĩnh điện của các nguồn cố định.}
+{Mọi hạt như vậy đều bắt đầu chuyển động về phía điện thế thấp hơn.}
+\md{82}{Một tác nhân ngoài đưa hạt mang điện tích $q$, ban đầu đứng yên, từ $A$ đến $B$. Hiệu điện thế $V_B-V_A=\Delta V$.}
+{Công của tác nhân ngoài bằng $q\,\Delta V$.}
+\md{83}{Hai ion dương có khối lượng khác nhau được tăng tốc từ trạng thái nghỉ qua cùng một hiệu điện thế.}
+{Động năng cuối của hai ion bằng nhau.}
+\subsection*{Mục 24-2}
+
+\md{84}{Một hạt tích điện được mang từ $A$ đến $B$. Hai điểm cùng nằm trên một mặt đẳng thế, nhưng đường đi rời khỏi mặt đó và băng qua nhiều mặt đẳng thế khác.}
+{Công tổng của điện trường trên cả đường đi bằng 0.}
+\md{85}{Trong một điện trường đều khác 0, hai điểm phân biệt $A$ và $B$ có cùng điện thế.}
+{Đoạn thẳng $AB$ vuông góc với điện trường.}
+\md{86}{Xét hai mặt đẳng thế của cùng một trường tĩnh điện, ứng với hai giá trị điện thế khác nhau, trong vùng không có điện tích điểm.}
+{Hai mặt này có thể cắt nhau ở nơi điện trường đủ mạnh.}
+\subsection*{Mục 24-3}
+
+\md{87}{Tại điểm $P$, điện thế tổng do một nhóm hạt cố định gây ra bằng 0, với $V=0$ ở vô cực.}
+{Điện trường tổng tại $P$ bằng 0.}
+\md{88}{Một quả cầu cách điện có mật độ điện tích thay đổi theo khoảng cách đến tâm nhưng đối xứng cầu. Xét một điểm nằm ngoài quả cầu, với $V=0$ ở vô cực.}
+{Điện thế tại điểm đó bằng điện thế do một hạt có cùng điện tích tổng đặt ở tâm gây ra.}
+\md{89}{Hai hạt $+q$ và $-2q$ nằm cố định trên trục $x$. Lấy $V=0$ ở vô cực.}
+{Trên trục $x$ chỉ có đúng một điểm ở khoảng cách hữu hạn có điện thế bằng 0.}
+\subsection*{Mục 24-4}
+
+\md{90}{Một hạt thử được mang từ rất xa vào trung điểm của một lưỡng cực, đi dọc theo mặt phẳng trung trực.}
+{Điện trường của lưỡng cực không sinh công trên hạt thử trong cả quá trình.}
+\md{91}{Dùng công thức $V=\dfrac{1}{4\pi\varepsilon_0}\dfrac{p\cos\theta}{r^2}$ để tính điện thế tại điểm trên trục, cách tâm lưỡng cực một khoảng $r=d$.}
+{Kết quả lệch không quá 5\% so với giá trị chính xác của hệ hai hạt.}
+\subsection*{Mục 24-5}
+
+\md{92}{Một thanh nhựa mang điện tích tổng $Q>0$. Điểm $P$ nằm trên đường kéo dài của thanh.}
+{Điện thế tại $P$ bằng giá trị tính được khi coi thanh tích điện đều.}
+\md{93}{Một đĩa mỏng và một vòng mảnh có cùng bán kính $R$ và cùng điện tích $Q$, đều phân bố đều. Lấy $V=0$ ở vô cực.}
+{Điện thế tại tâm đĩa gấp đôi điện thế tại tâm vòng.}
+\subsection*{Mục 24-6}
+
+\md{94}{So sánh độ lớn điện trường tại các điểm có điện thế cao và các điểm có điện thế thấp trong cùng một trường tĩnh điện bất kỳ.}
+{Điểm có điện thế cao hơn luôn có điện trường mạnh hơn.}
+\md{95}{Có hai cặp bản phẳng song song. Hiệu điện thế giữa hai bản của cặp thứ nhất lớn hơn của cặp thứ hai. Trường giữa hai bản của mỗi cặp là đều.}
+{Điện trường giữa hai bản của cặp thứ nhất mạnh hơn.}
+\md{96}{Điện thế dọc theo trục $x$ là $V=V_0-\alpha x^2$, với $\alpha>0$. Một electron được thả từ trạng thái nghỉ tại $x=x_1>0$ và chỉ chuyển động dọc trục.}
+{Electron bắt đầu chuyển động ra xa gốc tọa độ.}
+\subsection*{Mục 24-7}
+
+\md{97}{Ba hạt tích điện được đưa lần lượt từ rất xa vào ba vị trí cho trước. Các hạt đứng yên trước và sau khi di chuyển.}
+{Công tổng của tác nhân ngoài như nhau dù đưa ba hạt vào theo thứ tự nào.}
+\md{98}{Ba hạt $+2q$, $+2q$ và $-q$ nằm ở ba đỉnh một tam giác đều. Thế năng của hệ bằng 0, với $U=0$ khi các hạt ở rất xa nhau.}
+{Lực tổng lên mỗi hạt bằng 0.}
+\subsection*{Mục 24-8}
+
+\md{99}{Hai quả cầu kim loại có bán kính khác nhau, ở rất xa nhau, được nối bằng một dây dẫn mảnh. Hệ mang điện tích dư dương và đã đạt cân bằng.}
+{Quả cầu lớn mang nhiều điện tích hơn quả cầu nhỏ.}
+\md{100}{Một thanh kim loại trung hòa đặt trong điện trường ngoài. Khi đạt cân bằng, một đầu thanh mang điện tích cảm ứng âm, đầu kia mang điện tích cảm ứng dương.}
+{Hai đầu thanh có điện thế bằng nhau.}
+\end{document}
