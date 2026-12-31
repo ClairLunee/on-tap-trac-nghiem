@@ -406,6 +406,7 @@ function renderQuiz(scrollTop) {
       <div class="lab">${q.part ? `Phần ${q.part} · ` : ''}${esc(q.section)}${q.type === 'tf' ? ((q.choices || []).length > 2 ? ' · Xét Đúng, Sai hoặc Không xác định' : ' · Xét Đúng hoặc Sai') : ''}${!answered && S.skipped[q.n] ? ' <span class="sknote">· Đã bỏ qua</span>' : ''}</div>
       ${q.type === 'tf' && qz.tfRules ? `<details class="rules" ${firstTf ? 'open' : ''}><summary>Quy ước chọn Đúng / Sai / Không xác định</summary>${qz.tfRules}</details>` : ''}
       ${NUM ? '' : `<p class="stem"><b>Câu ${q.n}.</b>${q.stem}</p>`}
+      ${NUM ? '' : (q.figs || []).map(f => `<figure class="nfig"><img src="${esc(f.src)}" alt="${esc(f.caption.replace(/<[^>]+>/g, ''))}"><figcaption>${f.caption}</figcaption></figure>`).join('')}
       ${body}
       <div id="fb">${fb}</div>
     </article>
@@ -551,7 +552,7 @@ const getText = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status + 
 Promise.all((window.TN_SOURCES || []).map(s =>
   (s.type === 'num'
     ? Promise.all([getText(s.de), getText(s.dapso), getText(s.loigiai)]).then(([de, ds, lg]) => window.TNParseNum(s, de, ds, lg))
-    : Promise.all([getText(s.de), getText(s.da)]).then(([de, da]) => window.TNParse(s, de, da)))
+    : Promise.all([getText(s.de), getText(s.da)]).then(([de, da]) => (s.type === 'tex' ? window.TNParseTex : window.TNParse)(s, de, da)))
     .catch(e => { console.error(e); LOAD_ERR.push(s.de.split('/').pop()); return null; })
 )).then(list => { QUIZZES = list.filter(Boolean); READY = true; route(); });
 }

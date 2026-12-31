@@ -404,5 +404,5 @@ window.TNParseNum = function (src, tex, specText, solText) {
     convention: spec.convention, questions: qs,
   };
 };
-window.TNTex = { tikz, inline, parseProblems };
+window.TNTex = { tikz, inline, parseProblems, group, skipWs, stripComments };
 }
