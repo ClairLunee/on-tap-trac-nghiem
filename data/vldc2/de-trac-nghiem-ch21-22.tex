@@ -1,0 +1,725 @@
+% Đề trắc nghiệm chương 21 và 22
+% Biên dịch được bằng LuaLaTeX, XeLaTeX hoặc pdfLaTeX (chạy hai lần).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\renewcommand{\figurename}{Hình}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\hyphenpenalty=10000
+\emergencystretch=3em
+
+% Câu hỏi: \cau{số}{câu dẫn}. Phương án: mỗi dòng một, hai hoặc bốn phương án.
+\newcommand{\cau}[2]{\par\bigskip\textbf{Câu #1.} #2\par\nopagebreak}
+\newcommand{\pa}[2]{\textbf{#1.} #2}
+\newcommand{\mot}[4]{\hspace*{1em}\pa{A}{#1}\par\nopagebreak\hspace*{1em}\pa{B}{#2}\par\nopagebreak
+  \hspace*{1em}\pa{C}{#3}\par\nopagebreak\hspace*{1em}\pa{D}{#4}\par}
+\newcommand{\hai}[4]{\hspace*{1em}\makebox[0.48\linewidth][l]{\pa{A}{#1}}\makebox[0.48\linewidth][l]{\pa{B}{#2}}\par\nopagebreak
+  \hspace*{1em}\makebox[0.48\linewidth][l]{\pa{C}{#3}}\makebox[0.48\linewidth][l]{\pa{D}{#4}}\par}
+\newcommand{\bon}[4]{\hspace*{1em}\makebox[0.24\linewidth][l]{\pa{A}{#1}}\makebox[0.24\linewidth][l]{\pa{B}{#2}}\makebox[0.24\linewidth][l]{\pa{C}{#3}}\makebox[0.24\linewidth][l]{\pa{D}{#4}}\par}
+% Phần II: \md{số}{tình huống}{mệnh đề}
+\newcommand{\md}[3]{\par\bigskip\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}\textbf{Câu #1.} #2\par
+  \hspace*{1em}\textit{Mệnh đề:} #3\end{minipage}\par}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Trắc nghiệm chương 21 và 22}\\[4pt]
+{\large Định luật Coulomb. Điện trường}\\[4pt]
+Theo \textit{Fundamentals of Physics} (Halliday, Resnick, Walker), ấn bản 11
+\end{center}
+
+\textbf{Quy ước chung.} Mọi hạt được coi là đứng yên trong chân không, trừ khi đề nói khác. $\varepsilon_0$ là hằng số điện môi chân không, $k=\dfrac{1}{4\pi\varepsilon_0}$, và $e$ là điện tích nguyên tố.
+
+\section*{Phần I. Chọn một phương án đúng (câu 1 đến 60)}
+
+\subsection*{Mục 21-1. Định luật Coulomb}
+
+\cau{1}{Một vật được gọi là trung hòa về điện. Phát biểu nào mô tả đúng vật đó?}
+\mot
+{Vật chứa toàn các hạt có điện tích bằng không}
+{Vật chứa điện tích dư và đang được nối đất}
+{Vật chứa ion dương nhưng thiếu hẳn các electron dẫn}
+{Vật chứa điện tích dương và âm với lượng bằng nhau}
+
+\cau{2}{Một thanh đồng đặt trên giá cách điện chuyển từ trung hòa sang tích điện dương. Quá trình nào đã xảy ra?}
+\mot
+{Một số ion dương đã dồn ra mặt thanh}
+{Một số proton tự do đã đi vào thanh}
+{Một số electron dẫn đã rời khỏi thanh}
+{Một số electron dẫn đã mất điện tích âm}
+
+\cau{3}{Đưa một thanh nhựa tích điện âm lại gần một đầu của thanh đồng trung hòa treo trên sợi cách điện. Hai thanh không chạm nhau. Điều gì xảy ra với thanh đồng?}
+\mot
+{Điện tích âm truyền sang thanh, điện tích tổng trở nên âm}
+{Điện tích tách về hai đầu, điện tích tổng bằng không}
+{Điện tích giữ nguyên vị trí, điện tích tổng bằng không}
+{Điện tích âm thoát ra ngoài, điện tích tổng trở nên dương}
+
+\cau{4}{Vật dẫn, chất cách điện, chất bán dẫn và chất siêu dẫn được phân biệt với nhau dựa trên tiêu chí nào?}
+\mot
+{Mức độ dễ dàng để điện tích di chuyển}
+{Dấu của điện tích dư trên bề mặt}
+{Lượng điện tích tổng cộng chứa trong vật}
+{Khả năng nhận điện tích khi bị cọ xát}
+
+\cau{5}{Lực tĩnh điện lên hạt 1 do hạt 2 được viết là $\vec F=k\dfrac{q_1q_2}{r^2}\,\hat r$. Vector đơn vị $\hat r$ hướng như thế nào?}
+\mot
+{Từ hạt 2 đến hạt 1, với mọi dấu điện tích}
+{Từ gốc tọa độ đến hạt 1, với mọi hệ trục}
+{Theo hướng của lực, thay đổi theo dấu điện tích}
+{Từ hạt 1 đến hạt 2, với mọi dấu điện tích}
+
+\cau{6}{Lực tĩnh điện giữa hai hạt còn được viết là $F=\dfrac{1}{4\pi\varepsilon_0}\dfrac{\lvert q_1\rvert\,\lvert q_2\rvert}{r^2}$. Dạng này cho biết điều gì?}
+\mot
+{Cả độ lớn và hướng của lực lên từng hạt}
+{Chỉ độ lớn của lực khi hai hạt đẩy nhau}
+{Chỉ độ lớn của lực, còn hướng phải xét riêng}
+{Chỉ lực lên hạt 1, còn hạt 2 phải tính riêng}
+
+\cau{7}{Hạt A mang điện tích $+q$, hạt B mang điện tích $+5q$, cả hai đứng yên. So sánh lực do A tác dụng lên B và lực do B tác dụng lên A.}
+\hai
+{Hai lực cùng độ lớn và cùng hướng}
+{Lực do A gây ra lớn gấp năm}
+{Lực do B gây ra lớn gấp năm}
+{Hai lực cùng độ lớn và ngược hướng}
+
+\cau{8}{Hai hạt tích điện tác dụng lên nhau lực có độ lớn $F$. Nhân một trong hai điện tích với $\alpha>0$ và nhân khoảng cách với $\beta>0$. Độ lớn lực mới bằng bao nhiêu?}
+\bon
+{$\dfrac{\alpha^2F}{\beta^2}$}
+{$\alpha\beta^2F$}
+{$\dfrac{\alpha F}{\beta^2}$}
+{$\dfrac{\alpha F}{\beta}$}
+
+\cau{9}{Hạt $+aq$ cố định tại gốc tọa độ, hạt $-bq$ cố định tại $x=L$, với $a>b>0$ (Hình~\ref{h:9}). Đặt một hạt tích điện thứ ba lên trục $x$. Lực tổng lên hạt này bằng 0 tại tọa độ nào?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\draw[->] (-2,0) -- (8,0) node[right] {$x$};
+\fill (0,0) circle (3pt) node[above=4pt] {$+aq$} node[below=4pt] {$x=0$};
+\fill (3.4,0) circle (3pt) node[above=4pt] {$-bq$} node[below=4pt] {$x=L$};
+\end{tikzpicture}
+\captionof{figure}{Hai hạt cố định trên trục $x$}\label{h:9}
+\end{minipage}\end{center}
+
+\hai
+{$x=\dfrac{\sqrt a}{\sqrt a+\sqrt b}\,L$}
+{$x=\dfrac{a}{a-b}\,L$}
+{$x=-\dfrac{\sqrt b}{\sqrt a-\sqrt b}\,L$}
+{$x=\dfrac{\sqrt a}{\sqrt a-\sqrt b}\,L$}
+
+\cau{10}{Hai quả cầu dẫn nhỏ giống hệt nhau mang điện tích $Q_1$ và $Q_2$ trái dấu, khác độ lớn. Cho chúng chạm nhau rồi tách ra khoảng cách $r$ lớn hơn nhiều so với bán kính. Độ lớn lực giữa hai cầu lúc này bằng bao nhiêu?}
+\hai
+{$\dfrac{1}{4\pi\varepsilon_0}\dfrac{\lvert Q_1Q_2\rvert}{r^2}$}
+{$\dfrac{1}{4\pi\varepsilon_0}\dfrac{(Q_1+Q_2)^2}{4r^2}$}
+{$\dfrac{1}{4\pi\varepsilon_0}\dfrac{(\lvert Q_1\rvert+\lvert Q_2\rvert)^2}{4r^2}$}
+{$\dfrac{1}{4\pi\varepsilon_0}\dfrac{\lvert Q_1Q_2\rvert}{4r^2}$}
+
+\cau{11}{Một hạt tích điện nằm ngoài một vỏ cầu mỏng tích điện đều. Muốn tính lực bằng định luật Coulomb với toàn bộ điện tích của vỏ, phải lấy $r$ là khoảng cách nào?}
+\hai
+{Từ hạt đến điểm xa nhất trên vỏ}
+{Từ hạt đến tiếp điểm trên vỏ cầu}
+{Từ hạt đến tâm của vỏ cầu}
+{Từ hạt đến điểm gần nhất trên vỏ}
+
+\cau{12}{Để tính lực do một vỏ cầu tích điện đều gây ra tại điểm $P$, người ta chia vỏ thành các dải vành mỏng có trục đi qua $P$ và tâm vỏ. Đại lượng nào giống nhau tại mọi điểm trên cùng một dải?}
+\hai
+{Hướng nối từ điểm đó đến $P$}
+{Khoảng cách từ điểm đó đến $P$}
+{Góc phương vị quanh trục của điểm}
+{Vector lực do điểm đó gây ra}
+
+\cau{13}{Lực tổng lên hạt 1 là $\vec F_{1}=\displaystyle\sum_{j}\dfrac{1}{4\pi\varepsilon_0}\frac{q_1q_j}{r_{1j}^2}\,\hat r_{1j}$. Biểu thức này tuyến tính theo nhóm biến nào?}
+\hai
+{Các nghịch đảo $1/r_{1j}$}
+{Các khoảng cách $r_{1j}$}
+{Các tọa độ của nguồn}
+{Các điện tích nguồn $q_j$}
+
+\cau{14}{Hình~\ref{h:14} cho đồ thị thành phần lực $F_x$ lên một hạt chỉ chuyển động dọc trục $x$. Hạt có vị trí cân bằng bền dọc trục tại điểm nào?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\draw[->] (-0.3,0) -- (9.4,0) node[right] {$x$};
+\draw[->] (0,-1.7) -- (0,1.9) node[left] {$F_x$};
+\draw[thick,domain=0.5:8.8,samples=90,smooth] plot (\x,{1.3*sin(45*\x)});
+\draw[dashed] (2,0) -- (2,1.3); \draw[dashed] (6,0) -- (6,-1.3);
+\fill (2,0) circle (1.6pt) node[below] {$x_1$};
+\fill (4,0) circle (1.6pt) node[below left] {$x_2$};
+\fill (6,0) circle (1.6pt) node[above] {$x_3$};
+\fill (8,0) circle (1.6pt) node[below right] {$x_4$};
+\end{tikzpicture}
+\captionof{figure}{Thành phần lực $F_x$ theo tọa độ $x$ của hạt}\label{h:14}
+\end{minipage}\end{center}
+
+\bon
+{Tại $x_1$}
+{Tại $x_2$}
+{Tại $x_3$}
+{Tại $x_4$}
+
+\subsection*{Mục 21-2. Điện tích bị lượng tử hóa}
+
+\cau{15}{Phát biểu nào diễn đạt đúng ý “điện tích bị lượng tử hóa”?}
+\mot
+{Điện tích tổng của hệ cô lập luôn không đổi}
+{Điện tích chỉ nhận giá trị bội nguyên của $e$}
+{Điện tích dương luôn đi kèm lượng âm bằng nhau}
+{Điện tích của mỗi vật luôn có giá trị rất nhỏ}
+
+\cau{16}{Một quả cầu kim loại có điện tích $q=ne$. Số $n$ cho biết điều gì?}
+\mot
+{Số điện tích nguyên tố dư, kèm theo dấu}
+{Số hạt mang điện trong quả cầu, không dấu}
+{Số electron có trong quả cầu, kèm theo dấu}
+{Số electron dẫn trong quả cầu, không dấu}
+
+\cau{17}{Hai ion giống nhau, mỗi ion thiếu $n$ electron, cách nhau $r$ và đẩy nhau với lực có độ lớn $F$. Biểu thức nào cho $n$?}
+\bon
+{$\dfrac{1}{re}\sqrt{4\pi\varepsilon_0F}$}
+{$\dfrac re\sqrt{\dfrac{F}{4\pi\varepsilon_0}}$}
+{$\dfrac{r^2}{e^2}\,4\pi\varepsilon_0F$}
+{$\dfrac re\sqrt{4\pi\varepsilon_0F}$}
+
+\cau{18}{Định nghĩa $i=dq/dt$ coi $q$ là hàm biến thiên liên tục theo thời gian, dù điện tích rời rạc. Điều kiện nào cho phép cách mô tả này?}
+\mot
+{Khối lượng electron rất nhỏ so với của proton}
+{Giá trị của $e$ thay đổi liên tục theo thời gian}
+{Tốc độ của electron dẫn rất lớn trong dây}
+{Lượng điện tích đang xét rất lớn so với $e$}
+
+\subsection*{Mục 21-3. Điện tích được bảo toàn}
+
+\cau{19}{Trong một hệ cô lập, định luật bảo toàn điện tích nói rằng đại lượng nào được giữ nguyên?}
+\hai
+{Tổng số hạt mang điện trong hệ}
+{Tổng đại số các điện tích trong hệ}
+{Điện tích của từng vật trong hệ}
+{Tổng độ lớn các điện tích trong hệ}
+
+\cau{20}{Ký hiệu $n$ là neutron, $p$ là proton, $\nu$ và $\bar\nu$ là neutrino và phản neutrino, $\gamma$ là photon; $n$, $\nu$, $\bar\nu$, $\gamma$ không mang điện. Chỉ xét bảo toàn điện tích, quá trình nào được phép?}
+\hai
+{$e^-+e^+\to p+\gamma$}
+{$n\to p+e^++\nu$}
+{$n\to p+e^-+\bar\nu$}
+{$\gamma\to e^-+e^-$}
+
+\cau{21}{Một hạt nhân có số hiệu nguyên tử $Z$ phát ra một hạt alpha. Sau đó hạt nhân sản phẩm phát ra một electron. Số hiệu nguyên tử cuối cùng bằng bao nhiêu?}
+\bon
+{$Z-2$}
+{$Z-3$}
+{$Z-1$}
+{$Z-4$}
+
+\cau{22}{Một vùng không gian cố định chứa điện tích $Q(t)$. Dòng điện đi vào vùng là $i_1$, dòng điện đi ra là $i_2$. Biểu thức nào cho $\dfrac{dQ}{dt}$?}
+\bon
+{$0$}
+{$i_1-i_2$}
+{$i_1+i_2$}
+{$i_2-i_1$}
+
+\subsection*{Mục 22-1. Điện trường}
+
+\cau{23}{Điện trường $\vec E$ tại điểm $P$ được định nghĩa là gì?}
+\mot
+{Vùng không gian có lực điện bao quanh điểm $P$}
+{Lực trên mỗi đơn vị điện tích thử dương tại $P$}
+{Công trên mỗi đơn vị điện tích đưa đến $P$}
+{Lực tổng mà vật mang điện tích nguồn phải chịu}
+
+\cau{24}{Điện tích thử $q_0$ dùng trong định nghĩa điện trường cần có tính chất nào?}
+\mot
+{Dương và rất nhỏ so với điện tích nguồn}
+{Trái dấu và cùng độ lớn với điện tích nguồn}
+{Âm và rất nhỏ so với điện tích nguồn}
+{Dương và có độ lớn đúng bằng $e$}
+
+\cau{25}{Các hạt nguồn được giữ cố định. Thay điện tích thử $q_0$ tại $P$ bằng $2q_0$. Lực lên điện tích thử và điện trường của nguồn tại $P$ thay đổi thế nào?}
+\mot
+{Lực gấp đôi, điện trường giữ nguyên}
+{Lực giữ nguyên, điện trường giảm nửa}
+{Lực gấp đôi, điện trường gấp đôi}
+{Lực giữ nguyên, điện trường giữ nguyên}
+
+\cau{26}{Hình~\ref{h:26} vẽ đường sức điện trong một vùng. Điện trường mạnh nhất tại điểm nào trong bốn điểm $M$, $N$, $P$, $Q$?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\foreach \c in {-3,-2,-1,0,1,2,3}{
+  \draw[domain=0:9,samples=60,smooth] plot (\x,{\c*(0.17+0.5*(1-exp(-(\x-3)*(\x-3)/5)))});
+  \draw[-{Stealth[length=6pt]}] (8.7,{\c*(0.17+0.5*(1-exp(-(5.7*5.7)/5)))}) -- (9.05,{\c*(0.17+0.5*(1-exp(-(6.05*6.05)/5)))});}
+\fill (0.5,0) circle (2pt) node[above] {$M$};
+\fill (5.7,{3*(0.17+0.5*(1-exp(-(2.7*2.7)/5)))}) circle (2pt) node[above left] {$N$};
+\fill (3,0) circle (2pt); \draw[thin] (3,0) -- (3,-1.15) node[below] {$P$};
+\fill (7.9,0) circle (2pt) node[above] {$Q$};
+\end{tikzpicture}
+\captionof{figure}{Đường sức điện trong một vùng, mũi tên chỉ hướng của điện trường}\label{h:26}
+\end{minipage}\end{center}
+
+\bon
+{Điểm $M$}
+{Điểm $N$}
+{Điểm $P$}
+{Điểm $Q$}
+
+\cau{27}{Về mặt toán học, điện trường tĩnh trong một vùng không gian là loại đối tượng nào?}
+\hai
+{Một vector chung cho cả vùng}
+{Hàm gán cho mỗi điểm một số}
+{Một họ đường cong trong vùng}
+{Hàm gán cho mỗi điểm một vector}
+
+\cau{28}{Định nghĩa chặt chẽ của điện trường là $\vec E=\displaystyle\lim_{q_0\to0}\vec F/q_0$. Với nguồn nào thì tỉ số $\vec F/q_0$ thay đổi theo $q_0$, khiến giới hạn này thật sự cần thiết?}
+\mot
+{Quả cầu nhựa có điện tích nằm yên}
+{Quả cầu kim loại tích điện, đặt cô lập}
+{Hai hạt tích điện được giữ cố định}
+{Một hạt cố định ở rất xa}
+
+\subsection*{Mục 22-2. Điện trường của hạt tích điện}
+
+\cau{29}{Một electron là nguồn duy nhất trong vùng đang xét. $P$ là một điểm trống cách electron một khoảng $r$. Điện trường do electron gây ra tại $P$ như thế nào?}
+\hai
+{Hướng tùy hạt đặt tại $P$}
+{Hướng từ $P$ về electron}
+{Hướng từ electron ra $P$}
+{Bằng không khi $P$ trống}
+
+\cau{30}{Nhiều hạt cùng gây ra điện trường tại điểm $P$. Khi vẽ hình để cộng các trường này, mỗi vector $\vec E_i$ được đặt gốc ở đâu?}
+\hai
+{Tại hạt gây ra trường đó}
+{Tại gốc của hệ trục tọa độ}
+{Tại chính điểm $P$ đang xét}
+{Tại trung điểm giữa hạt và $P$}
+
+\cau{31}{Hai hạt cùng mang điện tích $+q$ nằm tại $x=-a$ và $x=+a$. Độ lớn điện trường tại điểm $(0,y)$ với $y>0$ bằng bao nhiêu?}
+\hai
+{$\dfrac{1}{4\pi\varepsilon_0}\dfrac{2qy}{(a^2+y^2)^{3/2}}$}
+{$\dfrac{1}{4\pi\varepsilon_0}\dfrac{2qa}{(a^2+y^2)^{3/2}}$}
+{$\dfrac{1}{4\pi\varepsilon_0}\dfrac{2q}{a^2+y^2}$}
+{$\dfrac{1}{4\pi\varepsilon_0}\dfrac{2qy}{(a^2+y^2)^2}$}
+
+\cau{32}{Bốn hạt nằm ở bốn đỉnh hình vuông cạnh $a$ như Hình~\ref{h:32}. Độ lớn điện trường tại tâm hình vuông bằng bao nhiêu?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\draw[dashed] (0,0) rectangle (2.6,2.6);
+\fill (0,0) circle (3pt) node[left=4pt] {$+q$}; \fill (0,2.6) circle (3pt) node[left=4pt] {$+q$};
+\fill (2.6,0) circle (3pt) node[right=4pt] {$-q$}; \fill (2.6,2.6) circle (3pt) node[right=4pt] {$-q$};
+\fill (1.3,1.3) circle (1.4pt);
+\draw[<->] (0,-0.5) -- node[below] {$a$} (2.6,-0.5);
+\end{tikzpicture}
+\captionof{figure}{Bốn hạt ở bốn đỉnh hình vuông cạnh $a$}\label{h:32}
+\end{minipage}\end{center}
+
+\bon
+{$\dfrac{\sqrt2\,q}{\pi\varepsilon_0a^2}$}
+{$\dfrac{q}{\sqrt2\,\pi\varepsilon_0a^2}$}
+{$\dfrac{2q}{\pi\varepsilon_0a^2}$}
+{$0$}
+
+\subsection*{Mục 22-3. Điện trường của lưỡng cực}
+
+\cau{33}{Một lưỡng cực gồm hai hạt $+q$ và $-q$ cách nhau $d$. Vector mômen lưỡng cực $\vec p$ có đặc điểm nào?}
+\hai
+{Độ lớn $q/d$, hướng từ $-q$ sang $+q$}
+{Độ lớn $qd$, hướng từ $+q$ sang $-q$}
+{Độ lớn $2qd$, hướng từ $-q$ sang $+q$}
+{Độ lớn $qd$, hướng từ $-q$ sang $+q$}
+
+\cau{34}{Hệ nào dưới đây là một lưỡng cực điện?}
+\hai
+{Hai hạt $+q$ và $-q$ cách nhau $d$}
+{Hai hạt $+q$ và $+q$ cách nhau $d$}
+{Hạt $+q$ và một neutron cách nhau $d$}
+{Hai hạt $+q$ và $-2q$ cách nhau $d$}
+
+\cau{35}{Một điểm nằm trên trục lưỡng cực, ở khoảng cách $z$ rất lớn so với $d$. Khi $z$ tăng gấp đôi, độ lớn điện trường của lưỡng cực thay đổi thế nào?}
+\hai
+{Giảm còn một nửa}
+{Giảm về đúng bằng không}
+{Giảm còn một phần tư}
+{Giảm còn một phần tám}
+
+\cau{36}{Tại một điểm trên trục, rất xa lưỡng cực, độ lớn trường của lưỡng cực chỉ bằng $\eta$ lần độ lớn trường do riêng một hạt $q$ đặt ở tâm lưỡng cực, với $\eta\ll1$. Khoảng cách $z$ bằng bao nhiêu?}
+\bon
+{$2\eta d$}
+{$\dfrac d\eta$}
+{$\dfrac{d}{\sqrt\eta}$}
+{$\dfrac{2d}{\eta}$}
+
+\cau{37}{Độ lớn điện trường tại trung điểm của đoạn nối hai hạt $+q$ và $-q$ của một lưỡng cực, cách nhau $d$, bằng bao nhiêu?}
+\bon
+{$0$}
+{$\dfrac{2q}{\pi\varepsilon_0d^2}$}
+{$\dfrac{q}{2\pi\varepsilon_0d^2}$}
+{$\dfrac{q}{\pi\varepsilon_0d^2}$}
+
+\cau{38}{Trường trên trục lưỡng cực được viết là $E=\dfrac{q}{4\pi\varepsilon_0z^2}\left[\left(1-\dfrac{d}{2z}\right)^{-2}-\left(1+\dfrac{d}{2z}\right)^{-2}\right]$. Khi khai triển theo $d/z$ với $z\gg d$, số hạng khác 0 đầu tiên trong ngoặc vuông là gì?}
+\bon
+{$\dfrac dz$}
+{$\dfrac{3d^2}{2z^2}$}
+{$2$}
+{$\dfrac{2d}{z}$}
+
+\cau{39}{Đặt $E_q(z)=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{z^2}$ là trường của một hạt đơn trên trục $z$. Khi $z\gg d$, trường của lưỡng cực $\pm q$ trên trục gần bằng biểu thức nào?}
+\hai
+{$\dfrac1d\displaystyle\int_z^\infty E_q\,dz$}
+{$-d\,\dfrac{dE_q}{dz}$}
+{$\dfrac dz\,E_q$}
+{$d^2\,\dfrac{d^2E_q}{dz^2}$}
+
+\subsection*{Mục 22-4. Điện trường của đường điện tích}
+
+\cau{40}{Điện tích trải đều trên một vòng dây rất mảnh. Đại lượng nào thích hợp để mô tả phân bố này, và có đơn vị gì?}
+\hai
+{Mật độ dài $\lambda$, đơn vị C/m}
+{Mật độ dài $\lambda$, đơn vị C$\cdot$m}
+{Mật độ khối $\rho$, đơn vị C/m$^3$}
+{Mật độ mặt $\sigma$, đơn vị C/m$^2$}
+
+\cau{41}{Một vòng mảnh bán kính $R$ mang điện tích $q>0$ phân bố đều. Điện trường tại tâm vòng có đặc điểm nào?}
+\hai
+{Có độ lớn cực đại}
+{Có độ lớn vô hạn}
+{Có độ lớn bằng không}
+{Có độ lớn $\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{R^2}$}
+
+\cau{42}{Hình~\ref{h:42} cho một vòng tích điện đều. Phần tử $ds$ gây ra trường $d\vec E$ tại $P$ trên trục. Khi tính trường tổng, $dE$ được nhân với $\cos\theta=\dfrac{z}{\sqrt{z^2+R^2}}$ để làm gì?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\draw[thick] (0,0) ellipse (2.2 and 0.65);
+\draw[->] (0,0) -- (0,4.9) node[left] {$z$};
+\coordinate (S) at ({2.2*cos(-28)},{0.65*sin(-28)});
+\draw[line width=2.6pt] ({2.2*cos(-34)},{0.65*sin(-34)}) arc[start angle=-34,end angle=-22,x radius=2.2,y radius=0.65];
+\node[right=4pt] at (S) {$ds$};
+\draw (0,0) -- node[below left] {$R$} (S);
+\draw (S) -- node[right=3pt] {$\sqrt{z^2+R^2}$} (0,3.2);
+\fill (0,3.2) circle (2pt) node[right=5pt] {$P$};
+\draw[thick,-{Stealth}] (0,3.2) -- ($(0,3.2)!-0.32!(S)$) node[left] {$d\vec E$};
+\draw (0,2.45) arc[start angle=-90,end angle={-90+atan(2.2*cos(28)/(3.2+0.65*sin(28)))},radius=0.75];
+\node at (0.24,2.2) {$\theta$};
+\draw[<->] (-0.35,0) -- node[left] {$z$} (-0.35,3.2);
+\end{tikzpicture}
+\captionof{figure}{Vòng tích điện đều bán kính $R$ và điểm $P$ trên trục}\label{h:42}
+\end{minipage}\end{center}
+
+\mot
+{Lấy thành phần của trường vuông góc trục $z$}
+{Đổi khoảng cách $z$ sang khoảng cách $r$}
+{Lấy thành phần của trường dọc trục $z$}
+{Đổi độ dài cung $ds$ sang góc quay}
+
+\cau{43}{Một thanh nhựa uốn thành cung tròn bán kính $r$, góc mở $2\varphi_0$, tích điện đều với mật độ dài $\lambda>0$ (Hình~\ref{h:43}). Độ lớn điện trường tại tâm $P$ bằng bao nhiêu?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\draw[line width=2.4pt] (0,0) ++(125:2.8) arc[start angle=125,end angle=235,radius=2.8];
+\draw[dashed] (0,0) -- (125:2.8); \draw[dashed] (0,0) -- (235:2.8);
+\draw[dash dot] (-3.5,0) -- (0.8,0);
+\fill (0,0) circle (2pt) node[above right] {$P$};
+\draw (125:0.8) arc[start angle=125,end angle=180,radius=0.8]; \node at (152:1.12) {$\varphi_0$};
+\draw (235:0.95) arc[start angle=235,end angle=180,radius=0.95]; \node at (208:1.28) {$\varphi_0$};
+\node[right] at (125:1.7) {$r$}; \node at (150:3.15) {$\lambda$};
+\end{tikzpicture}
+\captionof{figure}{Cung tròn tích điện đều, tâm $P$}\label{h:43}
+\end{minipage}\end{center}
+
+\bon
+{$\dfrac{\lambda\cos\varphi_0}{2\pi\varepsilon_0r}$}
+{$\dfrac{\lambda\sin\varphi_0}{2\pi\varepsilon_0r}$}
+{$\dfrac{\lambda\sin\varphi_0}{4\pi\varepsilon_0r}$}
+{$\dfrac{\lambda\varphi_0}{2\pi\varepsilon_0r}$}
+
+\cau{44}{Một thanh mảnh dài $L$ mang điện tích $Q>0$ phân bố đều. Điểm $P$ nằm trên đường kéo dài của thanh, cách đầu gần nhất một khoảng $a$ (Hình~\ref{h:44}). Độ lớn điện trường tại $P$ bằng bao nhiêu?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\draw[line width=3pt] (0,0) -- (4,0); \draw[dashed] (4,0) -- (6.4,0);
+\fill (6.4,0) circle (2pt) node[above] {$P$}; \node[above=3pt] at (2,0) {$Q$};
+\draw[<->] (0,-0.45) -- node[below] {$L$} (4,-0.45); \draw[<->] (4,-0.45) -- node[below] {$a$} (6.4,-0.45);
+\end{tikzpicture}
+\captionof{figure}{Thanh tích điện đều và điểm $P$ trên đường kéo dài}\label{h:44}
+\end{minipage}\end{center}
+
+\hai
+{$\dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{(a+L/2)^2}$}
+{$\dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{a^2}$}
+{$\dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{a^2+L^2}$}
+{$\dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{a(a+L)}$}
+
+\cau{45}{Trường trên trục của vòng tích điện đều là $E=\displaystyle\int_0^{2\pi R}\frac{z\lambda}{4\pi\varepsilon_0(z^2+R^2)^{3/2}}\,ds$. Thừa số $\dfrac{z}{(z^2+R^2)^{3/2}}$ được đưa ra ngoài dấu tích phân nhờ tính chất nào?}
+\hai
+{Nó triệt tiêu khi $s$ chạy trọn vòng}
+{Nó tỉ lệ thuận với mật độ điện tích $\lambda$}
+{Nó có giá trị rất nhỏ khi $z$ lớn}
+{Nó giữ nguyên giá trị khi $s$ thay đổi}
+
+\cau{46}{Trên trục của một vòng tích điện đều bán kính $R$, trường có độ lớn $E=\dfrac{1}{4\pi\varepsilon_0}\dfrac{qz}{(z^2+R^2)^{3/2}}$ với $z\ge0$. $E$ đạt cực đại tại $z$ bằng bao nhiêu?}
+\bon
+{$\dfrac{R}{\sqrt2}$}
+{$\dfrac R2$}
+{$R\sqrt2$}
+{$R$}
+
+\subsection*{Mục 22-5. Điện trường của đĩa tích điện}
+
+\cau{47}{Một tấm cách điện rộng vô hạn tích điện đều. Độ lớn điện trường thay đổi thế nào theo khoảng cách $z$ đến tấm?}
+\hai
+{Giảm tỉ lệ với $1/z$}
+{Giảm tỉ lệ với $1/z^2$}
+{Giảm tuyến tính theo $z$}
+{Giữ nguyên với mọi $z$}
+
+\cau{48}{Trường trên trục của đĩa tích điện đều là $E=\dfrac{\sigma}{2\varepsilon_0}\left(1-\dfrac{z}{\sqrt{z^2+R^2}}\right)$. So với tấm vô hạn cùng $\sigma$, số hạng bị trừ biểu thị điều gì?}
+\mot
+{Phần trường vuông góc trục đã bị triệt tiêu}
+{Phần trường do mặt sau của đĩa gây ra}
+{Phần trường thêm do điện tích dồn ở mép}
+{Phần trường thiếu do đĩa có bán kính hữu hạn}
+
+\cau{49}{Trường trên trục của đĩa bán kính $R$ tích điện đều là $E=\dfrac{\sigma}{2\varepsilon_0}\left(1-\dfrac{z}{\sqrt{z^2+R^2}}\right)$. Khi $z\gg R$, $E$ gần bằng biểu thức nào?}
+\bon
+{$\dfrac{\sigma}{2\varepsilon_0}$}
+{$\dfrac{\sigma R^2}{4\pi\varepsilon_0z^2}$}
+{$\dfrac{\sigma R^2}{4\varepsilon_0z^2}$}
+{$\dfrac{\sigma R^2}{2\varepsilon_0z^2}$}
+
+\cau{50}{Một vành khăn phẳng có bán kính trong $a$, bán kính ngoài $b$, tích điện đều với mật độ mặt $\sigma>0$ (Hình~\ref{h:50}). Độ lớn điện trường tại $P$ trên trục, cách tâm một khoảng $z>0$, bằng bao nhiêu?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\fill[gray!30,even odd rule] (0,0) ellipse (2.6 and 0.8) (0,0) ellipse (1.1 and 0.34);
+\draw (0,0) ellipse (2.6 and 0.8); \draw (0,0) ellipse (1.1 and 0.34);
+\draw[->] (0,0) -- (0,3.5) node[left] {$z$}; \fill (0,2.7) circle (2pt) node[right=3pt] {$P$};
+\draw[->] (0,0) -- (1.1,0); \node[font=\small] at (0.55,0.15) {$a$};
+\draw[->] (0,0) -- ({2.6*cos(215)},{0.8*sin(215)}); \node[font=\small] at (-1.5,-0.12) {$b$};
+\draw[<->] (-0.35,0.05) -- node[left] {$z$} (-0.35,2.7); \node at (1.8,-0.22) {$\sigma$};
+\end{tikzpicture}
+\captionof{figure}{Vành khăn tích điện đều và điểm $P$ trên trục}\label{h:50}
+\end{minipage}\end{center}
+
+\mot
+{$\dfrac{\sigma}{2\varepsilon_0}\left(1-\dfrac{z}{\sqrt{z^2+(b-a)^2}}\right)$}
+{$\dfrac{\sigma z}{2\varepsilon_0}\left(\dfrac{1}{\sqrt{z^2+a^2}}+\dfrac{1}{\sqrt{z^2+b^2}}\right)$}
+{$\dfrac{\sigma z}{2\varepsilon_0}\left(\dfrac{1}{\sqrt{z^2+a^2}}-\dfrac{1}{\sqrt{z^2+b^2}}\right)$}
+{$\dfrac{\sigma}{2\varepsilon_0}\left(1-\dfrac{z}{\sqrt{z^2+b^2}}\right)$}
+
+\cau{51}{Để tính trường của đĩa tích điện đều, chia đĩa thành các vòng bán kính $r$, bề rộng $dr$, mỗi vòng có $dq=\sigma(2\pi r\,dr)$. Thừa số $r$ trong biểu thức này đến từ đâu?}
+\hai
+{Chu vi của vòng đang xét}
+{Phép chiếu trường lên trục $z$}
+{Khoảng cách từ vòng đến $P$}
+{Mật độ điện tích tăng theo $r$}
+
+\subsection*{Mục 22-6. Hạt tích điện trong điện trường}
+
+\cau{52}{Một hạt mang điện tích $q$ chịu lực $\vec F=q\vec E$. Trong công thức này $\vec E$ là trường nào?}
+\mot
+{Trường do chính hạt $q$ gây ra tại hạt}
+{Trường do hạt $q$ gây ra tại các nguồn}
+{Trường do các điện tích khác gây ra tại hạt}
+{Trường tổng của hạt $q$ và các điện tích khác}
+
+\cau{53}{Đánh thủng điện trong không khí là hiện tượng nào?}
+\mot
+{Điện trường bứt electron khỏi nguyên tử trong không khí}
+{Điện trường trong không khí giảm đột ngột về không}
+{Điện trường đẩy hết phân tử ra khỏi vùng đó}
+{Điện trường tạo thêm điện tích tổng cho không khí}
+
+\cau{54}{Một giọt mực có điện tích độ lớn $Q$ và động năng đầu $K$ bay vào giữa hai bản dài $L$, theo hướng song song với bản. Trường giữa hai bản đều, độ lớn $E$, vuông góc với bản. Bỏ qua trọng lực. Độ lệch của giọt khi tới cuối bản bằng bao nhiêu?}
+\bon
+{$\dfrac{QEL^2}{K}$}
+{$\dfrac{QEL}{4K}$}
+{$\dfrac{QEL^2}{4K}$}
+{$\dfrac{QEL^2}{2K}$}
+
+\cau{55}{Trong thí nghiệm giọt dầu, Millikan đo thời gian chuyển động của các giọt khi bật và khi tắt điện trường để suy ra điện tích của chúng. Kết quả nào được rút ra?}
+\mot
+{Điện tích mỗi giọt luôn bằng đúng một $e$}
+{Khối lượng mỗi giọt là bội nguyên của $e$}
+{Điện tích mỗi giọt là bội nguyên của $e$}
+{Điện tích mỗi giọt nhận một giá trị bất kỳ}
+
+\subsection*{Mục 22-7. Lưỡng cực trong điện trường}
+
+\cau{56}{Thế năng của lưỡng cực trong điện trường đều được viết là $U=-pE\cos\theta$. Cách viết này chọn $U=0$ ở vị trí nào?}
+\hai
+{$\vec p$ hợp với $\vec E$ góc $45^\circ$}
+{$\vec p$ vuông góc với $\vec E$}
+{$\vec p$ cùng hướng với $\vec E$}
+{$\vec p$ ngược hướng với $\vec E$}
+
+\cau{57}{Phân tử nước có mômen lưỡng cực vĩnh cửu nhờ đặc điểm nào?}
+\mot
+{Tâm điện tích dương và âm lệch nhau}
+{Điện tích dương nhiều hơn điện tích âm}
+{Ba nguyên tử nằm trên một đường thẳng}
+{Trường ngoài kéo các electron khỏi phân tử}
+
+\cau{58}{Một tác nhân bên ngoài quay chậm một lưỡng cực trong điện trường đều từ góc $\theta_i$ đến góc $\theta_f$. Lưỡng cực đứng yên trước và sau khi quay. Công của tác nhân này bằng bao nhiêu?}
+\hai
+{$pE(\theta_f-\theta_i)$}
+{$pE(\cos\theta_i-\cos\theta_f)$}
+{$pE(\cos\theta_f-\cos\theta_i)$}
+{$pE(\sin\theta_f-\sin\theta_i)$}
+
+\cau{59}{Mômen lực lên lưỡng cực là $\vec\tau=\vec p\times\vec E$. Nếu viết nhầm thành $\vec E\times\vec p$ thì kết quả thay đổi thế nào?}
+\hai
+{Độ lớn giữ nguyên, hướng đảo ngược}
+{Độ lớn thay đổi, hướng giữ nguyên}
+{Độ lớn giữ nguyên, hướng giữ nguyên}
+{Độ lớn bằng không, hướng không còn}
+
+\cau{60}{Hình~\ref{h:60} cho thế năng $U$ của một lưỡng cực trong điện trường đều theo góc $\theta$ giữa $\vec p$ và $\vec E$. Lưỡng cực được thả từ trạng thái nghỉ tại $\theta_0$. Nó bắt đầu quay về phía nào, và vị trí cân bằng bền ở đâu?}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\draw[->] (-4.4,0) -- (4.7,0) node[right] {$\theta$};
+\draw[->] (0,-1.8) -- (0,2) node[right] {$U$};
+\draw[thick,domain=-180:180,samples=90,smooth] plot ({\x/45},{-1.4*cos(\x)});
+\foreach \t/\n in {-4/-180^\circ,-2/-90^\circ,2/90^\circ,4/180^\circ}{\draw (\t,0.07) -- (\t,-0.07);\node[below] at (\t,-0.07) {$\n$};}
+\fill ({60/45},{-1.4*cos(60)}) circle (2pt); \draw[dashed] ({60/45},{-1.4*cos(60)}) -- ({60/45},0) node[above] {$\theta_0$};
+\end{tikzpicture}
+\captionof{figure}{Thế năng của lưỡng cực theo góc $\theta$}\label{h:60}
+\end{minipage}\end{center}
+
+\hai
+{Về phía $\theta$ giảm, bền tại $\theta=0^\circ$}
+{Về phía $\theta$ tăng, bền tại $\theta=90^\circ$}
+{Về phía $\theta$ giảm, bền tại $\theta=-90^\circ$}
+{Về phía $\theta$ tăng, bền tại $\theta=180^\circ$}
+
+\section*{Phần II. Xác minh mệnh đề (câu 61 đến 100)}
+
+Mỗi câu gồm một tình huống và một mệnh đề về tình huống đó. Chọn một trong ba:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Đúng}: dữ kiện đủ để kết luận mệnh đề đúng.
+\item \textbf{Sai}: dữ kiện đủ để kết luận mệnh đề sai.
+\item \textbf{Không xác định}: dữ kiện chưa đủ. Có ít nhất hai tình huống cùng khớp với đề, một tình huống làm mệnh đề đúng, một tình huống làm mệnh đề sai.
+\end{itemize}
+
+\subsection*{Mục 21-1}
+
+\md{61}{Một quả cầu nhỏ, nhẹ, treo trên sợi cách điện bị hút về phía một thanh nhựa tích điện âm.}
+{Quả cầu mang điện tích dương.}
+\md{62}{Một thanh đồng và một thanh thủy tinh được cầm bằng tay trần rồi cọ xát trong không khí khô.}
+{Thanh đồng giữ được điện tích dư lâu như thanh thủy tinh.}
+\md{63}{Hai quả cầu nhựa có điện tích trải đều trong toàn thể tích và nằm cố định. Hai quả cầu ở gần nhau nhưng nằm hoàn toàn bên ngoài nhau.}
+{Định luật Coulomb, với $r$ là khoảng cách giữa hai tâm, cho đúng độ lớn lực giữa hai quả cầu.}
+\md{64}{Hai quả cầu kim loại giống nhau mang điện tích dương bằng nhau, đặt gần như chạm nhau.}
+{Định luật Coulomb, với $r$ là khoảng cách giữa hai tâm, cho đúng độ lớn lực giữa hai quả cầu.}
+\md{65}{Ba hạt mang cùng một điện tích nằm ở ba đỉnh của một tam giác đều. Lực giữa hai hạt bất kỳ có độ lớn $F$.}
+{Lực tổng lên mỗi hạt có độ lớn $\sqrt3\,F$.}
+\md{66}{Hai hạt $A$ và $B$ cùng mang điện tích dương, khoảng cách giữa chúng cố định. Chuyển một lượng điện tích rất nhỏ từ $A$ sang $B$.}
+{Lực đẩy giữa hai hạt tăng lên.}
+\md{67}{Một hạt tích điện dương nằm lệch tâm bên trong một vỏ cầu mỏng tích điện dương đều.}
+{Vỏ cầu tác dụng lên hạt một lực hướng về tâm.}
+\md{68}{Một vỏ cầu mỏng bằng nhựa mang điện tích tổng $Q>0$. Một hạt tích điện được đặt tại tâm.}
+{Lực do vỏ tác dụng lên hạt bằng 0.}
+\md{69}{Hai proton đứng yên. Gọi $\rho$ là tỉ số giữa độ lớn lực tĩnh điện và độ lớn lực hấp dẫn giữa chúng.}
+{$\rho$ giữ nguyên khi khoảng cách giữa hai proton thay đổi.}
+\subsection*{Mục 21-2}
+
+\md{70}{Dòng điện qua dây tóc một bóng đèn sợi đốt đang sáng gồm các electron riêng lẻ.}
+{Mắt thường thấy được đèn nhấp nháy theo từng electron đi qua.}
+\md{71}{Một quả cầu kim loại có đường kính vài xentimét được đặt trên giá cách điện.}
+{Điện tích tổng của quả cầu là một bội nguyên của $e$, kể cả trường hợp bằng 0.}
+\md{72}{Hai quả cầu dẫn giống hệt nhau mang điện tích tổng $Ne$, với $N$ là một số nguyên dương. Cho chúng chạm nhau rồi tách ra.}
+{Sau khi tách, mỗi quả cầu mang điện tích đúng bằng $\dfrac{Ne}{2}$.}
+\md{73}{Hai quả cầu dẫn giống hệt nhau ban đầu mang $-ae$ và $+be$, với $a>b>0$ là hai số nguyên và $a+b$ chẵn. Cho chúng chạm nhau cho đến khi điện tích chia đều.}
+{Số electron đi từ cầu thứ nhất sang cầu thứ hai bằng $\dfrac{a-b}{2}$.}
+\subsection*{Mục 21-3}
+
+\md{74}{Một electron gặp một positron. Cả hai biến mất và hai tia gamma xuất hiện.}
+{Quá trình này làm điện tích tổng của hệ thay đổi.}
+\md{75}{Điện tích tổng trong một vùng không gian cố định giữ nguyên giá trị trong suốt một giờ.}
+{Số hạt mang điện đi qua biên của vùng trong giờ đó bằng 0.}
+\md{76}{Một thanh thủy tinh và một mảnh lụa ban đầu trung hòa, cách điện với xung quanh, được cọ vào nhau rồi tách ra.}
+{Điện tích dư trên hai vật trái dấu và có cùng độ lớn.}
+\subsection*{Mục 22-1}
+
+\md{77}{Các hạt nguồn được giữ cố định. Người ta dùng một điện tích thử để đo điện trường tại $P$, rồi mang điện tích thử đi.}
+{Điện trường do các hạt nguồn gây ra tại $P$ vẫn như lúc đo.}
+\md{78}{Một electron được thả từ trạng thái nghỉ ở nơi các đường sức điện cong. Chỉ có lực điện tác dụng lên nó.}
+{Electron chuyển động dọc theo đúng đường sức đi qua điểm thả.}
+\md{79}{Hình~\ref{h:79} chỉ vẽ một đường sức thẳng đi qua $M$ rồi đến $N$. Không có thông tin nào khác về nguồn.}
+{Điện trường tại $M$ mạnh hơn tại $N$.}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\draw[thick] (0,0) -- (7,0); \draw[thick,-{Stealth[length=8pt]}] (0,0) -- (3.7,0);
+\fill (1.6,0) circle (2pt) node[above=3pt] {$M$}; \fill (5.4,0) circle (2pt) node[above=3pt] {$N$};
+\end{tikzpicture}
+\captionof{figure}{Một đường sức điện đi qua $M$ và $N$}\label{h:79}
+\end{minipage}\end{center}
+
+\md{80}{Một quả cầu kim loại trung hòa được đặt cô lập. Đưa một điện tích thử dương có độ lớn đáng kể lại gần quả cầu.}
+{Lực tĩnh điện lên điện tích thử bằng 0.}
+\subsection*{Mục 22-2}
+
+\md{81}{Tại điểm $P$, điện trường tổng do một nhóm hạt cố định gây ra bằng 0.}
+{Điện tích tổng của nhóm hạt bằng 0.}
+\md{82}{Hai hạt cố định mang điện tích dương $q_1$ và $q_2$, với $q_1>q_2$.}
+{Điểm có điện trường bằng 0 nằm trên đoạn nối hai hạt và gần $q_2$ hơn.}
+\subsection*{Mục 22-3}
+
+\md{83}{Hai điểm nằm trên trục của một lưỡng cực, đều ở rất xa: một điểm về phía hạt dương, một điểm về phía hạt âm.}
+{Điện trường tại hai điểm này ngược hướng nhau.}
+\md{84}{Một lưỡng cực gồm hai hạt $\pm q$ cách nhau $d$. Tính trường tại điểm trên trục có $z=3d$ bằng công thức $E=\dfrac{1}{2\pi\varepsilon_0}\dfrac{qd}{z^3}$.}
+{Giá trị tính được nhỏ hơn giá trị chính xác của hệ hai hạt.}
+\md{85}{Sau một tia sét lớn, mây và mặt đất gây ra điện trường phía trên đám mây. Trường tại điểm cao $H_2$ bằng một nửa trường tại điểm thấp hơn $H_1$.}
+{Không khí tại $H_2$ bị đánh thủng điện.}
+\md{86}{Hai lưỡng cực gây ra cùng một điện trường tại mọi điểm rất xa.}
+{Khoảng cách $d$ giữa hai điện tích trong hai lưỡng cực bằng nhau.}
+\md{87}{So sánh điện trường của một lưỡng cực tại hai điểm cùng cách tâm một khoảng $r\gg d$: một điểm trên trục, một điểm trên mặt phẳng trung trực.}
+{Hai điện trường có cùng độ lớn.}
+\subsection*{Mục 22-4}
+
+\md{88}{Một vòng mảnh bán kính $R$ mang điện tích tổng $q$ phân bố không đều. $P$ nằm trên trục, cách tâm một khoảng $z$.}
+{Thành phần dọc trục của điện trường tại $P$ bằng $\dfrac{1}{4\pi\varepsilon_0}\dfrac{qz}{(z^2+R^2)^{3/2}}$.}
+\md{89}{Hai vòng tích điện đều có cùng điện tích $q>0$ nhưng khác bán kính. Xét điểm trên trục, cách tâm vòng cùng một khoảng $z>0$ trong hai trường hợp.}
+{Vòng có bán kính lớn hơn cho điện trường mạnh hơn.}
+\md{90}{Phép đo cho thấy điện trường bằng 0 tại tâm một vòng nhựa mảnh đã tích điện.}
+{Điện tích phân bố đều trên vòng.}
+\md{91}{Nửa vòng tròn được ghép từ hai cung $90^\circ$ mang điện tích $+Q$ và $-Q$ phân bố đều (Hình~\ref{h:91}).}
+{Điện trường tại tâm $C$ song song với đường nối hai đầu của nửa vòng.}
+\par\nopagebreak\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\draw[line width=2.6pt] (180:2.4) arc[start angle=180,end angle=91.5,radius=2.4];
+\draw[line width=2.6pt,gray] (88.5:2.4) arc[start angle=88.5,end angle=0,radius=2.4];
+\draw[dashed] (-2.4,0) -- (2.4,0); \fill (0,0) circle (2pt) node[below=2pt] {$C$};
+\node at (135:2.85) {$+Q$}; \node at (45:2.85) {$-Q$};
+\end{tikzpicture}
+\captionof{figure}{Hai cung $90^\circ$ ghép thành nửa vòng tròn tâm $C$}\label{h:91}
+\end{minipage}\end{center}
+
+\subsection*{Mục 22-5}
+
+\md{92}{Một tấm nhựa vuông cạnh $L$ tích điện đều với mật độ mặt $\sigma$. Xét điểm nằm trên đường vuông góc qua tâm tấm, cách tấm $10L$.}
+{Công thức $E=\dfrac{\sigma}{2\varepsilon_0}$ cho kết quả lệch không quá 10\% so với giá trị thật.}
+\md{93}{Xét một điểm trên trục, rất gần một đĩa tích điện đều, $z\ll R$. Thay đĩa bằng đĩa khác có bán kính gấp đôi và cùng mật độ mặt $\sigma$, giữ nguyên $z$.}
+{Điện trường tại điểm đó gần như không đổi.}
+\md{94}{Thay một đĩa nhựa tích điện đều bằng một đĩa tích điện đều khác có bán kính lớn hơn. Xét cùng một điểm trên trục.}
+{Độ lớn điện trường tại điểm đó tăng lên.}
+\subsection*{Mục 22-6}
+
+\md{95}{Một electron bay sang phải và đi vào một vùng có điện trường đều hướng sang phải. Chỉ có lực điện tác dụng lên nó.}
+{Khi vừa vào vùng trường, tốc độ của electron tăng.}
+\md{96}{Một giọt mực tích điện bay ra khỏi vùng giữa hai bản lái tia của máy in phun. Bỏ qua trọng lực, lực cản và điện trường ngoài vùng giữa hai bản.}
+{Từ lúc ra khỏi hai bản, giọt mực chuyển động thẳng đều.}
+\md{97}{Hai hạt tích điện có khối lượng khác nhau được thả từ trạng thái nghỉ trong cùng một điện trường đều. Chỉ có lực của trường này tác dụng lên chúng.}
+{Hai hạt có gia tốc bằng nhau.}
+\subsection*{Mục 22-7}
+
+\md{98}{Một lưỡng cực nằm nghiêng một góc bất kỳ trong một điện trường đều.}
+{Lực tổng do điện trường tác dụng lên lưỡng cực bằng 0.}
+\md{99}{Một lưỡng cực có $\vec p$ ngược hướng với điện trường đều $\vec E$.}
+{Ở vị trí này mômen lực lên lưỡng cực có độ lớn cực đại.}
+\md{100}{Đặt vào lò vi sóng một lượng nước và một lượng chất khác gồm các phân tử không có mômen lưỡng cực vĩnh cửu.}
+{Xét riêng cơ chế quay lưỡng cực, chất kia hấp thụ năng lượng kém hơn nước.}
+\end{document}
