@@ -1,0 +1,1039 @@
+% Đáp án và lời giải trắc nghiệm chương 21 và 22
+% Biên dịch được bằng LuaLaTeX, XeLaTeX hoặc pdfLaTeX (chạy hai lần).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\hyphenpenalty=10000
+\emergencystretch=3em
+
+\newcommand{\dan}[2]{\par\bigskip\textbf{Câu #1. Đáp án #2}\par\nopagebreak}
+\newcommand{\nguon}[1]{{\small\itshape (#1)}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Đáp án và lời giải}\\[4pt]
+{\large Trắc nghiệm chương 21 và 22: Định luật Coulomb. Điện trường}
+\end{center}
+
+Mục, phương trình và bài mẫu ghi theo \textit{Fundamentals of Physics}, ấn bản 11. Chữ “mở rộng” nghĩa là lập luận được suy ra từ các công thức đó, sách không viết thẳng ra ở hai chương này.
+
+\section*{Bảng đáp án}
+
+\textbf{Phần I}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{*{10}{l}}
+1. \textbf{D} & 2. \textbf{C} & 3. \textbf{B} & 4. \textbf{A} & 5. \textbf{A} & 6. \textbf{C} & 7. \textbf{D} & 8. \textbf{C} & 9. \textbf{D} & 10. \textbf{B} \\
+11. \textbf{C} & 12. \textbf{B} & 13. \textbf{D} & 14. \textbf{B} & 15. \textbf{B} & 16. \textbf{A} & 17. \textbf{D} & 18. \textbf{D} & 19. \textbf{B} & 20. \textbf{C} \\
+21. \textbf{C} & 22. \textbf{B} & 23. \textbf{B} & 24. \textbf{A} & 25. \textbf{A} & 26. \textbf{C} & 27. \textbf{D} & 28. \textbf{B} & 29. \textbf{B} & 30. \textbf{C} \\
+31. \textbf{A} & 32. \textbf{A} & 33. \textbf{D} & 34. \textbf{A} & 35. \textbf{D} & 36. \textbf{D} & 37. \textbf{B} & 38. \textbf{D} & 39. \textbf{B} & 40. \textbf{A} \\
+41. \textbf{C} & 42. \textbf{C} & 43. \textbf{B} & 44. \textbf{D} & 45. \textbf{D} & 46. \textbf{A} & 47. \textbf{D} & 48. \textbf{D} & 49. \textbf{C} & 50. \textbf{C} \\
+51. \textbf{A} & 52. \textbf{C} & 53. \textbf{A} & 54. \textbf{C} & 55. \textbf{C} & 56. \textbf{B} & 57. \textbf{A} & 58. \textbf{B} & 59. \textbf{A} & 60. \textbf{A} \\
+\end{tabular}
+\end{center}
+
+\textbf{Phần II} (Đ: Đúng, S: Sai, K: Không xác định)
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{*{10}{l}}
+61. \textbf{K} & 62. \textbf{S} & 63. \textbf{Đ} & 64. \textbf{S} & 65. \textbf{Đ} & 66. \textbf{K} & 67. \textbf{S} & 68. \textbf{K} & 69. \textbf{Đ} & 70. \textbf{S} \\
+71. \textbf{Đ} & 72. \textbf{K} & 73. \textbf{S} & 74. \textbf{S} & 75. \textbf{K} & 76. \textbf{Đ} & 77. \textbf{Đ} & 78. \textbf{S} & 79. \textbf{K} & 80. \textbf{S} \\
+81. \textbf{K} & 82. \textbf{Đ} & 83. \textbf{S} & 84. \textbf{Đ} & 85. \textbf{K} & 86. \textbf{K} & 87. \textbf{S} & 88. \textbf{Đ} & 89. \textbf{S} & 90. \textbf{K} \\
+91. \textbf{Đ} & 92. \textbf{S} & 93. \textbf{Đ} & 94. \textbf{K} & 95. \textbf{S} & 96. \textbf{Đ} & 97. \textbf{K} & 98. \textbf{Đ} & 99. \textbf{S} & 100. \textbf{Đ} \\
+\end{tabular}
+\end{center}
+
+\section*{Lời giải Phần I}
+
+\subsection*{Mục 21-1. Định luật Coulomb}
+
+\dan{1}{D}
+Vật chứa điện tích dương và âm với lượng bằng nhau.
+
+Trung hòa nghĩa là hai loại điện tích có lượng bằng nhau nên điện tích tổng bằng 0. Vật chỉ được gọi là tích điện khi hai lượng này mất cân bằng, tức có điện tích dư. \nguon{Mục 21-1}
+
+\textbf{A} sai: vật thường nào cũng chứa rất nhiều proton và electron; chữ “trung hòa” nói về tổng, không nói về từng hạt.
+
+\textbf{B} sai: nối đất là một thao tác có thể làm mất điện tích dư, không phải là nghĩa của trung hòa.
+
+\textbf{C} sai: thiếu electron thì vật tích điện dương; thiếu electron \emph{dẫn} là đặc điểm của chất cách điện, không phải của vật trung hòa.
+
+\dan{2}{C}
+Một số electron dẫn đã rời khỏi thanh.
+
+Trong kim loại rắn chỉ electron dẫn di chuyển được. Vì vậy vật chỉ trở nên dương khi mất bớt điện tích âm. \nguon{Mục 21-1}
+
+\textbf{A} sai: ion đồng nằm cố định trong mạng; dồn ra mặt cũng không làm đổi điện tích tổng.
+
+\textbf{B} sai: proton nằm trong hạt nhân, không tự do di chuyển qua lại giữa các vật.
+
+\textbf{D} sai: điện tích $-e$ là tính chất của electron, không tách ra khỏi nó được.
+
+\dan{3}{B}
+Điện tích tách về hai đầu, điện tích tổng bằng không.
+
+Electron dẫn bị đẩy về đầu xa, đầu gần thiếu electron nên dương. Đó là điện tích cảm ứng: điện tích có sẵn chỉ bị sắp xếp lại, điện tích tổng của thanh vẫn bằng 0. \nguon{Mục 21-1}
+
+\textbf{A} sai: đây là truyền điện khi tiếp xúc; hai thanh không chạm nhau nên không có điện tích nào đi sang.
+
+\textbf{C} sai: electron dẫn trong đồng tự do di chuyển nên bị thanh nhựa đẩy về đầu xa.
+
+\textbf{D} sai: muốn electron thoát ra thì phải nối đất; ở đây thanh treo trên sợi cách điện.
+
+\dan{4}{A}
+Mức độ dễ dàng để điện tích di chuyển.
+
+Trong vật dẫn, một phần electron chuyển động khá tự do; trong chất cách điện thì hầu như không. Chất bán dẫn ở giữa hai nhóm, còn chất siêu dẫn cho điện tích đi qua mà không bị cản trở. \nguon{Mục 21-1}
+
+\textbf{B} sai: vật dẫn và chất cách điện đều có thể tích điện dương hoặc âm.
+
+\textbf{C} sai: mọi vật liệu đều chứa rất nhiều điện tích của cả hai loại; điều khác nhau là chúng có di chuyển được hay không.
+
+\textbf{D} sai: thủy tinh là chất cách điện mà vẫn dễ nhiễm điện khi cọ xát.
+
+\dan{5}{A}
+Từ hạt 2 đến hạt 1, với mọi dấu điện tích.
+
+$\hat r$ nằm trên đường nối hai hạt và hướng ra xa hạt 2. Khi $q_1q_2>0$, lực cùng hướng $\hat r$ nên là lực đẩy. Khi $q_1q_2<0$, lực ngược hướng $\hat r$ nên là lực hút. \nguon{Phương trình (21-1)}
+
+\textbf{B} sai: lực chỉ phụ thuộc vị trí tương đối của hai hạt, không phụ thuộc nơi đặt gốc tọa độ.
+
+\textbf{C} sai: $\hat r$ chỉ do vị trí hai hạt quyết định; việc đổi hướng lực do dấu của tích $q_1q_2$ đảm nhận.
+
+\textbf{D} sai: nếu chọn như vậy thì hai điện tích cùng dấu lại hút nhau.
+
+\dan{6}{C}
+Chỉ độ lớn của lực, còn hướng phải xét riêng.
+
+Hai trị tuyệt đối làm cho $F$ luôn không âm. Hướng được xét riêng: cùng dấu thì đẩy, trái dấu thì hút. \nguon{Phương trình (21-1), (21-4)}
+
+\textbf{A} sai: trị tuyệt đối đã xóa dấu của điện tích nên công thức không còn thông tin về hướng.
+
+\textbf{B} sai: công thức dùng được cho cả lực hút lẫn lực đẩy, vì hai trường hợp có cùng quy luật độ lớn.
+
+\textbf{D} sai: biểu thức đối xứng theo $q_1$ và $q_2$, nên cho cùng một độ lớn đối với cả hai hạt.
+
+\dan{7}{D}
+Hai lực cùng độ lớn và ngược hướng.
+
+Độ lớn của cả hai lực đều là $\dfrac{1}{4\pi\varepsilon_0}\dfrac{5q^2}{r^2}$. Đây cũng là một cặp lực theo định luật III Newton. \nguon{Phương trình (21-4)}
+
+\textbf{A} sai: hai hạt cùng dấu đẩy nhau, mỗi hạt bị đẩy ra xa hạt kia, nên hai lực ngược hướng.
+
+\textbf{B} sai: hạt nào cũng chịu lực tỉ lệ với cùng một tích $q\cdot5q$.
+
+\textbf{C} sai: người chọn đáp án này cho rằng hạt tích điện mạnh hơn thì đẩy mạnh hơn; thật ra cả hai điện tích cùng có mặt trong mỗi lực.
+
+\dan{8}{C}
+$\dfrac{\alpha F}{\beta^2}$.
+
+Lực tỉ lệ bậc nhất với mỗi điện tích và tỉ lệ nghịch với bình phương khoảng cách, nên $F$ được nhân với $\alpha$ rồi chia cho $\beta^2$. \nguon{Phương trình (21-4)}
+
+\textbf{A} sai: chỉ một điện tích thay đổi, và lực tỉ lệ bậc nhất với mỗi điện tích.
+
+\textbf{B} sai: đặt khoảng cách lên tử, tức cho lực tăng khi hai hạt ra xa nhau.
+
+\textbf{D} sai: quên bình phương khoảng cách.
+
+\dan{9}{D}
+$x=\dfrac{\sqrt a}{\sqrt a-\sqrt b}\,L$.
+
+Hai lực ngược hướng ở phần trục nằm ngoài đoạn nối. Để cân bằng, điểm cần tìm phải gần hạt yếu hơn, tức $x>L$. Từ $\dfrac{a}{x^2}=\dfrac{b}{(x-L)^2}$ suy ra $\dfrac{x-L}{x}=\sqrt{\dfrac ba}$, rồi $x=\dfrac{\sqrt a}{\sqrt a-\sqrt b}L$. Với $a=8$, $b=2$ ta được $x=2L$. \nguon{Bài mẫu 21.02}
+
+\textbf{A} sai: đây là nghiệm nằm giữa hai hạt, chỉ đúng khi hai điện tích cùng dấu; ở giữa hai hạt trái dấu, hai lực cùng hướng nên không triệt nhau.
+
+\textbf{B} sai: quên lấy căn bậc hai khi giải phương trình có khoảng cách bình phương.
+
+\textbf{C} sai: điểm này nằm phía ngoài hạt $+aq$; ở đó hạt lớn hơn vừa mạnh hơn vừa gần hơn nên lực của nó luôn thắng.
+
+\dan{10}{B}
+$\dfrac{1}{4\pi\varepsilon_0}\dfrac{(Q_1+Q_2)^2}{4r^2}$.
+
+Khi chạm nhau, điện tích tổng $Q_1+Q_2$ được giữ nguyên và chia đều vì hai cầu giống hệt. Mỗi cầu mang $\frac12(Q_1+Q_2)$. Thay vào định luật Coulomb được kết quả trên. \nguon{Bài mẫu 21.03}
+
+\textbf{A} sai: đây là lực khi hai cầu chưa chạm nhau.
+
+\textbf{C} sai: cộng hai trị tuyệt đối là bỏ qua việc điện tích trái dấu trung hòa một phần cho nhau.
+
+\textbf{D} sai: chia đôi điện tích của riêng từng cầu, trong khi thứ được chia đều là điện tích tổng.
+
+\dan{11}{C}
+Từ hạt đến tâm của vỏ cầu.
+
+Định lý vỏ thứ nhất: vỏ tích điện đều tác dụng lên hạt ở ngoài giống như toàn bộ điện tích của vỏ tập trung tại tâm. \nguon{Mục 21-1, định lý vỏ thứ nhất}
+
+\textbf{A} sai: điểm xa nhất cũng chỉ là một phần của vỏ, không đại diện cho toàn bộ.
+
+\textbf{B} sai: độ dài tiếp tuyến không có vai trò gì trong phép cộng lực của các phần tử.
+
+\textbf{D} sai: điểm gần nhất chỉ mang một phần rất nhỏ điện tích của vỏ.
+
+\dan{12}{B}
+Khoảng cách từ điểm đó đến $P$.
+
+Mọi điểm trên dải cách đều trục và nằm trong cùng một mặt phẳng vuông góc với trục, nên cách đều $P$. Nhờ đó khoảng cách không đổi trên dải và tích phân theo góc quanh trục trở thành một phép nhân. \nguon{Mở rộng từ định lý vỏ và (21-7)}
+
+\textbf{A} sai: khi đi quanh dải, hướng này quét thành một mặt nón nên thay đổi liên tục.
+
+\textbf{C} sai: góc phương vị chính là đại lượng chạy từ $0$ đến $2\pi$ trên mỗi dải.
+
+\textbf{D} sai: các vector này có cùng độ lớn nhưng khác hướng, nên không phải là cùng một vector.
+
+\dan{13}{D}
+Các điện tích nguồn $q_j$.
+
+Khi các vị trí được giữ nguyên, nhân mọi $q_j$ với cùng một số thì lực được nhân với số đó, và thêm nguồn mới thì lực được cộng thêm. Nguyên lý chồng chất chính là tính tuyến tính theo điện tích nguồn. \nguon{Mở rộng từ (21-7)}
+
+\textbf{A} sai: lực tỉ lệ với bình phương của nghịch đảo này, không phải bậc nhất.
+
+\textbf{B} sai: khoảng cách nằm ở mẫu và có số mũ 2.
+
+\textbf{C} sai: tọa độ đi vào cả khoảng cách lẫn vector đơn vị, đều không tuyến tính.
+
+\dan{14}{B}
+Tại $x_2$.
+
+Cân bằng bền cần $F_x=0$ và $\dfrac{dF_x}{dx}<0$. Tại $x_2$ đồ thị cắt trục và dốc xuống: hạt lệch sang phải thì lực hướng sang trái, lệch sang trái thì lực hướng sang phải. Lực luôn kéo hạt trở lại. \nguon{Mở rộng từ Bài mẫu 21.02}
+
+\textbf{A} sai: ở đây lực cực đại; đạo hàm bằng 0 nhưng lực khác 0 nên hạt không cân bằng.
+
+\textbf{C} sai: lực ở đây có độ lớn cực đại và hướng về phía $x$ âm, hạt không cân bằng.
+
+\textbf{D} sai: lực bằng 0 nhưng độ dốc dương: lệch sang phải thì lực đẩy tiếp sang phải, nên cân bằng không bền.
+
+\subsection*{Mục 21-2. Điện tích bị lượng tử hóa}
+
+\dan{15}{B}
+Điện tích chỉ nhận giá trị bội nguyên của $e$.
+
+Lượng tử hóa nghĩa là chỉ có các giá trị $q=ne$ với $n$ nguyên. Không có vật nào mang điện tích nằm giữa hai bội liên tiếp của $e$. \nguon{Phương trình (21-11)}
+
+\textbf{A} sai: đây là định luật bảo toàn điện tích, một định luật khác.
+
+\textbf{C} sai: đây là trạng thái trung hòa, không phải tính chất chung của điện tích.
+
+\textbf{D} sai: lượng tử hóa nói về các giá trị rời rạc, không nói về độ lớn; vật lớn có thể mang rất nhiều điện tích nguyên tố.
+
+\dan{16}{A}
+Số điện tích nguyên tố dư, kèm theo dấu.
+
+$n$ là số proton trừ số electron của cả quả cầu. $n>0$ khi thiếu electron, $n<0$ khi dư electron, $n=0$ khi trung hòa. \nguon{Phương trình (21-11)}
+
+\textbf{B} sai: đếm cả proton lẫn electron thì được con số khổng lồ ngay cả khi vật trung hòa.
+
+\textbf{C} sai: phần lớn electron được bù bởi proton; $n$ chỉ đếm phần chênh lệch.
+
+\textbf{D} sai: electron dẫn luôn có mặt trong kim loại trung hòa, khi đó $n$ vẫn bằng 0.
+
+\dan{17}{D}
+$\dfrac re\sqrt{4\pi\varepsilon_0F}$.
+
+Mỗi ion mang điện tích $ne$, nên $F=\dfrac{1}{4\pi\varepsilon_0}\dfrac{n^2e^2}{r^2}$. Giải ra $n^2=\dfrac{4\pi\varepsilon_0Fr^2}{e^2}$ rồi lấy căn dương. \nguon{Phương trình (21-4), (21-11)}
+
+\textbf{A} sai: đặt $r$ xuống mẫu; với cùng lực, hai ion càng xa thì điện tích phải càng lớn.
+
+\textbf{B} sai: đặt $4\pi\varepsilon_0$ xuống mẫu, tức nhầm $k$ với $1/k$.
+
+\textbf{C} sai: đây là $n^2$, còn thiếu bước lấy căn.
+
+\dan{18}{D}
+Lượng điện tích đang xét rất lớn so với $e$.
+
+Khi lượng điện tích đi qua gồm rất nhiều $e$, mỗi bước nhảy $e$ quá nhỏ để nhận ra. Đồ thị bậc thang của $q(t)$ trông như một đường trơn, nên đạo hàm có nghĩa theo kiểu gần đúng. \nguon{Mở rộng từ (21-3) và mục 21-2}
+
+\textbf{A} sai: tỉ số khối lượng không liên quan đến độ rời rạc của điện tích.
+
+\textbf{B} sai: $e$ là hằng số.
+
+\textbf{C} sai: tốc độ của từng hạt không làm cho điện tích bớt rời rạc.
+
+\subsection*{Mục 21-3. Điện tích được bảo toàn}
+
+\dan{19}{B}
+Tổng đại số các điện tích trong hệ.
+
+Đại lượng được bảo toàn là điện tích tổng có tính dấu. Từng phần của hệ có thể thay đổi, miễn là tổng giữ nguyên. \nguon{Mục 21-3}
+
+\textbf{A} sai: số hạt có thể tăng trong sinh cặp và giảm trong hủy cặp.
+
+\textbf{C} sai: điện tích có thể chuyển từ vật này sang vật khác, chẳng hạn khi cọ xát.
+
+\textbf{D} sai: trong hủy cặp electron và positron, tổng độ lớn giảm từ $2e$ về 0 mà không vi phạm định luật.
+
+\dan{20}{C}
+$n\to p+e^-+\bar\nu$.
+
+Điện tích trước bằng 0, sau bằng $+e-e+0=0$. Cách kiểm là cộng điện tích có dấu ở hai vế, không đếm số hạt. \nguon{Mục 21-3}
+
+\textbf{A} sai: điện tích trước bằng 0, sau bằng $+e$.
+
+\textbf{B} sai: điện tích trước bằng 0, sau bằng $+2e$.
+
+\textbf{D} sai: có hai hạt sinh ra như trong sinh cặp, nhưng điện tích sau bằng $-2e$ thay vì 0.
+
+\dan{21}{C}
+$Z-1$.
+
+Hạt alpha mang $+2e$, nên số hiệu còn $Z-2$. Electron mang $-e$ ra khỏi hạt nhân, nên phần còn lại tăng thêm $+e$. Kết quả là $Z-2+1=Z-1$. \nguon{Mục 21-3, phương trình (21-13)}
+
+\textbf{A} sai: chỉ tính lần phát alpha, bỏ qua điện tích mà electron mang đi.
+
+\textbf{B} sai: trừ thêm 1 cho electron; hạt nhân mất điện tích $-e$ nên số hiệu phải tăng.
+
+\textbf{D} sai: lấy số khối 4 của hạt alpha thay cho số hiệu 2.
+
+\dan{22}{B}
+$i_1-i_2$.
+
+Điện tích không tự sinh ra hay mất đi, nên $Q$ chỉ đổi do điện tích qua biên: phần đi vào trong mỗi giây trừ phần đi ra trong mỗi giây. \nguon{Mở rộng từ (21-3) và mục 21-3}
+
+\textbf{A} sai: chỉ đúng khi vùng cô lập hoặc hai dòng bằng nhau; một vùng bất kỳ không nhất thiết cô lập.
+
+\textbf{C} sai: cộng hai dòng là quên rằng dòng đi ra lấy bớt điện tích của vùng.
+
+\textbf{D} sai: đảo dấu: dòng đi vào phải làm $Q$ tăng.
+
+\subsection*{Mục 22-1. Điện trường}
+
+\dan{23}{B}
+Lực trên mỗi đơn vị điện tích thử dương tại $P$.
+
+$\vec E=\vec F/q_0$, với $\vec F$ là lực lên điện tích thử dương $q_0$ đặt tại $P$. Đơn vị là N/C. \nguon{Phương trình (22-1)}
+
+\textbf{A} sai: đây là cách nói thông thường; điện trường tại một điểm là một vector, không phải một vùng.
+
+\textbf{C} sai: công trên đơn vị điện tích là một đại lượng vô hướng, thuộc về khái niệm điện thế.
+
+\textbf{D} sai: điện trường không phải lực, và cũng không nói về lực lên chính nguồn.
+
+\dan{24}{A}
+Dương và rất nhỏ so với điện tích nguồn.
+
+Dấu dương để thống nhất hướng của trường. Độ lớn nhỏ để điện tích thử không làm xê dịch các điện tích đang tạo ra trường cần đo. \nguon{Mục 22-1}
+
+\textbf{B} sai: điện tích thử lớn như nguồn có thể làm phân bố điện tích của nguồn thay đổi.
+
+\textbf{C} sai: theo quy ước, hướng của $\vec E$ là hướng lực lên điện tích thử \emph{dương}.
+
+\textbf{D} sai: không có yêu cầu nào về một giá trị cố định; tỉ số $\vec F/q_0$ mới là điều cần tìm.
+
+\dan{25}{A}
+Lực gấp đôi, điện trường giữ nguyên.
+
+Trường tại $P$ do nguồn và vị trí quyết định. Lực bằng $q_0\vec E$ nên gấp đôi khi $q_0$ gấp đôi. \nguon{Phương trình (22-1)}
+
+\textbf{B} sai: thấy $q_0$ ở mẫu nên cho rằng trường giảm, mà quên lực cũng tỉ lệ với $q_0$.
+
+\textbf{C} sai: đồng nhất lực với trường; trường là lực chia cho $q_0$ nên phần tăng bị triệt tiêu.
+
+\textbf{D} sai: lực $q_0\vec E$ phải tăng khi $q_0$ tăng.
+
+\dan{26}{C}
+Điểm $P$.
+
+Số đường sức đi qua một đơn vị diện tích vuông góc với đường tỉ lệ với độ lớn điện trường. Các đường sát nhau nhất ở $P$. \nguon{Mục 22-1}
+
+\textbf{A} sai: các đường ở đây thưa hơn ở $P$; nằm ở phía đầu đường sức không có nghĩa là trường mạnh hơn.
+
+\textbf{B} sai: đường sức đi qua đây bị cong, nhưng độ cong chỉ cho biết hướng trường đổi nhanh theo vị trí, không cho biết độ lớn.
+
+\textbf{D} sai: điểm này nằm gần mũi tên, nhưng mũi tên chỉ cho biết hướng; các đường ở đây lại cách xa nhau.
+
+\dan{27}{D}
+Hàm gán cho mỗi điểm một vector.
+
+Mỗi điểm trong vùng có một vector $\vec E$ riêng, có độ lớn và hướng có thể thay đổi theo vị trí. Đó là một trường vector. \nguon{Mở rộng từ mục 22-1}
+
+\textbf{A} sai: chỉ đúng trong trường hợp riêng là trường đều.
+
+\textbf{B} sai: đây là trường vô hướng, chẳng hạn nhiệt độ hay áp suất.
+
+\textbf{C} sai: họ đường cong là cách vẽ trường (đường sức), không phải bản thân trường.
+
+\dan{28}{B}
+Quả cầu kim loại tích điện, đặt cô lập.
+
+Trên quả cầu kim loại, điện tích thử làm electron dẫn sắp xếp lại, nên trường mà nó đo được đã bị chính nó làm thay đổi. Mức thay đổi này giảm về 0 khi $q_0\to0$. \nguon{Mở rộng từ (22-1)}
+
+\textbf{A} sai: điện tích nguồn không di chuyển nên lực tỉ lệ đúng với $q_0$.
+
+\textbf{C} sai: nguồn cố định thì tỉ số không phụ thuộc $q_0$.
+
+\textbf{D} sai: khoảng cách xa làm trường yếu đi, không làm tỉ số phụ thuộc $q_0$.
+
+\subsection*{Mục 22-2. Điện trường của hạt tích điện}
+
+\dan{29}{B}
+Hướng từ $P$ về electron.
+
+Một điện tích thử dương đặt tại $P$ sẽ bị electron hút. Vì vậy $\vec E$ tại $P$ hướng về phía electron. \nguon{Phương trình (22-2)}
+
+\textbf{A} sai: hướng của \emph{lực} mới tùy vào hạt đặt tại $P$; hướng của trường do nguồn quyết định.
+
+\textbf{C} sai: đây là hướng trường của một hạt dương.
+
+\textbf{D} sai: trường tồn tại tại $P$ dù có điện tích thử ở đó hay không.
+
+\dan{30}{C}
+Tại chính điểm $P$ đang xét.
+
+$\vec E_i$ là trường \emph{tại} $P$, nên gốc vector đặt tại $P$. Độ dài vector chỉ biểu diễn độ lớn của trường, không phải một đoạn thẳng nối từ hạt đến $P$. \nguon{Mục 22-2}
+
+\textbf{A} sai: vector vẽ tại hạt nguồn lại mô tả trường ở vị trí của hạt nguồn, không phải ở $P$.
+
+\textbf{B} sai: gốc tọa độ do người giải chọn, không liên quan đến nơi có trường.
+
+\textbf{D} sai: trung điểm là một điểm khác, có trường khác.
+
+\dan{31}{A}
+$\dfrac{1}{4\pi\varepsilon_0}\dfrac{2qy}{(a^2+y^2)^{3/2}}$.
+
+Mỗi hạt cho trường có độ lớn $\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{a^2+y^2}$. Hai thành phần theo $x$ triệt nhau. Hai thành phần theo $y$ cộng lại, mỗi thành phần có thừa số $\dfrac{y}{\sqrt{a^2+y^2}}$. \nguon{Phương trình (22-3), (22-4)}
+
+\textbf{B} sai: giữ thành phần ngang, đúng là thành phần bị triệt tiêu.
+
+\textbf{C} sai: cộng thẳng hai độ lớn, trong khi hai vector không cùng hướng.
+
+\textbf{D} sai: chiếu lên trục $y$ phải nhân với $y/\sqrt{a^2+y^2}$, không phải $y/(a^2+y^2)$.
+
+\dan{32}{A}
+$\dfrac{\sqrt2\,q}{\pi\varepsilon_0a^2}$.
+
+Khoảng cách từ mỗi đỉnh đến tâm là $a/\sqrt2$, nên mỗi hạt cho $E_1=\dfrac{1}{4\pi\varepsilon_0}\dfrac{2q}{a^2}$. Hai hạt trên cùng một đường chéo trái dấu nên trường của chúng cùng hướng. Bốn thành phần theo hướng từ cạnh dương sang cạnh âm cộng lại: $4E_1\cos45^\circ=\dfrac{\sqrt2\,q}{\pi\varepsilon_0a^2}$. \nguon{Phương trình (22-4), Bài mẫu 22.01}
+
+\textbf{B} sai: dùng cạnh $a$ làm khoảng cách từ đỉnh đến tâm, trong khi khoảng cách đó là $a/\sqrt2$.
+
+\textbf{C} sai: cộng thẳng bốn độ lớn, quên rằng các vector lệch nhau $90^\circ$ từng đôi.
+
+\textbf{D} sai: điện tích tổng bằng 0 không kéo theo trường bằng 0; phải cộng vector.
+
+\subsection*{Mục 22-3. Điện trường của lưỡng cực}
+
+\dan{33}{D}
+Độ lớn $qd$, hướng từ $-q$ sang $+q$.
+
+Theo định nghĩa, $p=qd$ và $\vec p$ hướng từ điện tích âm sang điện tích dương. Đơn vị là C$\cdot$m. \nguon{Mục 22-3}
+
+\textbf{A} sai: $p$ tăng khi hai điện tích xa nhau hơn, nên $d$ không thể nằm ở mẫu.
+
+\textbf{B} sai: lấy theo hướng đường sức ở giữa hai hạt; quy ước của $\vec p$ ngược lại.
+
+\textbf{C} sai: đếm cả hai điện tích; $q$ trong $p=qd$ là độ lớn của một điện tích.
+
+\dan{34}{A}
+Hai hạt $+q$ và $-q$ cách nhau $d$.
+
+Lưỡng cực điện gồm hai hạt có cùng độ lớn điện tích, trái dấu, cách nhau một khoảng $d$. \nguon{Mục 22-3}
+
+\textbf{B} sai: hai hạt cùng dấu; điện tích tổng bằng $2q$ và ở xa hệ giống một hạt $2q$.
+
+\textbf{C} sai: neutron không mang điện, hệ chỉ có một điện tích.
+
+\textbf{D} sai: trái dấu nhưng khác độ lớn; điện tích tổng bằng $-q$ nên không phải lưỡng cực.
+
+\dan{35}{D}
+Giảm còn một phần tám.
+
+Ở xa, $E=\dfrac{1}{2\pi\varepsilon_0}\dfrac{p}{z^3}$. Thay $z$ bằng $2z$ thì $E$ được chia cho $2^3=8$. Lưỡng cực giảm nhanh hơn hạt đơn vì hai điện tích trái dấu gần như triệt nhau khi nhìn từ xa. \nguon{Phương trình (22-9)}
+
+\textbf{A} sai: không có thành phần nào trong công thức lưỡng cực tỉ lệ với $1/z$.
+
+\textbf{B} sai: điện tích tổng bằng 0 nhưng hai hạt không trùng vị trí, nên trường không triệt nhau hoàn toàn.
+
+\textbf{C} sai: đây là quy luật của một hạt đơn, tỉ lệ với $1/z^2$.
+
+\dan{36}{D}
+$\dfrac{2d}{\eta}$.
+
+Lập tỉ số: $\dfrac{1}{2\pi\varepsilon_0}\dfrac{qd}{z^3}$ chia cho $\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{z^2}$ được $\dfrac{2d}{z}$. Đặt bằng $\eta$ rồi giải: $z=2d/\eta$. \nguon{Phương trình (22-3), (22-9)}
+
+\textbf{A} sai: cho khoảng cách nhỏ hơn $d$ khi $\eta\ll1$, mâu thuẫn với điều kiện ở rất xa.
+
+\textbf{B} sai: quên hệ số 2: công thức lưỡng cực có $\frac{1}{2\pi\varepsilon_0}$, còn công thức hạt có $\frac{1}{4\pi\varepsilon_0}$.
+
+\textbf{C} sai: cho rằng tỉ số hai trường tỉ lệ với $(d/z)^2$, trong khi hai quy luật chỉ chênh nhau một bậc của $z$.
+
+\dan{37}{B}
+$\dfrac{2q}{\pi\varepsilon_0d^2}$.
+
+Hạt dương đẩy và hạt âm hút điện tích thử dương về cùng một phía. Vì vậy $E=2\cdot\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{(d/2)^2}=\dfrac{2q}{\pi\varepsilon_0d^2}$. Công thức (22-9) không dùng được ở đây vì điểm xét không ở xa. \nguon{Phương trình (22-3), (22-4)}
+
+\textbf{A} sai: trung điểm cách đều hai hạt, nhưng hai hạt trái dấu nên hai trường cùng hướng, không triệt nhau.
+
+\textbf{C} sai: dùng $d$ thay cho khoảng cách $d/2$ từ mỗi hạt đến trung điểm.
+
+\textbf{D} sai: chỉ tính trường của một hạt.
+
+\dan{38}{D}
+$\dfrac{2d}{z}$.
+
+Dùng $(1\mp x)^{-2}\approx1\pm2x$ với $x=\dfrac{d}{2z}$. Hiệu hai ngoặc là $(1+2x)-(1-2x)=4x=\dfrac{2d}{z}$. Số hạng bậc 0 mất đi vì điện tích tổng bằng 0. Số hạng bậc nhất còn lại làm trường giảm theo $1/z^3$. \nguon{Mở rộng từ (22-6) đến (22-8)}
+
+\textbf{A} sai: chỉ lấy đóng góp của một trong hai ngoặc tròn.
+
+\textbf{B} sai: cộng hai số hạng bậc hai; các số hạng bậc chẵn bằng nhau nên khi trừ sẽ mất hết.
+
+\textbf{C} sai: cộng hai số hạng bậc 0 thay vì trừ; thật ra chúng triệt nhau.
+
+\dan{39}{B}
+$-d\,\dfrac{dE_q}{dz}$.
+
+Trường lưỡng cực là hiệu $E_q\!\left(z-\frac d2\right)-E_q\!\left(z+\frac d2\right)$. Khi $d$ nhỏ so với $z$, hiệu của một hàm tại hai điểm rất gần nhau xấp xỉ đạo hàm nhân với khoảng cách, ở đây là $-d\,E_q^{\prime}(z)=\dfrac{1}{2\pi\varepsilon_0}\dfrac{qd}{z^3}$. \nguon{Mở rộng từ (22-3), (22-9)}
+
+\textbf{A} sai: tích phân làm số mũ giảm, cho $1/z$; trường phải giảm nhanh hơn, không phải chậm hơn.
+
+\textbf{C} sai: có đúng lũy thừa $1/z^3$ nhưng chỉ bằng một nửa giá trị cần tìm.
+
+\textbf{D} sai: đạo hàm bậc hai cho quy luật $1/z^4$.
+
+\subsection*{Mục 22-4. Điện trường của đường điện tích}
+
+\dan{40}{A}
+Mật độ dài $\lambda$, đơn vị C/m.
+
+Vòng dây mảnh được coi là một đường, nên dùng điện tích trên mỗi đơn vị chiều dài. Phần tử điện tích là $dq=\lambda\,ds$. \nguon{Bảng 22-1}
+
+\textbf{B} sai: C$\cdot$m là đơn vị của mômen lưỡng cực; mật độ dài là điện tích \emph{chia} cho chiều dài.
+
+\textbf{C} sai: dùng cho điện tích trải trong một thể tích.
+
+\textbf{D} sai: dùng cho điện tích trải trên một mặt; dây rất mảnh chỉ có một chiều đáng kể.
+
+\dan{41}{C}
+Có độ lớn bằng không.
+
+Mỗi phần tử của vòng có một phần tử đối diện cho trường ngược hướng và cùng độ lớn tại tâm. Từng cặp triệt nhau. Công thức (22-16) cũng cho $E=0$ khi $z=0$. \nguon{Phương trình (22-16)}
+
+\textbf{A} sai: nhầm “gần điện tích” với “trường mạnh”; các đóng góp có độ lớn đáng kể nhưng hướng ngược nhau.
+
+\textbf{B} sai: tâm cách mọi phần tử một khoảng $R$ khác 0, nên không có gì phân kỳ.
+
+\textbf{D} sai: cộng độ lớn của mọi phần tử như thể chúng cùng hướng.
+
+\dan{42}{C}
+Lấy thành phần của trường dọc trục $z$.
+
+$d\vec E$ nghiêng góc $\theta$ so với trục $z$. Các thành phần vuông góc với trục của những phần tử đối diện triệt nhau, nên chỉ cần cộng $dE\cos\theta$. \nguon{Phương trình (22-13), (22-14)}
+
+\textbf{A} sai: thành phần đó là $dE\sin\theta$, và nó triệt tiêu khi cộng quanh vòng.
+
+\textbf{B} sai: khoảng cách $r=\sqrt{z^2+R^2}$ đã được dùng trong $dE$ rồi.
+
+\textbf{D} sai: vòng không cần đổi biến; $ds$ được cộng thẳng thành chu vi $2\pi R$.
+
+\dan{43}{B}
+$\dfrac{\lambda\sin\varphi_0}{2\pi\varepsilon_0r}$.
+
+Đo góc $\varphi$ từ trục đối xứng. Phần tử $dq=\lambda r\,d\varphi$ cho thành phần dọc trục $\dfrac{1}{4\pi\varepsilon_0}\dfrac{\lambda}{r}\cos\varphi\,d\varphi$. Tích phân từ $-\varphi_0$ đến $\varphi_0$ được $\dfrac{1}{4\pi\varepsilon_0}\dfrac{2\lambda\sin\varphi_0}{r}$. \nguon{Bài mẫu 22.03}
+
+\textbf{A} sai: nhầm nguyên hàm của $\cos$; biểu thức này cho giá trị khác 0 khi $\varphi_0=0$, lúc đó không còn điện tích nào.
+
+\textbf{C} sai: chỉ tích phân trên một nửa cung.
+
+\textbf{D} sai: coi toàn bộ điện tích $2\lambda r\varphi_0$ như một hạt cách $P$ khoảng $r$, tức quên phép chiếu.
+
+\dan{44}{D}
+$\dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{a(a+L)}$.
+
+Mọi phần tử cho trường cùng hướng nên cộng được độ lớn: $E=\dfrac{1}{4\pi\varepsilon_0}\displaystyle\int_0^L\frac{(Q/L)\,ds}{(a+s)^2}=\dfrac{1}{4\pi\varepsilon_0}\frac QL\left(\frac1a-\frac1{a+L}\right)=\dfrac{1}{4\pi\varepsilon_0}\frac{Q}{a(a+L)}$. Khi $a\gg L$, kết quả trở về trường của hạt $Q$. \nguon{Mục 22-4}
+
+\textbf{A} sai: dồn toàn bộ điện tích về trung điểm; cách làm này không đúng cho thanh, chỉ gần đúng khi $a\gg L$.
+
+\textbf{B} sai: dồn toàn bộ điện tích về đầu gần nhất nên cho giá trị quá lớn.
+
+\textbf{C} sai: dùng định lý Pythagoras cho hai đoạn nằm trên cùng một đường thẳng.
+
+\dan{45}{D}
+Nó giữ nguyên giá trị khi $s$ thay đổi.
+
+Biến tích phân là $s$, chạy dọc theo vòng. Điểm xét $P$ cố định nên $z$ không đổi, và mọi phần tử của vòng đều có cùng $R$. Thừa số là hằng số đối với $s$, tích phân chỉ còn $\int ds=2\pi R$. \nguon{Phương trình (22-15)}
+
+\textbf{A} sai: nếu triệt tiêu thì $E$ phải bằng 0 trên cả trục; cái triệt tiêu là các thành phần vuông góc.
+
+\textbf{B} sai: thừa số này chỉ chứa hình học, không chứa $\lambda$.
+
+\textbf{C} sai: một thừa số nhỏ nhưng thay đổi theo $s$ thì vẫn phải nằm trong tích phân.
+
+\dan{46}{A}
+$\dfrac{R}{\sqrt2}$.
+
+Đặt $\dfrac{dE}{dz}=0$. Tử số của đạo hàm tỉ lệ với $(z^2+R^2)-3z^2=R^2-2z^2$, bằng 0 khi $z=R/\sqrt2$. Đây là cực đại vì $E=0$ tại $z=0$ và $E\to0$ khi $z\to\infty$. \nguon{Mở rộng từ (22-16)}
+
+\textbf{B} sai: quên lấy căn khi giải $z^2=R^2/2$.
+
+\textbf{C} sai: giải ngược: từ $R^2=2z^2$ mà viết thành $z^2=2R^2$.
+
+\textbf{D} sai: chọn theo cảm giác vì $R$ là độ dài duy nhất trong bài; thay vào đạo hàm thì không được 0.
+
+\subsection*{Mục 22-5. Điện trường của đĩa tích điện}
+
+\dan{47}{D}
+Giữ nguyên với mọi $z$.
+
+$E=\dfrac{\sigma}{2\varepsilon_0}$ không chứa $z$. Khi điểm xét ra xa, từng phần tử cho trường yếu hơn, nhưng phần tấm cho trường gần như dọc trục lại rộng ra, và hai thay đổi bù đúng nhau. \nguon{Phương trình (22-27)}
+
+\textbf{A} sai: đây là quy luật của một đường thẳng tích điện dài vô hạn.
+
+\textbf{B} sai: đây là quy luật của một hạt.
+
+\textbf{C} sai: không có độ dài nào trong bài toán để xác định nơi trường giảm về 0.
+
+\dan{48}{D}
+Phần trường thiếu do đĩa có bán kính hữu hạn.
+
+Khi $R\to\infty$, số hạng này về 0 và ta có đúng trường tấm vô hạn. Với $R$ hữu hạn, nó đo phần đóng góp của vùng nằm ngoài bán kính $R$ mà đĩa không có. \nguon{Phương trình (22-26), (22-27)}
+
+\textbf{A} sai: thành phần vuông góc đã mất từ bước tính vòng, không còn trong công thức này.
+
+\textbf{B} sai: đĩa mỏng chỉ có một lớp điện tích; không có phần riêng cho mặt sau.
+
+\textbf{C} sai: đề cho điện tích phân bố đều nên không có điện tích dồn ở mép; số hạng này cũng làm $E$ giảm chứ không tăng.
+
+\dan{49}{C}
+$\dfrac{\sigma R^2}{4\varepsilon_0z^2}$.
+
+$\dfrac{z}{\sqrt{z^2+R^2}}=\left(1+\dfrac{R^2}{z^2}\right)^{-1/2}\approx1-\dfrac{R^2}{2z^2}$, nên $E\approx\dfrac{\sigma}{2\varepsilon_0}\cdot\dfrac{R^2}{2z^2}$. Thay $q=\sigma\pi R^2$ thì đây đúng là trường của hạt $q$ ở khoảng cách $z$. \nguon{Phương trình (22-26)}
+
+\textbf{A} sai: đây là giới hạn ngược lại, khi $z\ll R$.
+
+\textbf{B} sai: thay điện tích của đĩa bằng $\sigma R^2$, thiếu thừa số $\pi$ của diện tích.
+
+\textbf{D} sai: quên hệ số $\frac12$ trong khai triển $(1+x)^{-1/2}\approx1-\frac x2$.
+
+\dan{50}{C}
+$\dfrac{\sigma z}{2\varepsilon_0}\left(\dfrac{1}{\sqrt{z^2+a^2}}-\dfrac{1}{\sqrt{z^2+b^2}}\right)$.
+
+Lấy đĩa bán kính $b$ trừ đĩa bán kính $a$ cùng $\sigma$. Số 1 trong hai công thức triệt nhau, còn lại hiệu của hai số hạng chứa căn. Cách khác là tích phân các vòng từ $r=a$ đến $r=b$. \nguon{Phương trình (22-24), (22-26)}
+
+\textbf{A} sai: thay vành khăn bằng một đĩa bán kính $b-a$, tức một hình khác hẳn.
+
+\textbf{B} sai: cộng hai cận thay vì trừ; khi $b=a$ phải được 0 nhưng biểu thức này khác 0.
+
+\textbf{D} sai: đây là đĩa đặc bán kính $b$, chưa trừ phần lỗ.
+
+\dan{51}{A}
+Chu vi của vòng đang xét.
+
+Cắt vòng ra và duỗi thẳng thì được một dải dài $2\pi r$, rộng $dr$, có diện tích $2\pi r\,dr$. Vòng ở xa tâm dài hơn nên mang nhiều điện tích hơn, dù mật độ như nhau. \nguon{Phương trình (22-23)}
+
+\textbf{B} sai: phép chiếu cho thừa số $z/\sqrt{z^2+r^2}$, không cho $r$.
+
+\textbf{C} sai: khoảng cách đó là $\sqrt{z^2+r^2}$ và nằm ở mẫu của $dE$, không nằm trong $dq$.
+
+\textbf{D} sai: $\sigma$ là hằng số trên đĩa tích điện đều.
+
+\subsection*{Mục 22-6. Hạt tích điện trong điện trường}
+
+\dan{52}{C}
+Trường do các điện tích khác gây ra tại hạt.
+
+$\vec E$ là trường ngoài, do mọi điện tích khác tạo ra tại vị trí của hạt. Trường của chính hạt có tồn tại, nhưng không gây lực lên nó. \nguon{Phương trình (22-28)}
+
+\textbf{A} sai: một hạt không tự tác dụng lực lên chính nó.
+
+\textbf{B} sai: trường này dùng để tính lực mà hạt $q$ tác dụng lên các nguồn.
+
+\textbf{D} sai: phải loại trường của chính hạt $q$ ra trước khi nhân.
+
+\dan{53}{A}
+Điện trường bứt electron khỏi nguyên tử trong không khí.
+
+Khi điện trường vượt giá trị tới hạn $E_c$, electron bị bứt khỏi nguyên tử và được trường gia tốc. Không khí trở nên dẫn điện. Electron va chạm với các nguyên tử trên đường đi làm chúng phát sáng, tạo thành tia lửa. \nguon{Mục 22-6}
+
+\textbf{B} sai: đây có thể là hệ quả sau khi phóng điện, không phải hiện tượng đang được định nghĩa.
+
+\textbf{C} sai: phân tử khí trung hòa và vẫn ở lại; chính chúng phát ra ánh sáng của tia lửa.
+
+\textbf{D} sai: mỗi electron bứt ra để lại một ion dương, nên điện tích tổng không đổi.
+
+\dan{54}{C}
+$\dfrac{QEL^2}{4K}$.
+
+$a_y=\dfrac{QE}{m}$ và $t=\dfrac Lv$, nên $y=\dfrac12a_yt^2=\dfrac{QEL^2}{2mv^2}$. Thay $mv^2=2K$ được $\dfrac{QEL^2}{4K}$. \nguon{Bài mẫu 22.04}
+
+\textbf{A} sai: quên cả hai hệ số $\frac12$ và $2$.
+
+\textbf{B} sai: thiếu một lần $L$; thời gian bay là $L/v$ và bị bình phương nên phải có $L^2$.
+
+\textbf{D} sai: quên hệ số $\frac12$ trong $y=\frac12a_yt^2$, hoặc thay $mv^2$ bằng $K$ thay vì $2K$.
+
+\dan{55}{C}
+Điện tích mỗi giọt là bội nguyên của $e$.
+
+Điện tích của mọi giọt đo được đều có dạng $q=ne$ với $n$ nguyên. Đây là bằng chứng thực nghiệm cho việc điện tích bị lượng tử hóa. \nguon{Phương trình (22-29)}
+
+\textbf{A} sai: các giọt có thể mang nhiều điện tích nguyên tố; điều chung là số lần $e$ luôn nguyên.
+
+\textbf{B} sai: $e$ là điện tích, không phải khối lượng; khối lượng giọt không bị lượng tử hóa theo $e$.
+
+\textbf{D} sai: nếu vậy các giá trị đo được phải trải liên tục, trái với kết quả.
+
+\subsection*{Mục 22-7. Lưỡng cực trong điện trường}
+
+\dan{56}{B}
+$\vec p$ vuông góc với $\vec E$.
+
+$\cos\theta=0$ khi $\theta=90^\circ$. Gốc thế năng có thể chọn tùy ý; chọn ở $90^\circ$ cho công thức gọn nhất. Chỉ các hiệu $\Delta U$ mới có ý nghĩa vật lý. \nguon{Phương trình (22-37), (22-38)}
+
+\textbf{A} sai: ở đây $U=-pE/\sqrt2$.
+
+\textbf{C} sai: ở đây $U=-pE$, giá trị nhỏ nhất.
+
+\textbf{D} sai: ở đây $U=+pE$, giá trị lớn nhất.
+
+\dan{57}{A}
+Tâm điện tích dương và âm lệch nhau.
+
+Mười electron của phân tử có xu hướng ở gần hạt nhân oxygen hơn, nên phía oxygen hơi âm, phía hydrogen hơi dương. Tâm của hai loại điện tích không trùng nhau. \nguon{Mục 22-7}
+
+\textbf{B} sai: phân tử nước trung hòa: 10 proton và 10 electron.
+
+\textbf{C} sai: nếu thẳng hàng và đối xứng thì hai phía bù nhau và mômen bằng 0; thực tế hai liên kết hợp góc khoảng $105^\circ$.
+
+\textbf{D} sai: chữ “vĩnh cửu” nghĩa là mômen có sẵn, không cần trường ngoài.
+
+\dan{58}{B}
+$pE(\cos\theta_i-\cos\theta_f)$.
+
+Động năng không đổi nên $W_a=\Delta U=U_f-U_i=-pE\cos\theta_f+pE\cos\theta_i$. Kiểm lại: quay từ $0^\circ$ đến $180^\circ$ cần công $2pE$, là giá trị dương. \nguon{Phương trình (22-38) đến (22-40)}
+
+\textbf{A} sai: coi mômen lực là hằng số $pE$, trong khi nó thay đổi theo $\sin\theta$.
+
+\textbf{C} sai: đây là công của điện trường, trái dấu với công của tác nhân ngoài.
+
+\textbf{D} sai: lấy hiệu của mômen lực thay cho hiệu của thế năng.
+
+\dan{59}{A}
+Độ lớn giữ nguyên, hướng đảo ngược.
+
+Tích có hướng đổi dấu khi đổi thứ tự: $\vec E\times\vec p=-\,\vec p\times\vec E$. Về vật lý, viết sai thứ tự sẽ cho lưỡng cực quay ra xa hướng của trường thay vì quay về phía trường. \nguon{Phương trình (22-34)}
+
+\textbf{B} sai: độ lớn $pE\sin\theta$ không phụ thuộc thứ tự hai vector.
+
+\textbf{C} sai: đây là tính chất giao hoán của tích vô hướng $\vec p\cdot\vec E$, không phải của tích có hướng.
+
+\textbf{D} sai: tích có hướng chỉ bằng 0 khi hai vector song song.
+
+\dan{60}{A}
+Về phía $\theta$ giảm, bền tại $\theta=0^\circ$.
+
+Mômen lực theo $\theta$ bằng $-\dfrac{dU}{d\theta}$, tức trừ độ dốc của đồ thị. Tại $\theta_0$ đồ thị dốc lên nên mômen lực kéo $\theta$ giảm. Đáy đồ thị ở $\theta=0^\circ$ có độ dốc bằng 0 và thế năng nhỏ nhất, nên là cân bằng bền. \nguon{Mở rộng từ (22-35), (22-38)}
+
+\textbf{B} sai: vừa sai chiều quay, vừa nhầm chỗ $U=0$ với vị trí cân bằng.
+
+\textbf{C} sai: $U=0$ chỉ là gốc thế năng được chọn; ở đó độ dốc khác 0 nên mômen lực khác 0.
+
+\textbf{D} sai: đỉnh đồ thị là vị trí cân bằng không bền: lệch một chút là lưỡng cực quay đi luôn.
+
+\section*{Lời giải Phần II}
+
+\subsection*{Mục 21-1}
+
+\par\bigskip\textbf{Câu 61. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Quả cầu mang điện tích dương.
+
+\textbf{Tình huống 1:} quả cầu tích điện dương thì bị hút, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} quả cầu trung hòa vẫn bị hút, vì điện tích trong nó bị tách ra, phía gần thanh dương hơn phía xa, và mệnh đề sai.
+
+Chỉ quan sát thấy lực hút thì chưa phân biệt được hai tình huống. Muốn kết luận chắc chắn về dấu phải thấy lực đẩy. \nguon{Mục 21-1}
+
+\par\bigskip\textbf{Câu 62. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Thanh đồng giữ được điện tích dư lâu như thanh thủy tinh.
+
+Đồng, cơ thể người và mặt đất đều dẫn điện, tạo thành một đường liền mạch. Điện tích vừa xuất hiện trên đồng đi ngay xuống đất. Điện tích trên thủy tinh nằm lại ở chỗ cọ xát. \nguon{Mục 21-1}
+
+\textbf{Sửa lại cho đúng:} Thanh đồng chỉ giữ được điện tích dư nếu được cầm qua một tay cầm cách điện.
+
+\par\bigskip\textbf{Câu 63. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Định luật Coulomb, với $r$ là khoảng cách giữa hai tâm, cho đúng độ lớn lực giữa hai quả cầu.
+
+Chia mỗi quả cầu thành các vỏ đồng tâm tích điện đều. Theo định lý vỏ thứ nhất, mỗi vỏ tác dụng ra bên ngoài như một hạt đặt ở tâm. Áp dụng cho cả hai quả cầu thì bài toán trở thành hai hạt. Kết quả đúng ở mọi khoảng cách, miễn là hai quả cầu nằm ngoài nhau và phân bố giữ nguyên tính đều. \nguon{Mục 21-1}
+
+\par\bigskip\textbf{Câu 64. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Định luật Coulomb, với $r$ là khoảng cách giữa hai tâm, cho đúng độ lớn lực giữa hai quả cầu.
+
+Điện tích trên vật dẫn di chuyển được. Hai lượng điện tích cùng dấu đẩy nhau về hai phía xa, nên phân bố trên mỗi cầu không còn đều và định lý vỏ mất hiệu lực. Khoảng cách hiệu dụng lớn hơn khoảng cách hai tâm. \nguon{Mục 21-1}
+
+\textbf{Sửa lại cho đúng:} Lực thật nhỏ hơn giá trị tính theo khoảng cách hai tâm. Công thức chỉ gần đúng tốt khi khoảng cách lớn hơn nhiều so với bán kính.
+
+\par\bigskip\textbf{Câu 65. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Lực tổng lên mỗi hạt có độ lớn $\sqrt3\,F$.
+
+Mỗi hạt chịu hai lực đẩy cùng độ lớn $F$, hợp với nhau góc $60^\circ$. Tổng vector có độ lớn $2F\cos30^\circ=\sqrt3\,F$. Cộng thẳng hai độ lớn thành $2F$ là quên rằng hai lực khác hướng. \nguon{Phương trình (21-7)}
+
+\par\bigskip\textbf{Câu 66. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Lực đẩy giữa hai hạt tăng lên.
+
+\textbf{Tình huống 1:} ban đầu $q_A>q_B$. Hai điện tích trở nên gần bằng nhau hơn, tích $q_Aq_B$ tăng, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} ban đầu $q_A<q_B$. Hai điện tích chênh nhau nhiều hơn, tích giảm, và mệnh đề sai.
+
+Khi tổng $q_A+q_B$ cố định, tích $q_Aq_B$ lớn nhất lúc hai điện tích bằng nhau. Đề không cho biết hạt nào mang nhiều điện tích hơn. \nguon{Phương trình (21-4)}
+
+\par\bigskip\textbf{Câu 67. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Vỏ cầu tác dụng lên hạt một lực hướng về tâm.
+
+Phần vỏ ở gần cho lực lớn hơn trên mỗi đơn vị điện tích, nhưng phần đó có diện tích nhỏ hơn. Với một góc nhìn hẹp từ vị trí của hạt, diện tích phần vỏ tăng theo $r^2$ còn lực giảm theo $1/r^2$, nên hai phía đối diện bù đúng nhau. \nguon{Mục 21-1, định lý vỏ thứ hai}
+
+\textbf{Sửa lại cho đúng:} Lực tổng của vỏ lên hạt bằng 0 tại mọi vị trí bên trong.
+
+\par\bigskip\textbf{Câu 68. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Lực do vỏ tác dụng lên hạt bằng 0.
+
+\textbf{Tình huống 1:} điện tích trải đều trên vỏ thì lực bằng 0, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} điện tích dồn về một phía của vỏ thì lực khác 0, và mệnh đề sai.
+
+Nhựa là chất cách điện nên điện tích nằm lại nơi nó được đặt. Đề chỉ cho điện tích tổng, không cho phân bố, trong khi định lý vỏ đòi hỏi phân bố đều. \nguon{Mục 21-1}
+
+\par\bigskip\textbf{Câu 69. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} $\rho$ giữ nguyên khi khoảng cách giữa hai proton thay đổi.
+
+$\rho=\dfrac{ke^2/r^2}{Gm_p^2/r^2}=\dfrac{ke^2}{Gm_p^2}$, không còn chứa $r$. Hai lực giảm theo cùng một quy luật. Hấp dẫn chi phối ở thang thiên thể vì các vật lớn gần như trung hòa, không phải vì nó giảm chậm hơn. \nguon{Phương trình (21-2), (21-4)}
+
+\subsection*{Mục 21-2}
+
+\par\bigskip\textbf{Câu 70. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Mắt thường thấy được đèn nhấp nháy theo từng electron đi qua.
+
+Mỗi giây có cỡ $10^{19}$ electron đi qua dây tóc của một bóng đèn 100 W. Từng bước rời rạc quá nhỏ và quá dày để nhận ra. \nguon{Mục 21-2}
+
+\textbf{Sửa lại cho đúng:} Ở thang của bóng đèn, dòng điện biểu hiện như một dòng liên tục.
+
+\par\bigskip\textbf{Câu 71. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Điện tích tổng của quả cầu là một bội nguyên của $e$, kể cả trường hợp bằng 0.
+
+Điện tích của vật là tổng điện tích của các electron và proton trong vật. Tổng của các số $\pm e$ luôn là bội nguyên của $e$. Quy tắc này không phụ thuộc kích thước vật. Với vật lớn, ta chỉ khó nhận ra bước nhảy $e$. \nguon{Phương trình (21-11)}
+
+\par\bigskip\textbf{Câu 72. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Sau khi tách, mỗi quả cầu mang điện tích đúng bằng $\dfrac{Ne}{2}$.
+
+\textbf{Tình huống 1:} $N$ chẵn, chẳng hạn $N=6$: mỗi cầu mang $3e$ theo quy tắc chia đều, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} $N$ lẻ, chẳng hạn $N=7$: $3{,}5e$ không phải bội nguyên của $e$ nên không cầu nào mang được, và mệnh đề sai.
+
+Đề không cho biết $N$ chẵn hay lẻ. Với vật vĩ mô, sai lệch $e/2$ này nhỏ đến mức thường được bỏ qua. \nguon{Mục 21-1, 21-2}
+
+\par\bigskip\textbf{Câu 73. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Số electron đi từ cầu thứ nhất sang cầu thứ hai bằng $\dfrac{a-b}{2}$.
+
+Sau khi chia đều, mỗi cầu mang $-\dfrac{(a-b)e}{2}$. Cầu thứ nhất đi từ $-ae$ đến giá trị này nên mất $a-\dfrac{a-b}{2}=\dfrac{a+b}{2}$ electron. Biểu thức $\dfrac{a-b}{2}$ là số electron dư còn lại trên mỗi cầu, không phải số electron đã chuyển. \nguon{Phương trình (21-11)}
+
+\textbf{Sửa lại cho đúng:} Số electron đã chuyển bằng $\dfrac{a+b}{2}$.
+
+\subsection*{Mục 21-3}
+
+\par\bigskip\textbf{Câu 74. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Quá trình này làm điện tích tổng của hệ thay đổi.
+
+Trước quá trình, điện tích tổng là $-e+e=0$. Sau quá trình, hai tia gamma không mang điện nên tổng vẫn bằng 0. Số hạt mang điện giảm, nhưng đại lượng được bảo toàn là tổng đại số điện tích. \nguon{Phương trình (21-14)}
+
+\textbf{Sửa lại cho đúng:} Điện tích tổng của hệ bằng 0 cả trước lẫn sau quá trình.
+
+\par\bigskip\textbf{Câu 75. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Số hạt mang điện đi qua biên của vùng trong giờ đó bằng 0.
+
+\textbf{Tình huống 1:} vùng chứa một vật tích điện cô lập, không có gì đi qua biên, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} vùng chứa một đoạn dây có dòng điện không đổi, electron đi vào và đi ra với tốc độ như nhau, và mệnh đề sai.
+
+Điện tích tổng không đổi chỉ cho biết phần đi vào bằng phần đi ra. Nó không cho biết từng phần có bằng 0 hay không. \nguon{Mục 21-3}
+
+\par\bigskip\textbf{Câu 76. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Điện tích dư trên hai vật trái dấu và có cùng độ lớn.
+
+Hệ gồm hai vật là hệ cô lập có điện tích tổng bằng 0. Cọ xát chỉ chuyển điện tích từ vật này sang vật kia. Phần một vật mất đi đúng bằng phần vật kia nhận thêm. \nguon{Mục 21-1, 21-3}
+
+\subsection*{Mục 22-1}
+
+\par\bigskip\textbf{Câu 77. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Điện trường do các hạt nguồn gây ra tại $P$ vẫn như lúc đo.
+
+Trường tại $P$ do các điện tích nguồn và vị trí của $P$ quyết định. Điện tích thử chỉ là công cụ đo. Giả thiết nguồn cố định bảo đảm điện tích thử không làm phân bố nguồn thay đổi trong lúc đo. \nguon{Phương trình (22-1)}
+
+\par\bigskip\textbf{Câu 78. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Electron chuyển động dọc theo đúng đường sức đi qua điểm thả.
+
+Đường sức cho phương của lực, tức phương của gia tốc, tại mỗi điểm. Khi đã có vận tốc, electron muốn bám theo đường cong thì phải có gia tốc vuông góc với đường, nhưng lực điện chỉ tiếp tuyến với đường. Vì vậy quỹ đạo lệch khỏi đường sức. \nguon{Mở rộng từ mục 22-1 và 22-6}
+
+\textbf{Sửa lại cho đúng:} Electron chỉ bắt đầu chuyển động theo phương tiếp tuyến với đường sức tại điểm thả. Nó đi đúng theo đường sức khi đường đó thẳng.
+
+\par\bigskip\textbf{Câu 79. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Điện trường tại $M$ mạnh hơn tại $N$.
+
+\textbf{Tình huống 1:} đường sức đi ra từ một hạt dương nằm bên trái $M$. $M$ gần nguồn hơn, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} đường sức đi vào một hạt âm nằm bên phải $N$. $N$ gần nguồn hơn, và mệnh đề sai.
+
+Độ lớn của trường đọc từ độ dày đặc của nhiều đường sức. Một đường duy nhất chỉ cho biết hướng. \nguon{Mục 22-1}
+
+\par\bigskip\textbf{Câu 80. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Lực tĩnh điện lên điện tích thử bằng 0.
+
+Trước khi có điện tích thử, trường quanh quả cầu bằng 0. Khi điện tích thử đến gần, nó hút electron dẫn về phía gần nó và để lại phía xa dương. Phía âm ở gần hơn nên lực hút thắng lực đẩy. \nguon{Mục 21-1, phương trình (22-1)}
+
+\textbf{Sửa lại cho đúng:} Điện tích thử bị quả cầu hút nhờ điện tích cảm ứng do chính nó gây ra.
+
+\subsection*{Mục 22-2}
+
+\par\bigskip\textbf{Câu 81. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Điện tích tổng của nhóm hạt bằng 0.
+
+\textbf{Tình huống 1:} bốn hạt $+q$, $-q$, $+q$, $-q$ lần lượt ở bốn đỉnh hình vuông và $P$ là tâm. Trường tại $P$ bằng 0, điện tích tổng bằng 0, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} hai hạt $+q$ và $P$ là trung điểm. Trường tại $P$ bằng 0, điện tích tổng bằng $2q$, và mệnh đề sai.
+
+Trường bằng 0 tại một điểm là kết quả của phép cộng vector tại điểm đó. Nó không quyết định tổng đại số của các điện tích. \nguon{Phương trình (22-4)}
+
+\par\bigskip\textbf{Câu 82. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Điểm có điện trường bằng 0 nằm trên đoạn nối hai hạt và gần $q_2$ hơn.
+
+Hai trường chỉ ngược hướng nhau ở giữa hai hạt. Điều kiện cân bằng $\dfrac{q_1}{r_1^2}=\dfrac{q_2}{r_2^2}$ cho $\dfrac{r_1}{r_2}=\sqrt{\dfrac{q_1}{q_2}}>1$. Điểm cần tìm phải gần hạt yếu hơn để bù cho điện tích nhỏ hơn. \nguon{Phương trình (22-3), (22-4)}
+
+\subsection*{Mục 22-3}
+
+\par\bigskip\textbf{Câu 83. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Điện trường tại hai điểm này ngược hướng nhau.
+
+Ở phía hạt dương, hạt dương gần hơn và đẩy điện tích thử ra xa lưỡng cực, tức cùng hướng $\vec p$. Ở phía hạt âm, hạt âm gần hơn và hút điện tích thử về lưỡng cực, cũng cùng hướng $\vec p$. \nguon{Mục 22-3}
+
+\textbf{Sửa lại cho đúng:} Điện trường tại hai điểm cùng hướng với nhau và cùng hướng với $\vec p$.
+
+\par\bigskip\textbf{Câu 84. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Giá trị tính được nhỏ hơn giá trị chính xác của hệ hai hạt.
+
+Cộng đúng trường của hai hạt được $E_{\text{đúng}}=\dfrac{1}{2\pi\varepsilon_0}\dfrac{qd}{z^3}\left(1-\dfrac{d^2}{4z^2}\right)^{-2}$. Thừa số cuối lớn hơn 1. Tại $z=3d$ nó bằng $(35/36)^{-2}\approx1{,}06$, nên công thức gần đúng cho giá trị thấp hơn khoảng 5{,}5\%. \nguon{Mở rộng từ (22-7) đến (22-9)}
+
+\par\bigskip\textbf{Câu 85. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Không khí tại $H_2$ bị đánh thủng điện.
+
+\textbf{Tình huống 1:} trường tại $H_2$ vượt giá trị tới hạn của không khí ở độ cao đó: có đánh thủng, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} trường tại $H_2$ thấp hơn giá trị tới hạn: không có đánh thủng, và mệnh đề sai.
+
+Giá trị tới hạn phụ thuộc mật độ không khí và giảm khi lên cao. Đề chỉ so hai trường với nhau, không so trường với giá trị tới hạn. \nguon{Bài mẫu 22.02, mục 22-6}
+
+\par\bigskip\textbf{Câu 86. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Khoảng cách $d$ giữa hai điện tích trong hai lưỡng cực bằng nhau.
+
+\textbf{Tình huống 1:} cả hai lưỡng cực đều có $(q,d)$, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} một lưỡng cực có $(q,d)$, lưỡng cực kia có $(2q,d/2)$. Chúng có cùng $p=qd$ nên cùng trường ở xa, và mệnh đề sai.
+
+Phép đo ở xa chỉ cho tích $qd$, không tách được $q$ và $d$. \nguon{Phương trình (22-9)}
+
+\par\bigskip\textbf{Câu 87. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Hai điện trường có cùng độ lớn.
+
+Trên trục, $E=\dfrac{1}{4\pi\varepsilon_0}\dfrac{2p}{r^3}$. Trên mặt phẳng trung trực, mỗi hạt cho trường xấp xỉ $\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{r^2}$. Khi cộng, chỉ phần song song với trục còn lại, với thừa số $\dfrac{d/2}{r}$ cho mỗi hạt, nên $E=\dfrac{1}{4\pi\varepsilon_0}\dfrac{p}{r^3}$. \nguon{Mở rộng từ (22-3), (22-4), (22-9)}
+
+\textbf{Sửa lại cho đúng:} Độ lớn trên mặt phẳng trung trực bằng một nửa độ lớn trên trục.
+
+\subsection*{Mục 22-4}
+
+\par\bigskip\textbf{Câu 88. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Thành phần dọc trục của điện trường tại $P$ bằng $\dfrac{1}{4\pi\varepsilon_0}\dfrac{qz}{(z^2+R^2)^{3/2}}$.
+
+Mọi phần tử $dq$ đều cách $P$ khoảng $\sqrt{z^2+R^2}$ và có cùng $\cos\theta$. Mỗi phần tử đóng góp vào thành phần dọc trục một lượng tỉ lệ với $dq$, nên tổng chỉ phụ thuộc điện tích tổng $q$. Phân bố không đều chỉ làm các thành phần vuông góc với trục không còn triệt nhau. \nguon{Mở rộng từ (22-14) đến (22-16)}
+
+\par\bigskip\textbf{Câu 89. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Vòng có bán kính lớn hơn cho điện trường mạnh hơn.
+
+Với $q$ và $z$ cố định, $E$ tỉ lệ với $(z^2+R^2)^{-3/2}$ nên giảm khi $R$ tăng. Khi $R$ lớn hơn, điện tích ở xa điểm xét hơn, đồng thời trường của mỗi phần tử nghiêng nhiều hơn so với trục. \nguon{Phương trình (22-16)}
+
+\textbf{Sửa lại cho đúng:} Vòng có bán kính nhỏ hơn cho điện trường mạnh hơn.
+
+\par\bigskip\textbf{Câu 90. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Điện tích phân bố đều trên vòng.
+
+\textbf{Tình huống 1:} điện tích trải đều quanh vòng. Trường ở tâm bằng 0, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} bốn lượng điện tích nhỏ bằng nhau đặt cách đều trên vòng. Trường ở tâm cũng bằng 0, và mệnh đề sai.
+
+Phân bố đều đủ để trường ở tâm bằng 0, nhưng không phải là điều kiện cần. \nguon{Mục 22-4}
+
+\par\bigskip\textbf{Câu 91. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Điện trường tại tâm $C$ song song với đường nối hai đầu của nửa vòng.
+
+Cung dương ở bên trái đẩy điện tích thử xuống dưới và sang phải. Cung âm ở bên phải hút điện tích thử lên trên và sang phải. Hai cung đối xứng nên hai phần thẳng đứng triệt nhau, hai phần nằm ngang cộng lại. Trường tổng hướng sang phải, song song với đường kính. \nguon{Mục 22-4}
+
+\subsection*{Mục 22-5}
+
+\par\bigskip\textbf{Câu 92. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Công thức $E=\dfrac{\sigma}{2\varepsilon_0}$ cho kết quả lệch không quá 10\% so với giá trị thật.
+
+Công thức này là của tấm vô hạn, chỉ gần đúng tốt khi điểm xét gần tấm và xa mép. Ở khoảng cách $10L$, tấm giống một hạt có điện tích $\sigma L^2$, cho $E\approx\dfrac{\sigma L^2}{4\pi\varepsilon_0(10L)^2}=\dfrac{\sigma}{400\pi\varepsilon_0}$. Công thức tấm vô hạn cho giá trị lớn hơn khoảng 600 lần. \nguon{Phương trình (22-27)}
+
+\textbf{Sửa lại cho đúng:} Tại điểm này phải dùng công thức gần đúng của hạt mang điện tích $\sigma L^2$.
+
+\par\bigskip\textbf{Câu 93. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Điện trường tại điểm đó gần như không đổi.
+
+$E=\dfrac{\sigma}{2\varepsilon_0}\left(1-\dfrac{z}{\sqrt{z^2+R^2}}\right)$. Khi $z\ll R$, số hạng bị trừ xấp xỉ $z/R$, vốn đã rất nhỏ. Tăng gấp đôi $R$ chỉ làm số hạng nhỏ này giảm một nửa. Điện tích thêm vào nằm ở xa và cho trường gần như vuông góc với trục nên đóng góp rất ít. \nguon{Phương trình (22-26)}
+
+\par\bigskip\textbf{Câu 94. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Độ lớn điện trường tại điểm đó tăng lên.
+
+\textbf{Tình huống 1:} hai đĩa có cùng mật độ mặt $\sigma$. Đĩa lớn có thêm điện tích nên trường tăng, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} hai đĩa có cùng điện tích tổng. Đĩa lớn có $\sigma$ nhỏ hơn và điện tích nằm xa hơn nên trường giảm, và mệnh đề sai.
+
+Đề không cho biết đại lượng nào được giữ nguyên khi thay đĩa. \nguon{Phương trình (22-26)}
+
+\subsection*{Mục 22-6}
+
+\par\bigskip\textbf{Câu 95. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Khi vừa vào vùng trường, tốc độ của electron tăng.
+
+Electron mang điện tích âm nên lực $\vec F=-e\vec E$ hướng sang trái, ngược hướng chuyển động. Electron chậm lại. \nguon{Phương trình (22-28)}
+
+\textbf{Sửa lại cho đúng:} Tốc độ của electron giảm. Một proton trong cùng tình huống mới tăng tốc.
+
+\par\bigskip\textbf{Câu 96. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Từ lúc ra khỏi hai bản, giọt mực chuyển động thẳng đều.
+
+Ra khỏi vùng có trường, lực lên giọt bằng 0 nên vận tốc giữ nguyên cả độ lớn lẫn hướng. Quỹ đạo chỉ cong ở giữa hai bản. Sau đó giọt đi theo tiếp tuyến của đường cong tại điểm ra. \nguon{Mục 22-6, Bài mẫu 22.04}
+
+\par\bigskip\textbf{Câu 97. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Hai hạt có gia tốc bằng nhau.
+
+\textbf{Tình huống 1:} hạt $(q,m)$ và hạt $(2q,2m)$ có cùng tỉ số điện tích trên khối lượng nên cùng gia tốc, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} hạt $(q,m)$ và hạt $(q,2m)$ có tỉ số khác nhau nên gia tốc khác nhau, và mệnh đề sai.
+
+Gia tốc bằng $q\vec E/m$. Đề chỉ cho biết khối lượng khác nhau, không cho biết điện tích. \nguon{Phương trình (22-28)}
+
+\subsection*{Mục 22-7}
+
+\par\bigskip\textbf{Câu 98. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Lực tổng do điện trường tác dụng lên lưỡng cực bằng 0.
+
+Trường như nhau ở hai đầu nên hai lực là $+q\vec E$ và $-q\vec E$, tổng bằng 0. Hai lực không cùng đường tác dụng nên vẫn có thể gây ra mômen lực. Kết luận dựa vào giả thiết trường đều. \nguon{Mục 22-7}
+
+\par\bigskip\textbf{Câu 99. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Ở vị trí này mômen lực lên lưỡng cực có độ lớn cực đại.
+
+$\tau=pE\sin\theta$ và $\sin180^\circ=0$, nên mômen lực bằng 0. Đại lượng cực đại ở vị trí này là thế năng, $U=+pE$. Đây là vị trí cân bằng không bền. \nguon{Phương trình (22-33), (22-38)}
+
+\textbf{Sửa lại cho đúng:} Mômen lực cực đại khi $\vec p$ vuông góc với $\vec E$.
+
+\par\bigskip\textbf{Câu 100. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Xét riêng cơ chế quay lưỡng cực, chất kia hấp thụ năng lượng kém hơn nước.
+
+Điện trường của vi sóng đổi hướng liên tục và gây mômen lực làm các phân tử nước quay theo. Năng lượng này chuyển thành nhiệt khi phân tử tương tác với các phân tử xung quanh. Phân tử không có mômen lưỡng cực vĩnh cửu thì hầu như không chịu mômen lực đó. \nguon{Mục 22-7}
+
+\end{document}
