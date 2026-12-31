@@ -1,0 +1,121 @@
+# Cách viết khác được chấp nhận thêm
+
+Bổ sung cho cột "Đáp án chấp nhận" và "Sửa thành" trong file đáp án. Mỗi dòng: `- <bài>.<ô>: cách viết 1; cách viết 2`.
+Chữ hoa và chữ thường, vị trí dấu thanh (hóa, hoá), i và y (vật lý, vật lí), các loại dấu trừ và chỉ số trên dưới đã được trang tự coi là như nhau.
+
+- A1.2: một từ trường
+- A1.6: hiện tượng khúc xạ; khúc xạ ánh sáng; sự khúc xạ ánh sáng
+- A1.7: tán sắc ánh sáng; sự tán sắc
+- A1.8: trùng pha; cùng một pha
+- A1.9: triệt tiêu nhau; triệt tiêu lẫn nhau; giao thoa hủy; khử; khử lẫn nhau
+- A1.10: hiện tượng nhiễu xạ; nhiễu xạ ánh sáng; sự nhiễu xạ ánh sáng
+- A2.1: photoelectric effect
+- A2.2: hạt photon; phôtôn; các photon
+- A2.3: Planck; hằng số Planck h; hằng số Plăng; Planck's constant
+- A2.4: công thoát electron
+- A2.5: động năng cực đại
+- A2.7: cường độ dòng quang điện; dòng; số electron bật ra mỗi giây; photocurrent
+- A2.8: tần số giới hạn; tần số ngưỡng quang điện
+- A2.9: thế hãm; hiệu điện áp hãm
+- A2.10: vật đen tuyệt đối; vật đen lý tưởng; black body
+- A3.3: mô-men động lượng; moment động lượng; mômen góc; momen góc; mô men góc; mô-men góc; moment góc
+- A3.6: excited
+- A3.5: ground
+- A3.7: hiệu số; độ chênh lệch; sự chênh lệch
+- A3.8: Banme; Ban-me; dãy Banme; dãy Ban-me; Balmer series
+- A3.9: tia tử ngoại; vùng tử ngoại; bức xạ tử ngoại; tia UV
+- A4.2: mức năng lượng; năng lượng photon
+- A4.3: thành phần nguyên tố hóa học; thành phần cấu tạo; các nguyên tố hóa học; chemical composition
+- A4.4: hydro; hyđro; nguyên tố hydrogen
+- A4.5: n = 2
+- A4.6: n = 1
+- A4.7: bị ion hóa; sự ion hóa; ionization
+- A4.8: nhiệt độ bề mặt
+- A4.9: hằng số Rydberg; RH
+- A4.10: số hiệu nguyên tử Z; điện tích hạt nhân Z; số điện tích hạt nhân; số đơn vị điện tích hạt nhân
+- A5.1: độ dài bước sóng
+- A5.2: de Broglie; sóng Đơ Brơi; sóng vật chất de Broglie
+- A5.3: động lượng p
+- A5.5: bó sóng; một gói sóng
+- A5.6: Werner Heisenberg; bất định Heisenberg
+- A5.8: quỹ đạo Bohr
+- A5.9: lưỡng tính sóng - hạt; lưỡng tính sóng và hạt; tính lưỡng tính sóng hạt; tính lưỡng tính sóng - hạt; tính nhị nguyên sóng - hạt; nhị nguyên sóng hạt; nhị nguyên sóng - hạt; lưỡng tính
+- A5.10: cơ học cổ điển; vật lý Newton
+- A6.1: điều kiện biên của hàm sóng; boundary conditions
+- A6.3: 0,5; 0.5
+- A6.4: quantised; gián đoạn hóa
+- A6.6: chuẩn hóa hàm sóng; sự chuẩn hóa; normalize; normalise
+- A6.7: điểm zero; năng lượng điểm 0; năng lượng điểm zero; zero-point energy
+- A6.9: bình phương độ dài; L^2
+- A6.10: màu xanh; màu xanh lam; màu lam; màu tím; màu xanh dương; xanh tím; lam tím; xanh da trời; xanh nước biển; violet
+- A7.1: phương trình Schrödinger; phương trình Schrodinger; Erwin Schrödinger
+- A7.3: lớp vỏ
+- A7.4: hình dáng; hình thù
+- A7.5: hướng không gian; sự định hướng; định hướng không gian; định hướng trong không gian; phương; phương hướng
+- A7.6: phân lớp electron; lớp con
+- A7.7: chữ d
+- A7.8: 5 orbital; năm orbital
+- A7.9: suy biến với nhau; bị suy biến; degeneracy
+- A7.10: chọn lọc; quy tắc lựa chọn; quy tắc lọc lựa Δℓ = ±1; selection rules
+- A8.1: các đường đồng mức; đẳng cao; đường đẳng cao; contour line; contour lines
+- A8.2: dấu của hàm sóng; pha của hàm sóng
+- A8.3: điểm nút; nút sóng; mặt phẳng nút
+- A8.4: loại góc; angular node
+- A8.5: dạng cầu; hình cầu; mặt cầu
+- A8.6: loại xuyên tâm; radial node
+- A8.7: mật độ xác suất tìm thấy electron; mật độ xác suất gặp electron; electron density
+- A8.8: hàm số mũ; số mũ; mũ âm
+- A8.9: số nút; số lượng nút; độ lớn của orbital
+- A8.10: tạo liên kết; việc tạo liên kết; sự tạo thành liên kết; sự hình thành liên kết; sự hình thành liên kết hóa học; sự tạo thành liên kết hóa học; bond; chemical bonding
+- A9.1: số lượng tử spin m_s; số lượng tử từ spin
+- A9.2: -0,5; -0.5; trừ một phần hai
+- A9.3: electron độc thân; chưa ghép cặp; không cặp đôi; đơn độc; unpaired electron
+- A9.4: đẩy nhau; lực đẩy tĩnh điện; đẩy Coulomb
+- A9.5: mean; mean field; average field
+- A9.6: giống hiđro; giống hydro; kiểu hiđro; kiểu hydro; tựa hydrogen; hydrogen like
+- A9.7: hiệu ứng chắn; hiệu ứng màn chắn; hiệu ứng che chắn; màn che
+- A9.8: hữu hiệu; điện tích hạt nhân hữu hiệu; điện tích hiệu dụng
+- A9.9: thâm nhập; sự xâm nhập; sự thâm nhập
+- A9.10: phân lớp electron; lớp con; subshells
+- A10.1: quá trình Aufbau; quá trình xây dựng; building-up
+- A10.3: phân lớp 4s; orbital 4s
+- A10.4: nguyên lý Pauli; nguyên lý loại trừ Pauli; Wolfgang Pauli
+- A10.5: khối d; khối nguyên tố d
+- A10.6: 1 đơn vị; một đơn vị
+- A10.7: Friedrich Hund
+- A10.8: 6 orbital; sáu orbital
+- A10.9: phân lớp 4p; orbital 4p
+- A10.10: một nhóm; một cột
+- B1.1: phổ liên tục
+- B1.3: vùng hồng ngoại
+- B1.10: hằng số Planck; Plăng; hằng số Plăng
+- B2.6: hiệu số; độ chênh lệch; sự chênh lệch
+- B2.8: số nguyên tử; số electron; các nguyên tử; atom; electrons
+- B2.10: ion hóa; năng lượng ion hóa thứ hai; thế ion hóa
+- B3.3: hiện tượng nhiễu xạ; nhiễu xạ electron
+- B3.10: ngắn hơn; rất ngắn
+- B4.2: hàm sin; sin(x)
+- B4.3: n = 1
+- B4.5: điểm nút; nút sóng; các nút
+- B4.6: ở giữa; ở chính giữa; trung tâm; trung điểm; điểm chính giữa; chính giữa hộp; giữa hộp; middle
+- B4.8: cao hơn; lớn hơn
+- B4.10: dài hơn; lớn hơn
+- B5.2: orbital nguyên tử; hàm sóng orbital; obitan; ocbital
+- B5.10: số electron; electrons
+- B6.1: phương hướng; hướng và phương; góc và hướng; các góc; góc θ và φ
+- B6.4: bằng không; có giá trị bằng 0; triệt tiêu tại đó
+- B6.8: orbital 3s
+- B6.9: hoàn toàn có thể
+- B7.2: không đều nhau; không đồng nhất; non-uniform
+- B7.7: số lượng tử spin m_s; số lượng tử từ spin
+- B7.8: −1/2 và +1/2; +1/2, −1/2; −1/2, +1/2; 1/2 và −1/2; −1/2 và 1/2; +0,5 và −0,5; +0.5 và -0.5
+- B8.1: các electron; electrons
+- B8.2: giữ nguyên hoàn toàn; vẫn giữ nguyên
+- B8.5: toàn bộ nguyên tử; cả nguyên tử đó; toàn thể nguyên tử; tổng thể nguyên tử
+- B9.1: 10 electron; mười electron
+- B9.6: các electron; electrons
+- B9.10: không được phép; cấm; bất khả thi; không thể có; không thể tồn tại được; bị cấm theo nguyên lý Pauli
+- B10.1: số lớp vỏ electron; số lượng lớp electron; số lượng tử chính của lớp ngoài cùng; số lượng tử chính n lớn nhất; n lớn nhất
+- B10.5: khối s
+- B10.7: 14 electron; mười bốn electron
+- B10.8: trước đó; liền trước
