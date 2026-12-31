@@ -1,0 +1,1055 @@
+% Đáp án và lời giải trắc nghiệm chương 23 và 24
+% Biên dịch được bằng LuaLaTeX, XeLaTeX hoặc pdfLaTeX (chạy hai lần).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{amsmath,amssymb}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\hyphenpenalty=10000
+\emergencystretch=3em
+
+\newcommand{\dan}[2]{\par\bigskip\textbf{Câu #1. Đáp án #2}\par\nopagebreak}
+\newcommand{\nguon}[1]{{\small\itshape (#1)}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Đáp án và lời giải}\\[4pt]
+{\large Trắc nghiệm chương 23 và 24: Định luật Gauss. Điện thế}
+\end{center}
+
+Mục, phương trình và bài mẫu ghi theo \textit{Fundamentals of Physics}, ấn bản 11. Chữ “mở rộng” nghĩa là lập luận được suy ra từ các công thức đó, sách không viết thẳng ra ở hai chương này.
+
+\section*{Bảng đáp án}
+
+\textbf{Phần I}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{*{10}{l}}
+1. \textbf{B} & 2. \textbf{A} & 3. \textbf{C} & 4. \textbf{A} & 5. \textbf{C} & 6. \textbf{A} & 7. \textbf{A} & 8. \textbf{D} & 9. \textbf{A} & 10. \textbf{B} \\
+11. \textbf{A} & 12. \textbf{C} & 13. \textbf{B} & 14. \textbf{A} & 15. \textbf{C} & 16. \textbf{B} & 17. \textbf{B} & 18. \textbf{C} & 19. \textbf{C} & 20. \textbf{D} \\
+21. \textbf{D} & 22. \textbf{B} & 23. \textbf{D} & 24. \textbf{D} & 25. \textbf{A} & 26. \textbf{D} & 27. \textbf{C} & 28. \textbf{D} & 29. \textbf{B} & 30. \textbf{D} \\
+31. \textbf{A} & 32. \textbf{B} & 33. \textbf{A} & 34. \textbf{C} & 35. \textbf{A} & 36. \textbf{D} & 37. \textbf{B} & 38. \textbf{D} & 39. \textbf{C} & 40. \textbf{A} \\
+41. \textbf{A} & 42. \textbf{D} & 43. \textbf{B} & 44. \textbf{D} & 45. \textbf{C} & 46. \textbf{B} & 47. \textbf{C} & 48. \textbf{C} & 49. \textbf{D} & 50. \textbf{C} \\
+51. \textbf{D} & 52. \textbf{A} & 53. \textbf{B} & 54. \textbf{D} & 55. \textbf{C} & 56. \textbf{B} & 57. \textbf{C} & 58. \textbf{B} & 59. \textbf{B} & 60. \textbf{A} \\
+\end{tabular}
+\end{center}
+
+\textbf{Phần II} (Đ: Đúng, S: Sai, K: Không xác định)
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{*{10}{l}}
+61. \textbf{S} & 62. \textbf{Đ} & 63. \textbf{K} & 64. \textbf{K} & 65. \textbf{S} & 66. \textbf{Đ} & 67. \textbf{S} & 68. \textbf{K} & 69. \textbf{Đ} & 70. \textbf{K} \\
+71. \textbf{S} & 72. \textbf{Đ} & 73. \textbf{S} & 74. \textbf{K} & 75. \textbf{S} & 76. \textbf{Đ} & 77. \textbf{K} & 78. \textbf{Đ} & 79. \textbf{K} & 80. \textbf{S} \\
+81. \textbf{S} & 82. \textbf{K} & 83. \textbf{K} & 84. \textbf{Đ} & 85. \textbf{Đ} & 86. \textbf{S} & 87. \textbf{K} & 88. \textbf{Đ} & 89. \textbf{S} & 90. \textbf{Đ} \\
+91. \textbf{S} & 92. \textbf{K} & 93. \textbf{Đ} & 94. \textbf{S} & 95. \textbf{K} & 96. \textbf{S} & 97. \textbf{Đ} & 98. \textbf{S} & 99. \textbf{Đ} & 100. \textbf{Đ} \\
+\end{tabular}
+\end{center}
+
+\section*{Lời giải Phần I}
+
+\subsection*{Mục 23-1. Thông lượng điện}
+
+\dan{1}{B}
+$d\vec A$ ngược hướng $\vec E$, thông lượng âm.
+
+Trên mặt kín, $d\vec A$ hướng ra ngoài. Ở đáy này trường đi vào, nên hai vector ngược hướng và $\vec E\cdot d\vec A=-E\,dA$. \nguon{Mục 23-1, Bài mẫu 23.01}
+
+\textbf{A} sai: hướng thì đúng, nhưng $\cos180^\circ=-1$ nên tích vô hướng âm.
+
+\textbf{C} sai: chọn $d\vec A$ theo hướng của trường; trên mặt kín, $d\vec A$ luôn hướng ra ngoài dù trường hướng thế nào.
+
+\textbf{D} sai: nếu hai vector cùng hướng thì tích vô hướng phải dương.
+
+\dan{2}{A}
+Đổi dấu, giữ nguyên độ lớn.
+
+Thay $d\vec A$ bằng $-d\vec A$ thì mọi số hạng trong $\int\vec E\cdot d\vec A$ đổi dấu. Mặt kín không có sự tùy ý này, vì quy ước luôn lấy hướng ra ngoài. \nguon{Phương trình (23-2)}
+
+\textbf{B} sai: chỉ dấu của mọi số hạng đổi; độ lớn của tổng không đổi.
+
+\textbf{C} sai: độ lớn của từng tích vô hướng không phụ thuộc việc chọn phía nào.
+
+\textbf{D} sai: thông lượng là vô hướng nhưng có dấu, và dấu này tùy vào hướng đã chọn cho $d\vec A$.
+
+\dan{3}{C}
+$EA\sin\alpha$.
+
+Góc giữa $\vec E$ và vector diện tích là $90^\circ-\alpha$, nên $\Phi=EA\cos(90^\circ-\alpha)=EA\sin\alpha$. Kiểm lại: $\alpha=0$ thì trường chỉ trượt dọc tấm và thông lượng bằng 0. \nguon{Phương trình (23-3)}
+
+\textbf{A} sai: chỉ đúng khi trường vuông góc với tấm, tức $\alpha=90^\circ$.
+
+\textbf{B} sai: cho giá trị vô hạn khi trường vuông góc với tấm.
+
+\textbf{D} sai: dùng $\alpha$ như góc $\theta$ trong $EA\cos\theta$, trong khi $\theta$ đo từ vector diện tích, vuông góc với tấm.
+
+\dan{4}{A}
+$\pi R^2E\cos\theta$.
+
+Thêm một đĩa phẳng bán kính $R$ đậy kín miệng. Mặt kín này không chứa điện tích nên thông lượng tổng bằng 0. Vậy thông lượng qua mặt cong có cùng độ lớn với thông lượng qua đĩa, bằng $E(\pi R^2)\cos\theta$. \nguon{Mở rộng từ (23-3), (23-4)}
+
+\textbf{B} sai: chỉ thông lượng qua mặt \emph{kín} mới bằng 0; mặt này còn hở ở miệng.
+
+\textbf{C} sai: nhân trường với diện tích mặt cong, quên rằng góc giữa $\vec E$ và $d\vec A$ thay đổi trên mặt.
+
+\textbf{D} sai: lấy góc giữa trường và mặt phẳng miệng thay cho góc với trục.
+
+\dan{5}{C}
+Mặt phẳng $x=x_0$.
+
+$E$ chỉ phụ thuộc $x$. Một biến được coi là hằng trong tích phân mặt khi nó không đổi trên chính mặt đó, dù nó thay đổi trong không gian. \nguon{Bài mẫu 23.02}
+
+\textbf{A} sai: mặt nghiêng cắt qua nhiều giá trị $x$ khác nhau.
+
+\textbf{B} sai: mặt cầu hợp với trường của một hạt ở tâm; trường ở đây chỉ phụ thuộc $x$.
+
+\textbf{D} sai: trên mặt này $x$ thay đổi nên $E$ thay đổi; thông lượng qua nó bằng 0 là do trường nằm dọc theo mặt.
+
+\subsection*{Mục 23-2. Định luật Gauss}
+
+\dan{6}{A}
+$+q$.
+
+$q_{\text{enc}}$ là tổng đại số của phần điện tích nằm bên trong: $+3q-5q+3q=+q$. Điều quyết định là phần nào ở trong, không phải vật nào ở gần. \nguon{Phương trình (23-6)}
+
+\textbf{B} sai: cộng thêm hạt $+4q$ ở ngoài; gần đến đâu thì điện tích ngoài cũng không thuộc $q_{\text{enc}}$.
+
+\textbf{C} sai: bỏ sót nửa quả cầu nằm trong hộp.
+
+\textbf{D} sai: tính cả quả cầu thay vì chỉ phần nằm trong hộp.
+
+\dan{7}{A}
+Điện trường thay đổi, thông lượng tổng giữ nguyên.
+
+$\vec E$ trong định luật Gauss là trường của mọi điện tích, trong và ngoài. Chỉ tích phân của nó trên cả mặt kín mới không phụ thuộc điện tích bên ngoài. \nguon{Phương trình (23-7)}
+
+\textbf{B} sai: nhầm rằng $\vec E$ trên mặt Gauss chỉ do điện tích bên trong tạo ra.
+
+\textbf{C} sai: đường sức của $+Q$ đi vào mặt cầu rồi lại đi ra nên đóng góp tổng bằng 0.
+
+\textbf{D} sai: cả hai vế đều sai: trường tại từng điểm có thêm phần của $+Q$, còn thông lượng tổng thì không.
+
+\dan{8}{D}
+Thông lượng bằng nhau, trường còn một phần tư.
+
+Thông lượng bằng $q/\varepsilon_0$ với mọi mặt kín chứa hạt. Diện tích gấp bốn và trường còn một phần tư bù đúng nhau. \nguon{Phương trình (23-6), (23-10)}
+
+\textbf{A} sai: trường thì đúng, nhưng thông lượng chỉ tăng theo diện tích khi trường không đổi.
+
+\textbf{B} sai: trường của hạt giảm theo $1/r^2$, không phải $1/r$.
+
+\textbf{C} sai: chỉ xét diện tích tăng gấp bốn mà quên trường giảm theo khoảng cách.
+
+\dan{9}{A}
+$\dfrac{q}{24\varepsilon_0}$.
+
+Ghép tám hình lập phương giống nhau quanh hạt thì hạt nằm ở tâm một hình lớn. Mỗi hình nhỏ nhận $\dfrac{q}{8\varepsilon_0}$. Trên ba mặt chứa hạt, trường nằm dọc theo mặt nên thông lượng bằng 0. Phần còn lại chia đều cho ba mặt kia. \nguon{Phương trình (23-6)}
+
+\textbf{B} sai: đây là tổng qua cả ba mặt không chứa hạt.
+
+\textbf{C} sai: đây là kết quả khi hạt ở tâm hình lập phương.
+
+\textbf{D} sai: chia đều toàn bộ $q/\varepsilon_0$ cho ba mặt, quên rằng phần lớn thông lượng không đi qua hình lập phương này.
+
+\dan{10}{B}
+$\varepsilon_0ca^3(2b+a)$.
+
+Bốn mặt song song với trục $x$ có thông lượng bằng 0. Hai mặt còn lại cho $\Phi=ca^2\left[(b+a)^2-b^2\right]=ca^3(2b+a)$. Nhân với $\varepsilon_0$ được điện tích. \nguon{Bài mẫu 23.02, 23.04}
+
+\textbf{A} sai: chỉ tính mặt phải, quên thông lượng âm ở mặt trái.
+
+\textbf{C} sai: cộng hai thông lượng thay vì trừ; ở mặt trái trường đi vào nên thông lượng âm.
+
+\textbf{D} sai: coi như mặt trái ở gốc tọa độ, tức bỏ qua $b$.
+
+\dan{11}{A}
+$E$ và góc giữa $\vec E$ với $d\vec A$ thay đổi trên mặt.
+
+Định luật Gauss chỉ cho giá trị của cả tích phân $\oint\vec E\cdot d\vec A$. Muốn tách $E$ ra khỏi tích phân thì cần đối xứng: $E$ không đổi và luôn song song với $d\vec A$. Định luật vẫn đúng, nhưng không còn đủ để giải ra $E$. \nguon{Phương trình (23-7) đến (23-9)}
+
+\textbf{B} sai: hạt vẫn nằm trọn trong mặt nên $q_{\text{enc}}=q$.
+
+\textbf{C} sai: định luật Gauss đúng ở mọi vị trí của hạt bên trong mặt.
+
+\textbf{D} sai: diện tích mặt cầu không phụ thuộc vị trí của hạt.
+
+\dan{12}{C}
+$r^{\,2-n}$.
+
+$\Phi=E\cdot4\pi r^2\propto r^{-n}\,r^2=r^{2-n}$. Chỉ khi $n=2$ thông lượng mới như nhau với mọi mặt cầu, tức định luật Gauss mới có dạng đơn giản đã biết. \nguon{Mở rộng từ (23-9), (23-10)}
+
+\textbf{A} sai: đảo dấu số mũ: diện tích làm thông lượng tăng theo $r^2$, trường làm nó giảm theo $r^{-n}$.
+
+\textbf{B} sai: chỉ đúng khi $n=2$; việc thông lượng không phụ thuộc $r$ là hệ quả riêng của luật bình phương nghịch đảo.
+
+\textbf{D} sai: quên nhân với diện tích mặt cầu.
+
+\dan{13}{B}
+Điện tích tổng bên trong mặt là dương.
+
+Từ $\varepsilon_0\Phi=q_{\text{enc}}$, dấu của $\Phi$ chỉ cho biết dấu của tổng đại số điện tích bên trong. Nó không cho biết từng hạt hay từng điểm trên mặt. \nguon{Phương trình (23-6)}
+
+\textbf{A} sai: có thể có phần mặt mà trường đi vào, miễn là phần đi ra lớn hơn.
+
+\textbf{C} sai: bên trong có thể có hạt âm, miễn là tổng vẫn dương.
+
+\textbf{D} sai: điện tích bên ngoài không ảnh hưởng đến thông lượng tổng nên không kết luận được gì về chúng.
+
+\subsection*{Mục 23-3. Vật dẫn tích điện cô lập}
+
+\dan{14}{A}
+Trường tổng trong kim loại bằng 0.
+
+Cân bằng tĩnh điện nghĩa là không còn dòng điện tích chảy trong vật. Electron dẫn luôn có mặt, nên chúng chỉ đứng yên về tổng thể khi trường tổng trong kim loại bằng 0. \nguon{Mục 23-3}
+
+\textbf{B} sai: đây là cân bằng cơ học của vật, không nói về điện tích bên trong.
+
+\textbf{C} sai: vật dẫn tích điện vẫn có thể ở trạng thái cân bằng tĩnh điện.
+
+\textbf{D} sai: sát mặt ngoài của vật dẫn tích điện, $E=\sigma/\varepsilon_0$ khác 0.
+
+\dan{15}{C}
+Điện tích trên mặt tạo trường triệt tiêu trường ngoài.
+
+Trường ngoài đẩy electron dẫn cho đến khi điện tích cảm ứng trên mặt tạo ra ở bên trong một trường ngược lại đúng bằng trường ngoài. Theo nguyên lý chồng chất, tổng bằng 0. \nguon{Mục 23-3, 24-8}
+
+\textbf{A} sai: trường ngoài vẫn có mặt ở bên trong; nó chỉ bị một trường khác triệt tiêu.
+
+\textbf{B} sai: hấp thụ năng lượng không làm mất trường; điều cần là một phân bố điện tích mới.
+
+\textbf{D} sai: electron dẫn vẫn có khắp khối kim loại; chỉ một phần rất nhỏ dịch chuyển tạo ra điện tích mặt.
+
+\dan{16}{B}
+$E_A$ gấp đôi $E_B$, đều vuông góc với mặt.
+
+$E=\sigma/\varepsilon_0$ với $\sigma$ là mật độ \emph{tại điểm đó}. Nếu trường có thành phần dọc theo mặt, điện tích mặt sẽ còn dịch chuyển, trái với giả thiết cân bằng. \nguon{Phương trình (23-11)}
+
+\textbf{A} sai: trường vuông góc với mặt tại chỗ; hướng từ tâm ra chỉ trùng với hướng đó khi vật là hình cầu.
+
+\textbf{C} sai: $E$ tỉ lệ bậc nhất với $\sigma$, không phải bậc hai.
+
+\textbf{D} sai: điện thế trên mặt mới như nhau; trường thì tỉ lệ với $\sigma$ tại chỗ.
+
+\dan{17}{B}
+$-Q_1$ và $Q_1+Q_2$.
+
+Lấy mặt cầu Gauss nằm trong kim loại của vỏ ngoài. Ở đó $E=0$ nên điện tích bao trong bằng 0, suy ra mặt trong mang $-Q_1$. Tổng hai mặt là $Q_2$ nên mặt ngoài mang $Q_2+Q_1$. \nguon{Mục 23-3, Bài mẫu 23.05}
+
+\textbf{A} sai: mặt Gauss nằm trong kim loại của vỏ ngoài sẽ bao $2Q_1$, trái với $E=0$ trong kim loại.
+
+\textbf{C} sai: cộng hai mặt được $Q_2-Q_1$, không bằng điện tích tổng $Q_2$ của vỏ.
+
+\textbf{D} sai: chỉ đúng khi khoang bên trong không chứa điện tích.
+
+\dan{18}{C}
+$\dfrac{Q}{2\varepsilon_0A}$.
+
+Mỗi mặt có $\sigma=\dfrac{Q}{2A}$. Sát mặt vật dẫn $E=\sigma/\varepsilon_0=\dfrac{Q}{2\varepsilon_0A}$. Coi cả bản như một tấm có mật độ tổng $Q/A$ và dùng $\sigma/2\varepsilon_0$ cũng cho kết quả này. \nguon{Phương trình (23-11), mục 23-5}
+
+\textbf{A} sai: đặt toàn bộ $Q$ lên một mặt; điện tích dư chia đều cho hai mặt.
+
+\textbf{B} sai: chia đôi điện tích rồi lại dùng công thức $\sigma/2\varepsilon_0$ của tấm cách điện, tức chia đôi hai lần.
+
+\textbf{D} sai: nhân đôi mật độ thay vì chia đôi.
+
+\dan{19}{C}
+Trường ở đó vuông góc với $d\vec A$.
+
+Sát mặt vật dẫn, $\vec E$ vuông góc với mặt nên song song với mặt cong của hình trụ. $d\vec A$ của mặt cong thì vuông góc với mặt cong. Hai lý do khác nhau cho cùng kết quả 0 ở phần trong ($E=0$) và phần ngoài ($\cos90^\circ=0$). \nguon{Mục 23-3}
+
+\textbf{A} sai: trường bằng 0 chỉ ở phần nằm trong kim loại; bên ngoài trường khác 0.
+
+\textbf{B} sai: từng mảnh đã có đóng góp bằng 0, không cần triệt nhau.
+
+\textbf{D} sai: thông lượng qua một phần mặt do trường tại đó quyết định, không do điện tích nằm cạnh nó.
+
+\subsection*{Mục 23-4. Đối xứng trụ}
+
+\dan{20}{D}
+Trường của đường gấp đôi của hạt.
+
+Trường của đường tỉ lệ với $1/r$ nên còn một nửa. Trường của hạt tỉ lệ với $1/r^2$ nên còn một phần tư. Tỉ số bằng 2. \nguon{Phương trình (23-10), (23-12)}
+
+\textbf{A} sai: hai quy luật giảm khác nhau nên chỉ bằng nhau ở một khoảng cách.
+
+\textbf{B} sai: so $1/r^2$ với một trường không đổi, tức nhầm đường điện tích với tấm phẳng.
+
+\textbf{C} sai: đảo ngược: trường của đường giảm chậm hơn nên mạnh hơn khi ra xa.
+
+\dan{21}{D}
+$\dfrac{\rho(r^2-a^2)}{2\varepsilon_0r}$.
+
+Mặt Gauss là hình trụ bán kính $r$, dài $h$. Điện tích bao trong là $\rho\pi(r^2-a^2)h$, thông lượng là $E\cdot2\pi rh$. Kiểm lại: $r=a$ cho $E=0$, và $a=0$ cho công thức của thanh đặc. \nguon{Mục 23-4}
+
+\textbf{A} sai: lấy điện tích của cả ống, trong khi mặt Gauss chỉ bao phần từ $a$ đến $r$; đây là kết quả khi $r>b$.
+
+\textbf{B} sai: coi ống là thanh đặc, tính cả phần lõi rỗng không có điện tích.
+
+\textbf{C} sai: thay hiệu hai bình phương bằng bình phương của hiệu rồi rút gọn; thể tích lớp vỏ không tính như vậy.
+
+\dan{22}{B}
+Đưa $E$ ra ngoài dấu tích phân mặt.
+
+Khi thanh hữu hạn, trường không còn vuông góc với trục ở mọi nơi và độ lớn thay đổi dọc theo mặt. Mất đối xứng trụ thì không tách được $E$ ra khỏi tích phân, dù định luật Gauss vẫn đúng. \nguon{Mục 23-4}
+
+\textbf{A} sai: định luật Gauss đúng cho mọi mặt kín và mọi phân bố.
+
+\textbf{C} sai: thanh vẫn tích điện đều nên phần nằm trong mặt vẫn mang $\lambda h$.
+
+\textbf{D} sai: hình trụ có hai đáy vẫn là một mặt kín.
+
+\subsection*{Mục 23-5. Đối xứng phẳng}
+
+\dan{23}{D}
+Phân bố quanh điểm đó mất đối xứng phẳng.
+
+Gần mép, một phía có điện tích, phía kia không. Trường không còn buộc phải vuông góc với tấm, đường sức cong ra ngoài. Đó là hiệu ứng mép. \nguon{Mục 23-5}
+
+\textbf{A} sai: định luật vẫn đúng; chỉ cách dùng nó để giải ra $E$ là không còn.
+
+\textbf{B} sai: đề cho tấm tích điện đều nên mật độ ở gần mép vẫn là $\sigma$.
+
+\textbf{C} sai: đường sức vẫn liên tục, chỉ cong đi; đó là hiệu ứng mép.
+
+\dan{24}{D}
+Giữa: $2\sigma_1/\varepsilon_0$; ngoài: $0$.
+
+Hai lượng điện tích trái dấu hút nhau về hai mặt đối diện, nên mật độ ở đó thành $2\sigma_1$ và trường ở giữa là $2\sigma_1/\varepsilon_0$. Mặt ngoài không còn điện tích dư. Phía ngoài, trường của hai bản triệt nhau. \nguon{Phương trình (23-14)}
+
+\textbf{A} sai: coi hai bản như không ảnh hưởng đến nhau.
+
+\textbf{B} sai: cho rằng mặt ngoài vẫn giữ điện tích cũ.
+
+\textbf{C} sai: quên rằng điện tích của mặt ngoài cũng dồn vào mặt trong, làm mật độ gấp đôi.
+
+\dan{25}{A}
+$\dfrac{\sigma}{\varepsilon_0}$.
+
+Lấy hướng sang phải là dương. Tấm thứ nhất cho $+\dfrac{\sigma}{2\varepsilon_0}$, tấm thứ hai hút nên cho $+\dfrac{2\sigma}{2\varepsilon_0}$, tấm thứ ba đẩy về bên trái nên cho $-\dfrac{\sigma}{2\varepsilon_0}$. Tổng là $\dfrac{\sigma}{\varepsilon_0}$, hướng sang phải. \nguon{Bài mẫu 23.07}
+
+\textbf{B} sai: cộng thẳng cả ba độ lớn; trường của tấm thứ ba ngược hướng hai trường kia.
+
+\textbf{C} sai: chỉ tính trường của tấm thứ nhất.
+
+\textbf{D} sai: điện tích tổng bằng 0 chỉ làm trường bằng 0 ở hai vùng ngoài cùng.
+
+\dan{26}{D}
+$\dfrac{\sigma}{\varepsilon_0}$.
+
+Trường ngoài đều như nhau ở hai phía nên không góp vào độ thay đổi. Trường của tấm đi từ $-\dfrac{\sigma}{2\varepsilon_0}$ sang $+\dfrac{\sigma}{2\varepsilon_0}$. Độ thay đổi là $\sigma/\varepsilon_0$, không phụ thuộc trường ngoài. \nguon{Mở rộng từ (23-13)}
+
+\textbf{A} sai: nhân đôi trường của vật dẫn thay vì trường của tấm cách điện.
+
+\textbf{B} sai: đây là trường của tấm ở một phía; khi sang phía kia, trường này đổi hướng nên lượng thay đổi gấp đôi.
+
+\textbf{C} sai: chỉ thành phần do trường ngoài gây ra là không đổi khi đi qua tấm.
+
+\subsection*{Mục 23-6. Đối xứng cầu}
+
+\dan{27}{C}
+Đồ thị (3).
+
+Trong quả cầu, $E$ tăng tuyến tính. Từ $a$ đến $b$, $E$ giảm theo $1/r^2$. Trong kim loại $E=0$. Bên ngoài, điện tích bao trong lại là $Q$ nên $E$ trở về đúng đường cong $1/r^2$ cũ. \nguon{Phương trình (23-15), (23-20), mục 23-3}
+
+\textbf{A} sai: cho $E=0$ trong quả cầu nhựa, tức coi nó như một vật dẫn.
+
+\textbf{B} sai: bỏ qua lớp kim loại từ $b$ đến $c$, nơi $E$ phải bằng 0.
+
+\textbf{D} sai: cho $E=0$ cả ở ngoài vỏ; vỏ trung hòa không che được điện tích nằm trong khoang.
+
+\dan{28}{D}
+$\dfrac{\alpha}{2\varepsilon_0}$.
+
+$q'=\displaystyle\int_0^r\frac{\alpha}{x}\,4\pi x^2\,dx=2\pi\alpha r^2$. Khi đó $E=\dfrac{q'}{4\pi\varepsilon_0r^2}=\dfrac{\alpha}{2\varepsilon_0}$, không phụ thuộc $r$. Điện tích bao trong tăng theo $r^2$ và bù đúng cho $1/r^2$. \nguon{Phương trình (23-17)}
+
+\textbf{A} sai: thay $\rho=\alpha/r$ vào công thức $\rho r/3\varepsilon_0$, vốn chỉ đúng khi mật độ đều.
+
+\textbf{B} sai: chia điện tích cho $r$ thay vì $r^2$.
+
+\textbf{C} sai: lấy mật độ tại $r$ nhân với $4\pi r^2\cdot r$ thay vì tích phân từ tâm ra.
+
+\dan{29}{B}
+$\dfrac{7Q}{8\pi\varepsilon_0R^2}$.
+
+Phần quả cầu nằm trong $R/2$ mang $Q/8$. Điện tích bao trong là $-Q+\dfrac Q8=-\dfrac{7Q}{8}$. Chia cho $4\pi\varepsilon_0(R/2)^2$ được độ lớn $\dfrac{7Q}{8\pi\varepsilon_0R^2}$, hướng vào tâm. \nguon{Phương trình (23-17), (23-19)}
+
+\textbf{A} sai: điện tích tổng của hệ bằng 0 chỉ làm trường bằng 0 ở ngoài quả cầu.
+
+\textbf{C} sai: chỉ tính trường của hạt, bỏ qua phần quả cầu nằm trong $r$.
+
+\textbf{D} sai: chỉ tính trường của phần quả cầu, bỏ qua hạt ở tâm.
+
+\dan{30}{D}
+Từ $0$ đến $r$.
+
+Mặt Gauss đi qua điểm đang xét có bán kính $r$, nên chỉ bao các lớp vỏ từ tâm đến $r$. Mỗi lớp ở ngoài là một vỏ tích điện đều và không gây ra trường ở bên trong nó. \nguon{Phương trình (23-16), (23-17)}
+
+\textbf{A} sai: tính cả các lớp nằm ngoài $r$, trong khi mỗi lớp đó cho trường tổng bằng 0 tại điểm đang xét.
+
+\textbf{B} sai: nhầm với cận dùng khi tính điện thế từ trường.
+
+\textbf{C} sai: lấy đúng phần không gây ra trường tại điểm đang xét.
+
+\subsection*{Mục 24-1. Điện thế}
+
+\dan{31}{A}
+Điện thế $V$, thế năng $-2U$.
+
+Điện thế là thế năng trên một đơn vị điện tích, do nguồn tạo ra và có sẵn tại $P$. Thế năng $U=qV$ thì tỉ lệ với điện tích đặt vào, kể cả dấu. \nguon{Phương trình (24-2), (24-3)}
+
+\textbf{B} sai: giữ $U$ rồi chia cho điện tích mới; thế năng mới là thứ thay đổi.
+
+\textbf{C} sai: thay độ lớn điện tích mà quên dấu.
+
+\textbf{D} sai: gán điện thế cho hạt đặt tại $P$; điện thế do nguồn quyết định.
+
+\dan{32}{B}
+1 eV và 2 eV.
+
+$\Delta K=\lvert q\rvert\,\lvert\Delta V\rvert$. Một electron-volt là năng lượng ứng với điện tích $e$ đi qua 1 V. Hạt alpha mang $2e$ nên nhận 2 eV. \nguon{Phương trình (24-9), (24-14)}
+
+\textbf{A} sai: cho rằng cùng hiệu điện thế thì cùng động năng; động năng còn tỉ lệ với điện tích.
+
+\textbf{C} sai: nhân theo khối lượng; khối lượng ảnh hưởng đến tốc độ, không ảnh hưởng đến động năng nhận được.
+
+\textbf{D} sai: nhân cả điện tích lẫn khối lượng.
+
+\dan{33}{A}
+Bằng 0 với mọi vòng kín và mọi hạt.
+
+Công chỉ phụ thuộc điểm đầu và điểm cuối: $W=-q\,\Delta V$. Vòng kín có hai điểm trùng nhau nên $\Delta V=0$. \nguon{Mục 24-1, phương trình (24-6)}
+
+\textbf{B} sai: đây là đặc điểm của lực ma sát, một lực không bảo toàn.
+
+\textbf{C} sai: nhầm với thông lượng; công trên vòng kín không phụ thuộc điện tích nằm trong vòng.
+
+\textbf{D} sai: trên mặt đẳng thế, công của \emph{từng đoạn} bằng 0; với vòng bất kỳ, tổng vẫn bằng 0.
+
+\dan{34}{C}
+$U$ giảm, $K$ tăng.
+
+$\Delta U=q\,\Delta V$ với $q=-e$ và $\Delta V>0$, nên $\Delta U<0$. Chỉ có lực điện sinh công nên $\Delta K=-\Delta U>0$. \nguon{Phương trình (24-4), (24-9)}
+
+\textbf{A} sai: đây là trường hợp của hạt dương; đồng nhất điện thế tăng với thế năng tăng.
+
+\textbf{B} sai: cơ năng được bảo toàn nên hai đại lượng không thể cùng giảm.
+
+\textbf{D} sai: cơ năng được bảo toàn nên hai đại lượng không thể cùng tăng.
+
+\dan{35}{A}
+$q(V_f-V_i)+\frac12mv^2$.
+
+Từ $\Delta K=-q\,\Delta V+W_{\text{app}}$ suy ra $W_{\text{app}}=q(V_f-V_i)+\Delta K$. Công của tác nhân ngoài đi vào cả thế năng lẫn động năng. \nguon{Phương trình (24-11)}
+
+\textbf{B} sai: thêm công của điện trường thay vì bù lại nó.
+
+\textbf{C} sai: chỉ đúng khi động năng đầu và cuối bằng nhau.
+
+\textbf{D} sai: trừ động năng; tác nhân ngoài phải cung cấp cả phần động năng này.
+
+\subsection*{Mục 24-2. Mặt đẳng thế và điện trường}
+
+\dan{36}{D}
+Công của trường giữa hai điểm trên mặt bằng 0.
+
+Mọi điểm trên mặt có cùng điện thế nên $W=-q\,\Delta V=0$, kể cả khi đường đi rời khỏi mặt rồi quay lại. \nguon{Mục 24-2}
+
+\textbf{A} sai: chỉ thành phần \emph{dọc theo} mặt bằng 0; thành phần vuông góc nói chung khác 0.
+
+\textbf{B} sai: điện thế trên mặt như nhau, nhưng giá trị chung có thể là bất kỳ số nào.
+
+\textbf{C} sai: chỉ đúng khi có đối xứng, như mặt cầu quanh một hạt; quanh lưỡng cực thì không.
+
+\dan{37}{B}
+$-Ed$.
+
+Đi từ $A$ đến $(d,0)$ điện thế giảm $Ed$. Đi tiếp đến $B$ thì di chuyển vuông góc với $\vec E$ nên điện thế không đổi. Các mặt đẳng thế là các mặt phẳng vuông góc với trục $x$. \nguon{Phương trình (24-18), (24-21)}
+
+\textbf{A} sai: quên dấu trừ: đi theo hướng của trường thì điện thế giảm.
+
+\textbf{C} sai: tính cả đoạn dịch chuyển vuông góc với trường, vốn không làm điện thế thay đổi.
+
+\textbf{D} sai: dùng khoảng cách giữa hai điểm thay cho phần dịch chuyển dọc theo trường.
+
+\dan{38}{D}
+Tại $N$, hướng sang trái.
+
+$E=\Delta V/\Delta s$ nên trường mạnh nhất nơi các mặt sát nhau nhất, tức ở $N$. Điện trường hướng về phía điện thế giảm, sang phải. Lực lên electron ngược lại, sang trái, về phía điện thế cao. \nguon{Phương trình (24-42)}
+
+\textbf{A} sai: $P$ nằm ở vùng các mặt cách xa nhau nên trường yếu; hướng cũng ngược lại.
+
+\textbf{B} sai: đây là hướng của điện trường; electron mang điện tích âm nên chịu lực ngược lại.
+
+\textbf{C} sai: $M$ có điện thế cao nhất, nhưng độ lớn trường do khoảng cách giữa các mặt quyết định.
+
+\dan{39}{C}
+Đây không thể là một trường tĩnh điện.
+
+Với trường tĩnh điện, tích phân đường chỉ phụ thuộc điểm đầu và điểm cuối. Ở đây hai đường cho hai kết quả khác nhau, nên trường này không bảo toàn và không gán được điện thế. \nguon{Mở rộng từ (24-18)}
+
+\textbf{A} sai: hai kết quả khác nhau với mọi $a\neq0$, dù $a$ nhỏ đến đâu.
+
+\textbf{B} sai: điện thế trong trường tĩnh điện chỉ có một giá trị tại mỗi điểm, sau khi đã chọn mốc.
+
+\textbf{D} sai: hai đường này dài bằng nhau, và độ dài không quyết định tính đúng sai.
+
+\dan{40}{A}
+$-ER$.
+
+Thay cung bằng hai đoạn thẳng: một đoạn dài $R$ dọc theo trường và một đoạn vuông góc với trường. Chỉ đoạn đầu đóng góp, cho $-ER$. Tính trực tiếp trên cung: $-\int_0^{\pi/2}E\cos\varphi\,R\,d\varphi=-ER$. \nguon{Phương trình (24-18), Bài mẫu 24.02}
+
+\textbf{B} sai: điểm đầu và điểm cuối không cùng nằm trên một mặt đẳng thế.
+
+\textbf{C} sai: dùng độ dài dây cung nối $i$ và $f$ thay cho hình chiếu của nó lên hướng trường.
+
+\textbf{D} sai: nhân trường với độ dài cung, quên phép chiếu $\cos\theta$ thay đổi dọc cung.
+
+\subsection*{Mục 24-3. Điện thế của hạt tích điện}
+
+\dan{41}{A}
+Giá trị $V$ đổi, hiệu điện thế giữ nguyên.
+
+Dời mốc là trừ đi hằng số $V_A$ ở mọi điểm. Hiệu điện thế, công và điện trường đều không đổi, vì chúng chỉ phụ thuộc chênh lệch hoặc độ dốc của $V$. \nguon{Phương trình (24-18), (24-19)}
+
+\textbf{B} sai: mọi điểm bị cộng cùng một hằng số nên hiệu hai điểm không đổi.
+
+\textbf{C} sai: đảo ngược vai trò: chính giá trị tại từng điểm phụ thuộc mốc.
+
+\textbf{D} sai: tại $A$, điện thế mới bằng 0 còn điện thế cũ khác 0.
+
+\dan{42}{D}
+Điện thế giữ nguyên, điện trường tăng từ 0.
+
+Điện thế là tổng đại số của mười hai số hạng $-\dfrac{1}{4\pi\varepsilon_0}\dfrac eR$, không phụ thuộc cách sắp xếp trên vòng. Điện trường là tổng vector nên phụ thuộc hướng của từng số hạng. \nguon{Bài mẫu 24.04}
+
+\textbf{A} sai: khi dồn về một cung, các vector trường không còn đôi một triệt nhau.
+
+\textbf{B} sai: cả hai vế đều sai: tổng vô hướng không đổi, tổng vector thì đổi.
+
+\textbf{C} sai: điện thế chỉ phụ thuộc khoảng cách, mà mọi electron vẫn cách tâm $R$.
+
+\dan{43}{B}
+$\dfrac L5$.
+
+$\dfrac{q}{x}-\dfrac{4q}{L-x}=0$ cho $L-x=4x$, nên $x=L/5$. Điện thế tỉ lệ với $1/r$ nên không có căn bậc hai. Tại điểm này điện trường khác 0, vì hai trường cùng hướng. \nguon{Phương trình (24-27)}
+
+\textbf{A} sai: đặt điểm gần hạt $-4q$; điểm cần tìm phải gần hạt yếu hơn.
+
+\textbf{C} sai: dùng tỉ số căn bậc hai của điện tích như trong bài toán trường hoặc lực triệt tiêu.
+
+\textbf{D} sai: lấy $x$ bằng một phần tư cả đoạn $L$, trong khi tỉ số $1:4$ là giữa hai khoảng cách $x$ và $L-x$.
+
+\dan{44}{D}
+Tích phân của $1/r$ đến vô cực không hữu hạn.
+
+Với hạt, $\displaystyle\int_r^\infty\frac{dx}{x^2}=\frac1r$ hữu hạn. Với đường vô hạn, $\displaystyle\int_r^\infty\frac{dx}{x}$ tăng không giới hạn. Hiệu điện thế giữa hai khoảng cách hữu hạn $r_1$, $r_2$ thì vẫn tính được và tỉ lệ với $\ln(r_2/r_1)$. \nguon{Mở rộng từ (23-12), (24-23)}
+
+\textbf{A} sai: trường này tỉ lệ với $1/r$ nên vẫn giảm về 0, chỉ là giảm quá chậm.
+
+\textbf{B} sai: đây vẫn là trường tĩnh điện nên hiệu điện thế giữa hai điểm vẫn xác định.
+
+\textbf{C} sai: điện thế xác định được nếu chọn mốc ở một khoảng cách hữu hạn.
+
+\subsection*{Mục 24-4. Điện thế của lưỡng cực}
+
+\dan{45}{C}
+Hướng sang phải, mất đi khi bỏ trường.
+
+Trường kéo tâm điện tích dương sang phải và đẩy tâm điện tích âm sang trái. $\vec p$ hướng từ âm sang dương, cùng hướng với trường. Bỏ trường thì hai tâm lại trùng nhau. \nguon{Mục 24-4}
+
+\textbf{A} sai: electron lệch sang trái, nhưng $\vec p$ hướng từ âm sang dương nên hướng sang phải.
+
+\textbf{B} sai: sai cả hướng lẫn tính tạm thời của mômen cảm ứng.
+
+\textbf{D} sai: mômen còn lại khi không có trường là mômen vĩnh cửu, như của phân tử nước.
+
+\dan{46}{B}
+$\dfrac{V_0}{8}$.
+
+$V=\dfrac{1}{4\pi\varepsilon_0}\dfrac{p\cos\theta}{r^2}$. Khoảng cách gấp đôi cho thừa số $\frac14$, góc $60^\circ$ cho thừa số $\frac12$. \nguon{Phương trình (24-30)}
+
+\textbf{A} sai: chỉ tính khoảng cách, bỏ qua $\cos60^\circ$.
+
+\textbf{C} sai: dùng quy luật $1/r^3$ của điện trường lưỡng cực thay cho $1/r^2$ của điện thế.
+
+\textbf{D} sai: chỉ tính $\cos60^\circ$, bỏ qua khoảng cách.
+
+\dan{47}{C}
+Hai đoạn nối đến $P$ gần như song song.
+
+Khi hai đoạn gần như song song, phần chênh lệch là cạnh kề của tam giác vuông có cạnh huyền $d$ và góc $\theta$. Phải giữ hiệu này ở tử số, vì nó chính là phần không triệt nhau của hai điện thế. \nguon{Mục 24-4}
+
+\textbf{A} sai: $P$ có thể ở hướng bất kỳ, miễn là ở xa.
+
+\textbf{B} sai: công thức dùng được cho mọi góc, kể cả $90^\circ$.
+
+\textbf{D} sai: nếu bằng nhau thì hiệu bằng 0 và điện thế bằng 0; gần đúng này chỉ dùng cho tích $r_{(-)}r_{(+)}\approx r^2$.
+
+\subsection*{Mục 24-5. Điện thế của phân bố liên tục}
+
+\dan{48}{C}
+$\sqrt{z^2+R'^2}$.
+
+$r$ là khoảng cách từ phần tử điện tích đến điểm xét. Mọi điểm trên vòng bán kính $R'$ cách $P$ đúng $\sqrt{z^2+R'^2}$, nên cả vòng dùng chung một giá trị $r$. \nguon{Phương trình (24-31), (24-36)}
+
+\textbf{A} sai: đây là khoảng cách từ $P$ đến tâm đĩa.
+
+\textbf{B} sai: đây là khoảng cách từ $P$ đến mép đĩa, chỉ đúng cho vòng ngoài cùng.
+
+\textbf{D} sai: đây là khoảng cách từ phần tử đến tâm đĩa, không phải đến $P$.
+
+\dan{49}{D}
+$\dfrac{c}{4\pi\varepsilon_0}\left[L-a\ln\dfrac{a+L}{a}\right]$.
+
+$V=\dfrac{1}{4\pi\varepsilon_0}\displaystyle\int_0^L\frac{cx\,dx}{a+x}$. Viết $\dfrac{x}{a+x}=1-\dfrac{a}{a+x}$ rồi tích phân. Kiểm lại: khi $a\to0$, $V\to\dfrac{cL}{4\pi\varepsilon_0}$, một giá trị hữu hạn vì mật độ giảm về 0 ở đầu gần. \nguon{Phương trình (24-32) đến (24-34)}
+
+\textbf{A} sai: sai dấu khi tách $\dfrac{x}{a+x}=1-\dfrac{a}{a+x}$.
+
+\textbf{B} sai: dồn điện tích tổng $\frac12cL^2$ về trung điểm của thanh.
+
+\textbf{C} sai: đưa $\lambda=cL$ ra ngoài tích phân như một hằng số.
+
+\dan{50}{C}
+Từ $z^2$ đến $z^2+R^2$.
+
+$R'=0$ ứng với $u=z^2$, và $R'=R$ ứng với $u=z^2+R^2$. Vì $du=2R'\,dR'$, tích phân trở thành $\frac12\int u^{-1/2}du=\sqrt{z^2+R^2}-z$. Trong cả phép tính, $z$ là hằng số. \nguon{Phương trình (24-37)}
+
+\textbf{A} sai: chỉ đổi cận trên, để nguyên cận dưới.
+
+\textbf{B} sai: đây là cận của biến $\sqrt u$, tức của khoảng cách $r$, không phải của $u$.
+
+\textbf{D} sai: bình phương cận cũ mà quên cộng $z^2$.
+
+\dan{51}{D}
+$\dfrac{R^2}{2z}$.
+
+$\sqrt{z^2+R^2}=z\sqrt{1+R^2/z^2}\approx z+\dfrac{R^2}{2z}$. Khi đó $V\approx\dfrac{\sigma R^2}{4\varepsilon_0z}=\dfrac{1}{4\pi\varepsilon_0}\dfrac{\sigma\pi R^2}{z}$, đúng là điện thế của một hạt có điện tích bằng của đĩa. \nguon{Mở rộng từ (24-37)}
+
+\textbf{A} sai: quên hệ số $\frac12$ của khai triển căn bậc hai.
+
+\textbf{B} sai: đây là phần sau dấu cộng của $\sqrt{1+R^2/z^2}$ trước khi nhân lại với $z$.
+
+\textbf{C} sai: tách căn của tổng thành tổng hai căn.
+
+\subsection*{Mục 24-6. Tính điện trường từ điện thế}
+
+\dan{52}{A}
+$-\dfrac E2$.
+
+$E_s=-\dfrac{dV}{ds}$ là thành phần của trường theo hướng đi, bằng $E\cos60^\circ=E/2$. Vậy $dV/ds=-E/2$. \nguon{Phương trình (24-39), (24-40)}
+
+\textbf{B} sai: chỉ đúng khi đi theo đúng hướng của $\vec E$.
+
+\textbf{C} sai: dùng $\sin60^\circ$ thay cho $\cos60^\circ$.
+
+\textbf{D} sai: quên dấu trừ: đi theo hướng có thành phần cùng chiều $\vec E$ thì điện thế giảm.
+
+\dan{53}{B}
+$-\alpha y\,\hat i-\alpha x\,\hat j+2\beta z\,\hat k$.
+
+$E_x=-\dfrac{\partial V}{\partial x}=-\alpha y$, $E_y=-\dfrac{\partial V}{\partial y}=-\alpha x$, $E_z=-\dfrac{\partial V}{\partial z}=+2\beta z$. Khi lấy đạo hàm theo một biến, hai biến kia được giữ cố định. \nguon{Phương trình (24-41)}
+
+\textbf{A} sai: quên dấu trừ trong $E_x=-\partial V/\partial x$.
+
+\textbf{C} sai: nhầm hai đạo hàm riêng: đạo hàm của $xy$ theo $x$ là $y$, không phải $x$.
+
+\textbf{D} sai: quên rằng số hạng $-\beta z^2$ đã có sẵn một dấu trừ.
+
+\dan{54}{D}
+Đoạn IV.
+
+$E_x=-dV/dx$. Muốn $E_x$ dương thì đồ thị phải dốc xuống, và càng dốc thì $E_x$ càng lớn. Giá trị cao hay thấp của $V$ không có vai trò gì. \nguon{Phương trình (24-40)}
+
+\textbf{A} sai: $V$ giảm nên $E_x$ dương, nhưng đoạn này thoải hơn đoạn IV.
+
+\textbf{B} sai: đoạn này dốc nhất nên $\lvert E_x\rvert$ lớn nhất, nhưng $V$ tăng nên $E_x$ âm.
+
+\textbf{C} sai: điện thế cao nhất nhưng độ dốc bằng 0 nên $E_x=0$.
+
+\dan{55}{C}
+$E_x$ bằng 0, $E_y$ chưa xác định được.
+
+Tại cực đại, $\partial V/\partial x=0$ nên $E_x=0$. Hàm $V(x,0,0)$ chỉ chứa thông tin dọc trục $x$. Muốn biết $E_y$ phải biết $V$ thay đổi thế nào khi rời trục. \nguon{Mở rộng từ (24-41)}
+
+\textbf{A} sai: tại cực đại, độ dốc theo $x$ bằng 0 chứ không lớn nhất.
+
+\textbf{B} sai: cực đại dọc theo một trục không nói gì về độ dốc của $V$ theo các hướng khác.
+
+\textbf{D} sai: nhầm giá trị của $V$ với độ dốc của $V$.
+
+\subsection*{Mục 24-7. Thế năng của hệ hạt}
+
+\dan{56}{B}
+Phải cấp công dương để tách hai hạt ra xa.
+
+$U=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1q_2}{r}<0$ nên hai hạt trái dấu. Muốn đưa thế năng từ $U$ lên 0, tác nhân ngoài phải cấp công $-U>0$. \nguon{Mục 24-7, phương trình (24-46)}
+
+\textbf{A} sai: tại hạt âm, điện thế do hạt dương gây ra là dương.
+
+\textbf{C} sai: hai hạt trái dấu hút nhau, nên khi lắp hệ tác nhân ngoài phải giữ lại và sinh công âm.
+
+\textbf{D} sai: hai hạt trái dấu hút nhau nên sẽ tiến lại gần.
+
+\dan{57}{C}
+$2U$.
+
+Mỗi cặp có dạng $\dfrac{q_iq_j}{r_{ij}}$. Tích hai điện tích gấp bốn, khoảng cách gấp đôi, nên mỗi số hạng gấp đôi. Tổng của ba cặp cũng gấp đôi. \nguon{Phương trình (24-46)}
+
+\textbf{A} sai: cho rằng hai phép nhân đôi bù nhau; đây là điều xảy ra với lực, tỉ lệ với $1/r^2$.
+
+\textbf{B} sai: chỉ tính phần điện tích, bỏ qua khoảng cách.
+
+\textbf{D} sai: nhân với khoảng cách thay vì chia.
+
+\dan{58}{B}
+$\dfrac{qQ}{2\pi\varepsilon_0mv_0^2}$.
+
+Tại điểm gần nhất hạt tạm dừng, toàn bộ động năng đã chuyển thành thế năng: $\frac12mv_0^2=\dfrac{1}{4\pi\varepsilon_0}\dfrac{qQ}{r}$. Giải ra $r=\dfrac{qQ}{2\pi\varepsilon_0mv_0^2}$. \nguon{Bài mẫu 24.07, phương trình (24-47)}
+
+\textbf{A} sai: đảo tử và mẫu; bắn càng nhanh thì khoảng cách nhỏ nhất phải càng nhỏ.
+
+\textbf{C} sai: dùng công thức lực có $r^2$ thay cho công thức thế năng có $r$.
+
+\textbf{D} sai: dùng $mv_0^2$ thay cho động năng $\frac12mv_0^2$.
+
+\subsection*{Mục 24-8. Điện thế của vật dẫn cô lập}
+
+\dan{59}{B}
+Mật độ lớn hơn, điện thế bằng nhau.
+
+Trong vật dẫn $E=0$ nên mọi điểm có cùng điện thế. Điện tích phân bố không đều và dày ở chỗ nhọn, làm $E=\sigma/\varepsilon_0$ ở đó rất lớn. Không khí quanh mũi nhọn có thể bị ion hóa, gây phóng điện vầng quang. \nguon{Mục 24-8}
+
+\textbf{A} sai: điện thế thì đúng, nhưng điện tích tập trung ở chỗ nhọn.
+
+\textbf{C} sai: mật độ chỉ đều trên vật hình cầu, và điện thế không thay đổi trên vật.
+
+\textbf{D} sai: nhiều điện tích hơn trên mỗi đơn vị diện tích không kéo theo điện thế cao hơn; mọi điểm của vật dẫn có cùng điện thế.
+
+\dan{60}{A}
+$0$ và $V_s/R$.
+
+Bên trong $V$ không đổi nên $E=0$. Bên ngoài $V=V_s\dfrac Rr$, độ dốc tại $r=R$ có độ lớn $\dfrac{V_s}{R}$. Điện trường nhảy một lượng $\sigma/\varepsilon_0$ khi đi qua lớp điện tích trên mặt. \nguon{Mục 24-8, phương trình (24-40)}
+
+\textbf{B} sai: cho rằng $V$ liên tục thì $E$ cũng liên tục; đồ thị bị gãy tại $R$ nên độ dốc hai phía khác nhau.
+
+\textbf{C} sai: đồ thị dốc xuống ở bên ngoài nên $E$ ở đó khác 0.
+
+\textbf{D} sai: đảo ngược hai phía; đồ thị phẳng ở bên trong.
+
+\section*{Lời giải Phần II}
+
+\subsection*{Mục 23-1}
+
+\par\bigskip\textbf{Câu 61. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Thông lượng tổng qua mặt thay đổi khi xoay mặt sang hướng khác.
+
+Mặt không bao điện tích nên thông lượng tổng bằng 0 ở mọi hướng đặt. Với mặt lồi lõm, một đường sức có thể đi vào và đi ra nhiều lần, nhưng số lần vào luôn bằng số lần ra. Khi xoay, chỉ phần đóng góp của từng mảnh thay đổi. \nguon{Mục 23-1, phương trình (23-6)}
+
+\textbf{Sửa lại cho đúng:} Thông lượng tổng bằng 0 với mọi hướng đặt của mặt.
+
+\par\bigskip\textbf{Câu 62. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Thông lượng qua tấm bằng giá trị $E$ tại tâm tấm nhân với diện tích $Lw$.
+
+$\Phi=\displaystyle\int_0^LE_0\left(1+\frac yL\right)w\,dy=\frac32E_0Lw$. Tại tâm, $y=L/2$ nên $E=\frac32E_0$. Hai kết quả trùng nhau vì $E$ thay đổi \emph{tuyến tính}: giá trị trung bình trên tấm bằng giá trị ở giữa. Với trường thay đổi theo $y^2$ thì điều này không còn đúng. \nguon{Phương trình (23-2)}
+
+\par\bigskip\textbf{Câu 63. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Độ lớn thông lượng qua khung giảm.
+
+\textbf{Tình huống 1:} ban đầu khung vuông góc với trường, thông lượng lớn nhất. Xoay đi thì thông lượng giảm, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} ban đầu khung song song với trường, thông lượng bằng 0. Xoay đi thì thông lượng tăng, và mệnh đề sai.
+
+Đề không cho góc ban đầu. \nguon{Phương trình (23-3)}
+
+\subsection*{Mục 23-2}
+
+\par\bigskip\textbf{Câu 64. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Bên trong mặt cầu không có hạt tích điện nào.
+
+\textbf{Tình huống 1:} không có điện tích ở bất cứ đâu gần đó, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} ở tâm có hạt $+q$, bao quanh nó là một vỏ cầu mỏng tích điện đều $-q$ cũng nằm trong mặt Gauss. Ở ngoài vỏ, trường tổng bằng 0, và mệnh đề sai.
+
+$E=0$ trên cả mặt chỉ cho $q_{\text{enc}}=0$, tức tổng đại số bằng 0. \nguon{Phương trình (23-6), (23-7)}
+
+\par\bigskip\textbf{Câu 65. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Thông lượng qua nửa trên của mặt cầu vẫn bằng $\dfrac{q}{2\varepsilon_0}$.
+
+Hạt $Q$ không làm đổi thông lượng qua \emph{cả} mặt cầu, nhưng làm đổi thông lượng qua từng phần. Đường sức của $Q$ đi vào ở nửa trên và đi ra chủ yếu ở nửa dưới, nên nửa trên nhận thêm một lượng khác 0, nửa dưới nhận lượng ngược dấu. \nguon{Phương trình (23-6), (23-7)}
+
+\textbf{Sửa lại cho đúng:} Chỉ thông lượng qua cả mặt cầu giữ nguyên, bằng $q/\varepsilon_0$.
+
+\par\bigskip\textbf{Câu 66. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Giá trị trung bình trên mặt cầu của thành phần trường vuông góc với mặt bằng $\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{r^2}$.
+
+Gọi $E_n$ là thành phần vuông góc với mặt. Định luật Gauss cho $\oint E_n\,dA=q/\varepsilon_0$. Chia cho diện tích $4\pi r^2$ được giá trị trung bình như trên, dù hạt ở đâu bên trong. Khi hạt lệch tâm, giá trị tại từng điểm khác giá trị trung bình này. \nguon{Phương trình (23-7)}
+
+\par\bigskip\textbf{Câu 67. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Độ lớn thông lượng qua mặt dưới tăng lên.
+
+Thông lượng tổng qua sáu mặt giữ nguyên. Khi dời lên gần, mặt trên chắn nhiều đường sức hơn nên nhận nhiều thông lượng hơn. Mặt dưới ở xa hơn và chỉ còn chắn một phần nhỏ các đường sức. \nguon{Phương trình (23-6)}
+
+\textbf{Sửa lại cho đúng:} Thông lượng qua mặt dưới giảm, qua mặt trên tăng, tổng của sáu mặt giữ nguyên.
+
+\par\bigskip\textbf{Câu 68. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Trong hộp có hạt mang điện tích âm.
+
+\textbf{Tình huống 1:} trong hộp có hai hạt $+3q$ và $-q$, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} trong hộp chỉ có một hạt $+2q$, và mệnh đề sai.
+
+Hai trường hợp cho cùng thông lượng $2q/\varepsilon_0$. Phép đo chỉ cho tổng đại số của điện tích. \nguon{Phương trình (23-6)}
+
+\subsection*{Mục 23-3}
+
+\par\bigskip\textbf{Câu 69. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Điện trường trong khoang rỗng của buồng bằng 0.
+
+Electron dẫn dịch chuyển trên mặt ngoài cho đến khi trường trong kim loại bằng 0. Trong khoang không có điện tích nên mặt trong cũng không có điện tích và trường ở đó bằng 0. Điều này không cần buồng được nối đất. \nguon{Mục 23-3, 24-8}
+
+\par\bigskip\textbf{Câu 70. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Điện tích dư trải đều trên mặt quả cầu.
+
+\textbf{Tình huống 1:} quả cầu ở xa mọi vật khác. Đối xứng cầu làm điện tích trải đều, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} có một vật tích điện ở gần. Điện tích trên quả cầu bị hút hoặc đẩy lệch về một phía, và mệnh đề sai.
+
+Vật là hình cầu chưa đủ; còn cần giả thiết cô lập. \nguon{Mục 21-1, 23-3}
+
+\par\bigskip\textbf{Câu 71. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Điện tích trên mặt ngoài của vỏ tập trung nhiều hơn ở phía gần hạt.
+
+Điện tích trên mặt trong bị lệch về phía hạt. Hạt và điện tích mặt trong cùng nhau tạo ra trường bằng 0 trong kim loại và ở bên ngoài. Vì thế điện tích mặt ngoài không chịu ảnh hưởng của sự lệch bên trong và trải đều trên mặt cầu. \nguon{Bài mẫu 23.05}
+
+\textbf{Sửa lại cho đúng:} Điện tích mặt trong phân bố lệch, điện tích mặt ngoài phân bố đều.
+
+\par\bigskip\textbf{Câu 72. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Điện tích tổng của vỏ lúc này bằng $-q$.
+
+Trước khi nối đất, mặt trong mang $-q$ và mặt ngoài mang $+q$. Nối đất cho phép điện tích ở mặt ngoài đi hết. Điện tích mặt trong bị giữ lại, vì trường trong kim loại phải bằng 0. Vỏ còn $-q$. \nguon{Mục 21-1, 23-3}
+
+\subsection*{Mục 23-4}
+
+\par\bigskip\textbf{Câu 73. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Công thức $E=\dfrac{\lambda}{2\pi\varepsilon_0r}$ cho kết quả lệch không quá 10\% so với giá trị thật.
+
+Công thức này là của đường dài vô hạn, cần $r$ nhỏ hơn nhiều so với $L$. Ở $r=10L$, thanh giống một hạt mang điện tích $\lambda L$, cho $E\approx\dfrac{1}{4\pi\varepsilon_0}\dfrac{\lambda L}{r^2}$. Tỉ số giữa giá trị của công thức và giá trị thật xấp xỉ $\dfrac{2r}{L}=20$. \nguon{Phương trình (23-12)}
+
+\textbf{Sửa lại cho đúng:} Tại điểm này phải dùng công thức gần đúng của hạt mang điện tích $\lambda L$.
+
+\par\bigskip\textbf{Câu 74. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Điện trường sát thân người thứ nhất yếu hơn.
+
+\textbf{Tình huống 1:} hai người có bán kính thân bằng nhau. Người cao hơn có $\lambda=Q/L$ nhỏ hơn nên trường yếu hơn, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} người thứ nhất chỉ cao hơn một chút nhưng gầy hơn nhiều. Trường sát thân tỉ lệ với $1/(RL)$ nên mạnh hơn, và mệnh đề sai.
+
+Đề không cho bán kính thân $R$. \nguon{Bài mẫu 23.06}
+
+\subsection*{Mục 23-5}
+
+\par\bigskip\textbf{Câu 75. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Độ lớn điện trường ở giữa hai bản giảm còn một nửa.
+
+Hai bản cô lập nên điện tích giữ nguyên, và mật độ $\sigma$ trên hai mặt đối diện không đổi. $E=\sigma/\varepsilon_0$ không chứa khoảng cách. Đại lượng tăng gấp đôi là hiệu điện thế giữa hai bản. \nguon{Phương trình (23-14), (24-42)}
+
+\textbf{Sửa lại cho đúng:} Điện trường giữ nguyên, hiệu điện thế giữa hai bản tăng gấp đôi.
+
+\par\bigskip\textbf{Câu 76. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Ở phía ngoài hai vật, độ lớn điện trường vẫn bằng $\dfrac{\sigma}{2\varepsilon_0}$ như khi chỉ có tấm nhựa.
+
+Hai mặt của bản kim loại mang điện tích cảm ứng có cùng độ lớn, trái dấu. Ở ngoài bản, trường của hai lớp này ngược hướng và cùng độ lớn nên triệt nhau. Chỉ còn trường của tấm nhựa. Trong kim loại thì hai lớp cho trường cùng hướng và triệt tiêu trường của tấm nhựa. \nguon{Mở rộng từ (23-13), mục 24-8}
+
+\par\bigskip\textbf{Câu 77. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Điện trường ở vùng này hướng ra xa hai tấm.
+
+\textbf{Tình huống 1:} $\sigma_1>\sigma_2$. Trường đẩy của tấm dương thắng, hướng ra xa, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} $\sigma_1<\sigma_2$. Trường hút của tấm âm thắng, hướng về phía hai tấm, và mệnh đề sai.
+
+Trường của tấm rộng không giảm theo khoảng cách, nên việc tấm dương ở gần hơn không quyết định được gì. \nguon{Bài mẫu 23.07}
+
+\subsection*{Mục 23-6}
+
+\par\bigskip\textbf{Câu 78. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Hai điểm này có độ lớn điện trường bằng nhau.
+
+Gọi $E_R$ là trường ở mặt cầu. Bên trong, $E$ tỉ lệ với $r$ nên $E(R/2)=\frac12E_R$. Bên ngoài, $E$ tỉ lệ với $1/r^2$ nên $E(\sqrt2R)=\frac12E_R$. \nguon{Phương trình (23-15), (23-20)}
+
+\par\bigskip\textbf{Câu 79. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Độ lớn điện trường tăng dần từ gần tâm ra đến mặt cầu.
+
+\textbf{Tình huống 1:} mật độ đều. $E$ tăng tuyến tính theo $r$, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} gần như toàn bộ điện tích tập trung sát tâm. Từ đó trở ra $E$ giảm gần như $1/r^2$, và mệnh đề sai.
+
+Đối xứng cầu chỉ cho biết $\rho$ phụ thuộc $r$, không cho biết phụ thuộc như thế nào. \nguon{Phương trình (23-17), (23-20)}
+
+\par\bigskip\textbf{Câu 80. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Điện trường trong khoang khác 0 và hướng ra xa tâm.
+
+Phần nhựa còn lại gồm các lớp vỏ cầu đồng tâm, mỗi lớp tích điện đều. Mọi điểm trong khoang nằm bên trong tất cả các lớp đó, và mỗi lớp cho trường bằng 0 ở bên trong nó. Mặt Gauss đồng tâm trong khoang cũng không bao điện tích nào. \nguon{Phương trình (23-16)}
+
+\textbf{Sửa lại cho đúng:} Điện trường bằng 0 tại mọi điểm trong khoang.
+
+\subsection*{Mục 24-1}
+
+\par\bigskip\textbf{Câu 81. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Mọi hạt như vậy đều bắt đầu chuyển động về phía điện thế thấp hơn.
+
+Mọi hạt đều chuyển động về phía \emph{thế năng} thấp hơn. Vì $U=qV$, hạt dương đi về phía điện thế thấp, hạt âm đi về phía điện thế cao. Electron là phản ví dụ. \nguon{Phương trình (24-3), (24-9)}
+
+\textbf{Sửa lại cho đúng:} Mọi hạt như vậy đều bắt đầu chuyển động về phía có thế năng thấp hơn.
+
+\par\bigskip\textbf{Câu 82. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Công của tác nhân ngoài bằng $q\,\Delta V$.
+
+\textbf{Tình huống 1:} hạt được dừng lại tại $B$. Động năng không đổi nên công bằng $q\,\Delta V$, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} hạt đi qua $B$ với tốc độ khác 0. Công bằng $q\,\Delta V$ cộng động năng đó, và mệnh đề sai.
+
+Đề không cho biết trạng thái của hạt khi tới $B$. \nguon{Phương trình (24-11), (24-12)}
+
+\par\bigskip\textbf{Câu 83. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Động năng cuối của hai ion bằng nhau.
+
+\textbf{Tình huống 1:} cả hai ion đều mang $+e$, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} một ion mang $+e$, ion kia mang $+2e$. Ion thứ hai nhận động năng gấp đôi, và mệnh đề sai.
+
+Động năng nhận được phụ thuộc điện tích, không phụ thuộc khối lượng. Đề chỉ cho biết khối lượng khác nhau. \nguon{Phương trình (24-9)}
+
+\subsection*{Mục 24-2}
+
+\par\bigskip\textbf{Câu 84. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Công tổng của điện trường trên cả đường đi bằng 0.
+
+Công của trường tĩnh điện chỉ phụ thuộc điện thế ở điểm đầu và điểm cuối: $W=-q(V_B-V_A)=0$. Trên đường đi, từng đoạn có thể có công dương hoặc âm, nhưng chúng bù nhau. \nguon{Mục 24-2, phương trình (24-6)}
+
+\par\bigskip\textbf{Câu 85. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Đoạn thẳng $AB$ vuông góc với điện trường.
+
+Trong trường đều, $V_B-V_A=-Ed\cos\theta$ với $d$ là độ dài $AB$. Vì $E$ và $d$ khác 0 nên $\cos\theta=0$. Kết luận này dựa vào giả thiết trường đều; trong trường không đều, dây cung nối hai điểm của một mặt đẳng thế cong không nhất thiết vuông góc với trường. \nguon{Phương trình (24-18), (24-21)}
+
+\par\bigskip\textbf{Câu 86. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Hai mặt này có thể cắt nhau ở nơi điện trường đủ mạnh.
+
+Nếu cắt nhau, điểm chung sẽ có đồng thời hai giá trị điện thế khác nhau. Với một mốc đã chọn, mỗi điểm chỉ có một điện thế. Trường mạnh chỉ làm hai mặt nằm sát nhau hơn. \nguon{Mục 24-2}
+
+\textbf{Sửa lại cho đúng:} Hai mặt đẳng thế ứng với hai điện thế khác nhau không có điểm chung.
+
+\subsection*{Mục 24-3}
+
+\par\bigskip\textbf{Câu 87. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Điện trường tổng tại $P$ bằng 0.
+
+\textbf{Tình huống 1:} $+q$, $-q$, $+q$, $-q$ lần lượt ở bốn đỉnh hình vuông, $P$ là tâm. Cả $V$ lẫn $E$ đều bằng 0, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} $P$ là trung điểm của hai hạt $+q$ và $-q$. $V=0$ nhưng hai trường cùng hướng nên $E\neq0$, và mệnh đề sai.
+
+Điện trường do độ dốc của $V$ quyết định, không do giá trị của $V$ tại một điểm. \nguon{Phương trình (24-27), (22-4)}
+
+\par\bigskip\textbf{Câu 88. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Điện thế tại điểm đó bằng điện thế do một hạt có cùng điện tích tổng đặt ở tâm gây ra.
+
+Mỗi lớp vỏ tích điện đều trên chính nó nên tác dụng ra ngoài như một hạt ở tâm. Trường ở mọi điểm bên ngoài giống trường của một hạt, nên tích phân từ điểm đang xét ra vô cực cũng giống. Mật độ không cần bằng nhau giữa các lớp. \nguon{Mục 23-6, 24-3}
+
+\par\bigskip\textbf{Câu 89. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Trên trục $x$ chỉ có đúng một điểm ở khoảng cách hữu hạn có điện thế bằng 0.
+
+Điều kiện là khoảng cách đến $-2q$ gấp đôi khoảng cách đến $+q$. Trên trục có hai điểm như vậy: một điểm ở giữa, chia đoạn nối theo tỉ lệ $1:2$, và một điểm ở phía ngoài hạt $+q$, cách nó đúng bằng khoảng cách hai hạt. \nguon{Phương trình (24-27)}
+
+\textbf{Sửa lại cho đúng:} Trên trục có hai điểm như vậy, một ở giữa hai hạt và một ở phía ngoài hạt $+q$.
+
+\subsection*{Mục 24-4}
+
+\par\bigskip\textbf{Câu 90. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Điện trường của lưỡng cực không sinh công trên hạt thử trong cả quá trình.
+
+Mọi điểm trên mặt phẳng trung trực cách đều hai điện tích trái dấu nên $V=0$. Đây là một mặt đẳng thế. Điện trường tại đó khác 0 nhưng vuông góc với mặt phẳng, tức vuông góc với mọi đoạn đường đi. \nguon{Phương trình (24-29), Checkpoint 4}
+
+\par\bigskip\textbf{Câu 91. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Kết quả lệch không quá 5\% so với giá trị chính xác của hệ hai hạt.
+
+Giá trị chính xác là $\dfrac{1}{4\pi\varepsilon_0}\left(\dfrac{q}{d/2}-\dfrac{q}{3d/2}\right)=\dfrac{1}{4\pi\varepsilon_0}\dfrac{4q}{3d}$. Công thức gần đúng cho $\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{d}$, thấp hơn 25\%. Công thức đòi hỏi $r\gg d$. \nguon{Mở rộng từ (24-29), (24-30)}
+
+\textbf{Sửa lại cho đúng:} Kết quả thấp hơn giá trị chính xác 25\%.
+
+\subsection*{Mục 24-5}
+
+\par\bigskip\textbf{Câu 92. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Điện thế tại $P$ bằng giá trị tính được khi coi thanh tích điện đều.
+
+\textbf{Tình huống 1:} điện tích thật sự trải đều trên thanh, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} điện tích tập trung ở đầu gần $P$. Các phần tử ở gần $P$ hơn nên điện thế lớn hơn, và mệnh đề sai.
+
+Điện thế phụ thuộc khoảng cách từ từng phần tử đến $P$. Đề chỉ cho điện tích tổng. \nguon{Phương trình (24-32)}
+
+\par\bigskip\textbf{Câu 93. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Điện thế tại tâm đĩa gấp đôi điện thế tại tâm vòng.
+
+Với đĩa, đặt $z=0$ được $V=\dfrac{\sigma R}{2\varepsilon_0}$; thay $\sigma=\dfrac{Q}{\pi R^2}$ được $V=\dfrac{1}{4\pi\varepsilon_0}\dfrac{2Q}{R}$. Với vòng, mọi điện tích cách tâm $R$ nên $V=\dfrac{1}{4\pi\varepsilon_0}\dfrac QR$. Đĩa có điện tích nằm gần tâm hơn nên điện thế lớn hơn. \nguon{Phương trình (24-32), (24-37)}
+
+\subsection*{Mục 24-6}
+
+\par\bigskip\textbf{Câu 94. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Điểm có điện thế cao hơn luôn có điện trường mạnh hơn.
+
+Điện trường do tốc độ thay đổi của $V$ theo khoảng cách quyết định, không do giá trị của $V$. Phản ví dụ: vỏ cầu kim loại tích điện dương có $V$ cao nhất ở bên trong, nhưng ở đó $E=0$. \nguon{Phương trình (24-40)}
+
+\textbf{Sửa lại cho đúng:} Điện trường mạnh hơn ở nơi điện thế thay đổi nhanh hơn theo khoảng cách.
+
+\par\bigskip\textbf{Câu 95. Không xác định}\par\nopagebreak
+\textit{Mệnh đề:} Điện trường giữa hai bản của cặp thứ nhất mạnh hơn.
+
+\textbf{Tình huống 1:} hai cặp có cùng khoảng cách giữa hai bản, và mệnh đề đúng.
+
+\textbf{Tình huống 2:} khoảng cách của cặp thứ nhất lớn hơn nhiều, nên $\Delta V/\Delta s$ nhỏ hơn, và mệnh đề sai.
+
+Đề không cho khoảng cách giữa hai bản. \nguon{Phương trình (24-42)}
+
+\par\bigskip\textbf{Câu 96. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Electron bắt đầu chuyển động ra xa gốc tọa độ.
+
+$E_x=-\dfrac{dV}{dx}=2\alpha x_1>0$, trường hướng ra xa gốc. Electron mang điện tích âm nên chịu lực ngược lại, hướng về gốc, nơi điện thế cao nhất. Dừng ở bước tìm $E_x$ sẽ cho kết luận của một hạt dương. \nguon{Phương trình (24-40), (22-28)}
+
+\textbf{Sửa lại cho đúng:} Electron bắt đầu chuyển động về phía gốc tọa độ.
+
+\subsection*{Mục 24-7}
+
+\par\bigskip\textbf{Câu 97. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Công tổng của tác nhân ngoài như nhau dù đưa ba hạt vào theo thứ tự nào.
+
+Công tổng bằng thế năng của hệ, là tổng của đúng ba số hạng, mỗi cặp một số hạng. Thứ tự chỉ làm thay đổi số hạng nào xuất hiện ở bước nào. Điều này dựa trên việc lực tĩnh điện là lực bảo toàn. \nguon{Bài mẫu 24.06}
+
+\par\bigskip\textbf{Câu 98. Sai}\par\nopagebreak
+\textit{Mệnh đề:} Lực tổng lên mỗi hạt bằng 0.
+
+Thế năng bằng 0 vì ba số hạng bù nhau: $4q^2-2q^2-2q^2=0$. Lực là tổng vector. Chẳng hạn hạt $-q$ bị hai hạt kia hút với hai lực hợp nhau góc $60^\circ$, nên lực tổng khác 0. Lực phụ thuộc cách $U$ thay đổi khi hạt dịch chuyển, không phụ thuộc giá trị của $U$. \nguon{Phương trình (24-46), Bài mẫu 24.06}
+
+\textbf{Sửa lại cho đúng:} Lực tổng lên từng hạt đều khác 0, dù thế năng của hệ bằng 0.
+
+\subsection*{Mục 24-8}
+
+\par\bigskip\textbf{Câu 99. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Quả cầu lớn mang nhiều điện tích hơn quả cầu nhỏ.
+
+Hai quả cầu và dây là một vật dẫn duy nhất nên có cùng điện thế: $\dfrac{1}{4\pi\varepsilon_0}\dfrac{Q_1}{R_1}=\dfrac{1}{4\pi\varepsilon_0}\dfrac{Q_2}{R_2}$. Vì vậy $Q$ tỉ lệ với $R$. Mật độ điện tích mặt thì ngược lại, tỉ lệ với $1/R$ và lớn hơn trên quả cầu nhỏ. \nguon{Mục 24-8, phương trình (24-26)}
+
+\par\bigskip\textbf{Câu 100. Đúng}\par\nopagebreak
+\textit{Mệnh đề:} Hai đầu thanh có điện thế bằng nhau.
+
+Trường tổng trong kim loại bằng 0, nên $V_f-V_i=-\int\vec E\cdot d\vec s=0$ với mọi đường đi trong thanh. Điện tích ở hai đầu trái dấu, nhưng chính chúng tạo ra trường bù lại trường ngoài để cả thanh có cùng một điện thế. \nguon{Mục 24-8}
+
+\end{document}
