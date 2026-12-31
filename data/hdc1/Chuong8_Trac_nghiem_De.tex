@@ -1,0 +1,645 @@
+% !TeX program = pdflatex
+% Biên dịch bằng pdfLaTeX hoặc XeLaTeX. Mọi hình vẽ bằng TikZ và PGFPlots ngay trong file này.
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=22mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{array,longtable,booktabs}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,},group-minimum-digits=5}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.16,hinh/.style={axis lines=left,axis line style={-{Latex[length=1.6mm]}},tick align=outside,
+  tick label style={font=\footnotesize},label style={font=\small},title style={font=\small},
+  /pgf/number format/use comma,/pgf/number format/1000 sep={},
+  legend style={draw=none,fill=none,font=\small,cells={anchor=west}}}}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,unicode]{hyperref}
+\definecolor{mau}{HTML}{1D4E89}
+\definecolor{mauhai}{HTML}{B34A08}
+\definecolor{xam}{HTML}{6B7280}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{xam}Hóa đại cương. Chương 8: Electron trong nguyên tử}
+\fancyhead[R]{\footnotesize\color{xam}Đề trắc nghiệm}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\newcommand{\phan}[1]{\par\Needspace*{10\baselineskip}\vspace{10pt}{\Large\bfseries\color{mau}#1\par}\vspace{2pt}{\color{mau}\hrule height .8pt}\vspace{6pt}}
+\newcommand{\muc}[2]{\par\Needspace*{8\baselineskip}\vspace{9pt}{\bfseries\color{mau}Mục #1. #2\par}\nopagebreak\vspace{3pt}}
+% ô orbital
+\newcommand{\ovuong}[1]{\begin{tikzpicture}[baseline=1.1ex,x=1cm,y=1cm]\draw[line width=.5pt] (0,0) rectangle (.44,.46);#1\end{tikzpicture}}
+\newcommand{\mlen}[1]{\draw[-{Latex[length=1.5mm,width=1.1mm]},line width=.7pt] (#1,.06)--(#1,.41);}
+\newcommand{\mxuong}[1]{\draw[-{Latex[length=1.5mm,width=1.1mm]},line width=.7pt] (#1,.41)--(#1,.06);}
+\newcommand{\oo}{\ovuong{}}
+\newcommand{\ou}{\ovuong{\mlen{.22}}}
+\newcommand{\oud}{\ovuong{\mlen{.14}\mxuong{.30}}}
+\newcommand{\ouu}{\ovuong{\mlen{.14}\mlen{.30}}}
+\newcommand{\gd}[2]{$2s$~#1\hspace{1em}$2p$~#2}
+
+% câu hỏi: không ngắt trang giữa câu
+\newcommand{\cau}[2]{\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}\textbf{Câu #1.}\ #2\end{minipage}\par\vspace{9pt plus 3pt}}
+\newcommand{\hinh}[1]{\par\vspace{3pt}{\centering #1\par}\vspace{2pt}}
+% bốn phương án: tự chọn 4 cột, 2 cột hoặc 1 cột theo độ dài
+\newlength{\pmax}\newlength{\pw}\newlength{\pmin}
+\newcommand{\doan}[1]{\settowidth{\pw}{#1}\ifdim\pw>\pmax\setlength{\pmax}{\pw}\fi\ifdim\pw<\pmin\setlength{\pmin}{\pw}\fi}
+\newcommand{\mot}[3]{\parbox[t]{#1}{\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{\textbf{#2.}}#3\strut}}
+\newcommand{\phuongan}[4]{\setlength{\pmax}{0pt}\setlength{\pmin}{\maxdimen}\doan{#1}\doan{#2}\doan{#3}\doan{#4}\par\vspace{1pt}%
+ \typeout{PA \the\pmin\space\the\pmax}%
+ \ifdim\pmax<.205\linewidth
+  \mot{.25\linewidth}{A}{#1}\mot{.25\linewidth}{B}{#2}\mot{.25\linewidth}{C}{#3}\mot{.25\linewidth}{D}{#4}%
+ \else\ifdim\pmax<.455\linewidth
+  \mot{.5\linewidth}{A}{#1}\mot{.5\linewidth}{B}{#2}\\[2pt]\mot{.5\linewidth}{C}{#3}\mot{.5\linewidth}{D}{#4}%
+ \else
+  \mot{\linewidth}{A}{#1}\\[1pt]\mot{\linewidth}{B}{#2}\\[1pt]\mot{\linewidth}{C}{#3}\\[1pt]\mot{\linewidth}{D}{#4}%
+ \fi\fi}
+\newcommand{\dsk}{\par\vspace{1pt}$\square$~Đúng\hspace{2.2em}$\square$~Sai\hspace{2.2em}$\square$~Không xác định}
+
+\hypersetup{pdftitle={Trắc nghiệm Chương 8. Đề}}
+\begin{document}
+\thispagestyle{plain}
+{\Large\bfseries\color{mau}Trắc nghiệm 100 câu\par}
+\vspace{2pt}{\large Chương 8: Electron trong nguyên tử (Electrons in Atoms), mục 8-1 đến 8-11\par}
+\vspace{4pt}{\color{mau}\hrule height 1pt}\vspace{6pt}
+Bộ câu hỏi gồm 100 câu. \textbf{Phần 1} (câu 1 đến 60): chọn một phương án đúng duy nhất trong bốn phương án A, B, C, D. \textbf{Phần 2} (câu 61 đến 100): đọc dữ kiện, rồi xác định chân trị của mệnh đề theo quy ước sau.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item \textbf{Đúng:} dữ kiện và lý thuyết của chương đủ để suy ra mệnh đề.
+\item \textbf{Sai:} dữ kiện và lý thuyết của chương đủ để bác bỏ mệnh đề.
+\item \textbf{Không xác định:} dữ kiện chưa đủ. Có ít nhất một trường hợp phù hợp với dữ kiện mà mệnh đề đúng, và ít nhất một trường hợp phù hợp mà mệnh đề sai.
+\end{itemize}
+
+\textbf{Quy ước chung.} $c$ là tốc độ ánh sáng trong chân không, $h$ là hằng số Planck, $e$ là độ lớn điện tích electron, $a_0$ là bán kính Bohr. $R_{\mathrm H}$ là hằng số Rydberg tính theo đơn vị năng lượng. $\Phi$ là công thoát, $\nu_0$ là tần số ngưỡng. Nguyên tử được hiểu là cô lập và ở trạng thái cơ bản nếu câu hỏi không nói khác. Các câu không yêu cầu tính ra kết quả số.
+
+
+\phan{Phần 1. Trắc nghiệm bốn lựa chọn}
+\muc{8-1}{Bức xạ điện từ}
+\cau{1}{Theo điện từ học Maxwell, electron trong tình huống nào dưới đây phát ra bức xạ điện từ (electromagnetic radiation)?%
+\phuongan{Electron được giữ đứng yên ở cạnh một bản kim loại tích điện}
+{Electron dao động qua lại dọc theo một thanh ăng-ten kim loại}
+{Electron được giữ đứng yên trong một từ trường mạnh và đều}
+{Electron chuyển động thẳng đều trong một vùng chân không rộng}}
+\cau{2}{Hình vẽ hai sóng điện từ I và II trong chân không, chụp cùng một thời điểm và cùng tỉ lệ trục hoành. So sánh nào đúng?\hinh{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \yy/\aa/\kk/\ten in {1.5/.62/180/I,0/.38/360/II}{
+ \begin{scope}[yshift=\yy cm]
+ \draw[xam,-{Latex[length=1.6mm]}] (0,0)--(4.45,0) node[right,black]{$x$};
+ \draw[line width=.9pt,mau] plot[domain=0:4,samples=161,smooth] (\x,{\aa*sin(\kk*\x)});
+ \node[left] at (-.1,0){\ten};
+ \end{scope}}
+\draw[xam,densely dotted] (4,2.2)--(4,-.55);
+\end{tikzpicture}}%
+\phuongan{Tần số bằng nhau, tốc độ của I lớn hơn do biên độ lớn}
+{Tốc độ bằng nhau, tần số của I gấp đôi tần số của II}
+{Tần số bằng nhau, tốc độ của I gấp đôi tốc độ của II}
+{Tốc độ bằng nhau, tần số của II gấp đôi tần số của I}}
+\cau{3}{Hai sóng ánh sáng có cùng biên độ và cùng bước sóng $\lambda$, xuất phát cùng pha, đi theo hai đường dài khác nhau rồi gặp nhau tại điểm M. Hiệu hai quãng đường bằng bao nhiêu thì chúng triệt tiêu hoàn toàn tại M?%
+\phuongan{$\tfrac32\lambda$}
+{$2\lambda$}
+{$\tfrac14\lambda$}
+{$\lambda$}}
+\cau{4}{Ánh sáng trắng đi từ chân không vào lăng kính thủy tinh và tách thành phổ màu. Nguyên nhân trực tiếp là gì?%
+\phuongan{Các bước sóng khác nhau có tốc độ khác nhau trong chân không}
+{Các bước sóng khác nhau có tốc độ khác nhau trong thủy tinh}
+{Các bước sóng khác nhau bị thủy tinh đổi sang tần số khác nhau}
+{Các bước sóng khác nhau được thủy tinh hấp thụ rồi phát lại}}
+\muc{8-2}{Mở đầu về thuyết lượng tử}
+\cau{5}{Vật lý cổ điển dự đoán cường độ bức xạ của vật nóng tăng vô hạn khi bước sóng ngắn dần. Giả thiết nào của Planck loại bỏ được dự đoán sai này?%
+\phuongan{Ánh sáng truyền đi dưới dạng các hạt mang động lượng $h/\lambda$}
+{Năng lượng của dao động tử tỉ lệ với bình phương biên độ}
+{Ánh sáng có tần số cao bị chính vật nóng hấp thụ trở lại}
+{Năng lượng của dao động tử chỉ nhận các bội nguyên của $h\nu$}}
+\cau{6}{Ánh sáng đơn sắc có tần số lớn hơn tần số ngưỡng đang chiếu vào một tấm kim loại. Giữ nguyên tần số và tăng cường độ lên gấp đôi. Đại lượng nào tăng gấp đôi?%
+\phuongan{Số electron bật ra trong một giây}
+{Động năng lớn nhất của electron bật ra}
+{Điện thế hãm cần để chặn dòng electron}
+{Năng lượng của mỗi photon chiếu tới}}
+\cau{7}{Hình vẽ điện thế hãm (stopping voltage) $V_s$ theo tần số ánh sáng $\nu$ của hai kim loại X và Y. Vì sao hai đường song song với nhau?\hinh{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[-{Latex[length=1.8mm]}] (0,0)--(5.6,0) node[right]{$\nu$};
+\draw[-{Latex[length=1.8mm]}] (0,0)--(0,2.9) node[left]{$V_s$};
+\draw[line width=1pt,mau] (1.1,0)--(3.6,2.5) node[above]{X};
+\draw[line width=1pt,mauhai,dashed] (2.5,0)--(5,2.5) node[above]{Y};
+\node[below left] at (0,0){0};
+\end{tikzpicture}}%
+\phuongan{Độ dốc bằng $\Phi/e$, mà hai công thoát gần bằng nhau}
+{Độ dốc bằng $h/e$, là tỉ số của hai hằng số tự nhiên}
+{Độ dốc bằng $h\nu_0$, mà hai kim loại dùng chung nguồn sáng}
+{Độ dốc bằng $\nu_0/e$, mà điện tích electron không thay đổi}}
+\cau{8}{Thuyết tương đối cho $E^2=(pc)^2+(m_0c^2)^2$. Lập luận nào hợp lệ để suy ra $p=h/\lambda$ cho photon?%
+\phuongan{Cho $m_0=h/c$ như một hằng số, rồi dùng $E=pc$ và $c=\lambda\nu$}
+{Cho $E=\tfrac12m_0c^2$ như hạt cổ điển, rồi dùng $E=h\nu$ và $c=\lambda\nu$}
+{Cho $p=0$ để có $E=m_0c^2$, rồi dùng $E=h\nu$ và $m_0=p/c$}
+{Cho $m_0=0$ để có $E=pc$, rồi dùng $E=h\nu$ và $c=\lambda\nu$}}
+\cau{9}{Trong mô hình Bohr của nguyên tử hydrogen, điều kiện lượng tử hóa được \emph{áp đặt} lên đại lượng nào?%
+\phuongan{Năng lượng của electron, bằng $n$ lần hằng số $R_{\mathrm H}$}
+{Động lượng của electron, bằng $n$ lần $h/\lambda$}
+{Mômen động lượng của electron, bằng $n$ lần $h/2\pi$}
+{Bán kính của quỹ đạo, bằng $n$ lần bán kính Bohr}}
+\muc{8-3}{Mức năng lượng, phổ và năng lượng ion hóa của hydrogen}
+\cau{10}{Hình vẽ bốn chuyển mức P, Q, R, S trên giản đồ năng lượng của hydrogen. Chuyển mức nào tạo ra một vạch \emph{phát xạ} thuộc dãy Balmer?\hinh{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \yy/\ten in {0/{n=1},2/{n=2},3.2/{n=3},4/{n=4}}{\draw[line width=.8pt] (0,\yy)--(5.4,\yy); \node[right] at (5.45,\yy){$\ten$};}
+\draw[densely dashed,xam] (0,4.7)--(5.4,4.7); \node[right] at (5.45,4.7){$n=\infty$};
+\draw[-{Latex[length=2mm]}] (-.35,0)--(-.35,4.8) node[above]{$E$};
+\foreach \xx/\ya/\yb/\ym/\ten in {.8/3.2/0/1/P,2/2/4/2.6/Q,3.2/4/2/2.6/R,4.4/4/3.2/3.6/S}{
+ \draw[-{Latex[length=2mm]},line width=1pt,mau] (\xx,\ya)--(\xx,\yb); \node[right] at (\xx,\ym){\ten};}
+\end{tikzpicture}
+
+{\footnotesize Khoảng cách các mức không vẽ theo tỉ lệ.}}%
+\phuongan{Chuyển mức P}
+{Chuyển mức Q}
+{Chuyển mức R}
+{Chuyển mức S}}
+\cau{11}{Trong công thức $E_n=-R_{\mathrm H}/n^2$, dấu âm có ý nghĩa vật lý nào?%
+\phuongan{Electron mất dần năng lượng trong lúc ở trên một mức xác định}
+{Electron mang điện tích âm nên năng lượng của nó mang dấu âm}
+{Electron có động năng âm khi chuyển động ở gần hạt nhân}
+{Electron bị giữ có năng lượng thấp hơn electron tự do đứng yên}}
+\cau{12}{Với ion giống hydrogen (hydrogen-like ion), độ lớn năng lượng mức $n$ tỉ lệ với $Z^2$ thay vì $Z$. Lập luận nào giải thích số mũ 2?%
+\phuongan{$Z$ tăng làm hạt nhân nặng hơn và động năng electron tăng theo bình phương}
+{$Z$ tăng làm lực hút mạnh hơn và đồng thời kéo electron lại gần hơn}
+{$Z$ tăng làm số electron tăng và số cặp tương tác tăng theo bình phương}
+{$Z$ tăng làm hạt nhân rộng hơn và diện tích hút tăng theo bình phương}}
+\cau{13}{Xét một dãy phát xạ của hydrogen có mức cuối cố định. Khi mức đầu tăng dần đến vô cùng, các vạch trong dãy sắp xếp thế nào?%
+\phuongan{Sít lại dần và tiến tới một giới hạn ở phía bước sóng dài}
+{Cách đều nhau và tiến tới một giới hạn ở phía bước sóng dài}
+{Sít lại dần và tiến tới một giới hạn ở phía bước sóng ngắn}
+{Giãn ra dần và tiến tới một giới hạn ở phía bước sóng ngắn}}
+\cau{14}{Cho ánh sáng có đủ mọi bước sóng từ tử ngoại đến hồng ngoại đi qua khí hydrogen nguyên tử lạnh. Vì sao phổ hấp thụ không có dãy Balmer?%
+\phuongan{Photon Balmer có năng lượng quá lớn, nên làm nguyên tử bị ion hóa ngay}
+{Nguyên tử chỉ phát xạ ở dãy Balmer, nên chiều hấp thụ bị quy tắc chọn lọc cấm}
+{Photon Balmer có năng lượng quá nhỏ, nên bị khí lạnh giữ lại dưới dạng nhiệt}
+{Nguyên tử lạnh hầu hết ở $n=1$, nên thiếu electron ở $n=2$ để hấp thụ}}
+\cau{15}{Photon tần số $\nu$ làm electron thoát khỏi ion giống hydrogen có điện tích hạt nhân $Z$. Ban đầu electron ở mức $n$. Động năng của electron thoát ra được cho bởi biểu thức nào?%
+\phuongan{$h\nu-Z^2R_{\mathrm H}$}
+{$h\nu+\dfrac{Z^2R_{\mathrm H}}{n^2}$}
+{$h\nu-n^2Z^2R_{\mathrm H}$}
+{$h\nu-\dfrac{Z^2R_{\mathrm H}}{n^2}$}}
+\muc{8-4}{Hai ý tưởng dẫn đến cơ học lượng tử}
+\cau{16}{Một electron và một proton có cùng bước sóng de Broglie. So sánh nào đúng?%
+\phuongan{Động lượng bằng nhau, electron có tốc độ lớn hơn}
+{Động năng bằng nhau, electron có tốc độ lớn hơn}
+{Tốc độ bằng nhau, proton có động lượng lớn hơn}
+{Động lượng bằng nhau, proton có động năng lớn hơn}}
+\cau{17}{Chiếu chùm electron qua một lá nhôm mỏng và thu được hình nhiễu xạ (diffraction) rõ nét. Điều kiện nào phải thỏa mãn?%
+\phuongan{Kích thước của electron cùng cỡ với khoảng cách giữa các nguyên tử nhôm}
+{Bước sóng của electron cùng cỡ với khoảng cách giữa các nguyên tử nhôm}
+{Năng lượng của electron cùng cỡ với năng lượng ion hóa của nhôm}
+{Tốc độ của electron cùng cỡ với tốc độ của tia X trong lá nhôm}}
+\cau{18}{Động năng của một electron phi tương đối tính tăng lên bốn lần. Bước sóng de Broglie của nó thay đổi thế nào?%
+\phuongan{Giảm còn một phần tư}
+{Giảm còn một phần hai}
+{Giảm còn một phần mười sáu}
+{Tăng lên thành gấp hai}}
+\cau{19}{Hình vẽ hai gói sóng (wave packet) mô tả hai trạng thái của electron, cùng tỉ lệ trục hoành. So sánh nào đúng?\hinh{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \xo/\ww/\ten in {0/.42/I,6.2/1.25/II}{
+ \begin{scope}[xshift=\xo cm]
+ \draw[xam,-{Latex[length=1.6mm]}] (-2.5,0)--(2.6,0) node[right,black]{$x$};
+ \draw[line width=.8pt,mau] plot[domain=-2.4:2.4,samples=241] (\x,{.85*exp(-(\x/\ww)^2)*cos(1000*\x)});
+ \node at (0,-1.2){Gói \ten};
+ \end{scope}}
+\end{tikzpicture}}%
+\phuongan{Gói II gồm dải bước sóng rộng hơn, nên $\Delta p$ của nó lớn hơn}
+{Gói I gồm dải bước sóng hẹp hơn, nên $\Delta p$ của nó nhỏ hơn}
+{Gói I gồm dải bước sóng rộng hơn, nên $\Delta p$ của nó lớn hơn}
+{Gói II gồm dải bước sóng hẹp hơn, nên $\Delta p$ của nó lớn hơn}}
+\cau{20}{Hệ thức $\Delta x\,\Delta p\ge h/4\pi$ phát biểu điều nào?%
+\phuongan{Từng đại lượng $\Delta x$ và $\Delta p$ có một giá trị xác định}
+{Tích $\Delta x\,\Delta p$ của một trạng thái có giới hạn trên khác 0}
+{Từng đại lượng $\Delta x$ và $\Delta p$ có giới hạn dưới khác 0}
+{Tích $\Delta x\,\Delta p$ của một trạng thái có giới hạn dưới khác 0}}
+\muc{8-5}{Cơ học sóng}
+\cau{21}{Phương trình $\dfrac{\mathrm d^2\psi}{\mathrm dx^2}=-\left(\dfrac{2\pi}{\lambda}\right)^2\psi$ có cả nghiệm sin và nghiệm cos. Với hạt bị giam trong hộp từ $x=0$ đến $x=L$, vì sao phải loại nghiệm $\psi=A\cos(2\pi x/\lambda)$?%
+\phuongan{Nó có đạo hàm bậc hai khác 0, trái với phương trình sóng}
+{Nó khác 0 tại $x=0$, trái với điều kiện biên ở thành hộp}
+{Nó có thể bằng 0 trong hộp, trái với yêu cầu chuẩn hóa}
+{Nó có thể nhận giá trị âm, trái với ý nghĩa của xác suất}}
+\cau{22}{Hạt khối lượng $m$ chuyển động tự do trong hộp một chiều dài $L$. Chuỗi suy luận nào dẫn đến đúng biểu thức các mức năng lượng?%
+\phuongan{Lấy $\lambda=2L/n$, thay vào $p=h/\lambda$, rồi thay vào $E=p^2/2m$}
+{Lấy $\lambda=2L/n$, thay vào $\nu=c/\lambda$, rồi thay vào $E=h\nu$}
+{Lấy $\lambda=L/n$, thay vào $p=h/\lambda$, rồi thay vào $E=p^2/2m$}
+{Lấy $\Delta x=L/n$, thay vào $\Delta p=h/4\pi\Delta x$, rồi thay vào $E=p^2/2m$}}
+\cau{23}{Hàm sóng của hạt trong hộp là $\psi_n=\sqrt{2/L}\,\sin(n\pi x/L)$. Hệ số $\sqrt{2/L}$ được xác định từ yêu cầu nào?%
+\phuongan{Giá trị của hàm sóng tại hai thành hộp bằng 0}
+{Giá trị lớn nhất của hàm sóng trong hộp bằng 1}
+{Tổng xác suất tìm thấy hạt trong toàn hộp bằng 1}
+{Giá trị trung bình của hàm sóng trong hộp bằng 0}}
+\cau{24}{Hình vẽ hàm sóng $\psi$ của hạt ở mức $n=3$ trong hộp một chiều. Điểm K là đỉnh dương, điểm M là đáy âm ở giữa hộp. So với tại K, mật độ xác suất tại M thế nào?\hinh{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[-{Latex[length=1.8mm]}] (0,0)--(5.9,0) node[right]{$x$};
+\draw[-{Latex[length=1.8mm]}] (0,-1.2)--(0,1.45) node[left]{$\psi$};
+\draw[xam] (5.1,-1.1)--(5.1,1.2);
+\draw[line width=1pt,mau] plot[domain=0:5.1,samples=121,smooth] (\x,{.95*sin(540*\x/5.1)});
+\fill (.85,.95) circle(1.7pt) node[above]{K} (2.55,-.95) circle(1.7pt) node[below]{M};
+\node[left] at (0,-.02){0}; \node[below right] at (5.1,0){$L$};
+\end{tikzpicture}}%
+\phuongan{Lớn hơn tại K, vì M nằm ở chính giữa hộp}
+{Bằng tại K, vì hai giá trị $\psi$ có cùng độ lớn}
+{Nhỏ hơn tại K, vì $\psi$ tại M có giá trị âm}
+{Bằng 0, vì xác suất không thể có giá trị âm}}
+\cau{25}{Hạt ở trong hộp một chiều từ $x=0$ đến $x=L$. Ở trạng thái nào dưới đây, mật độ xác suất đạt cực đại đúng tại $x=L/4$?%
+\phuongan{$n=1$}
+{$n=2$}
+{$n=3$}
+{$n=4$}}
+\cau{26}{Với hạt trong hộp, $n$ bắt đầu từ 1. Vì sao $n=0$ không mô tả một trạng thái nào của hạt?%
+\phuongan{Bước sóng khi đó bằng 0, nên động lượng của hạt trở thành vô hạn}
+{Hàm sóng khi đó khác 0 ở hai thành, trái với điều kiện biên của hộp}
+{Năng lượng khi đó mang dấu âm, trái với quy ước của hạt tự do}
+{Hàm sóng khi đó bằng 0 ở mọi nơi, nghĩa là không có hạt trong hộp}}
+\cau{27}{Coi electron $\pi$ trong một chuỗi liên hợp là hạt trong hộp một chiều có chiều dài bằng chuỗi. Xét cùng chuyển mức $1\to2$. Khi chuỗi dài ra, photon bị hấp thụ thay đổi thế nào?%
+\phuongan{Năng lượng giảm theo $1/L^2$, bước sóng ngắn lại}
+{Năng lượng tăng theo $L^2$, bước sóng ngắn lại}
+{Năng lượng giảm theo $1/L$, bước sóng giữ nguyên}
+{Năng lượng giảm theo $1/L^2$, bước sóng dài ra}}
+\muc{8-6}{Thuyết lượng tử về nguyên tử hydrogen}
+\cau{28}{Điểm khác nhau cốt lõi giữa orbital (vân đạo) và quỹ đạo Bohr (orbit) là gì?%
+\phuongan{Orbital là lớp vỏ cầu chứa electron, còn quỹ đạo là đường electron chạy trên vỏ}
+{Orbital là đường đi chung của hai electron, còn quỹ đạo dành cho một electron}
+{Orbital là đường đi trong không gian ba chiều, còn quỹ đạo là đường tròn phẳng}
+{Orbital là một hàm sóng, còn quỹ đạo là một đường đi có bán kính xác định}}
+\cau{29}{Bộ số lượng tử $(n,\ell,m_\ell)$ nào dưới đây ứng với một orbital của nguyên tử hydrogen?%
+\phuongan{$(4,\,3,\,-3)$}
+{$(3,\,3,\,+1)$}
+{$(3,\,1,\,-2)$}
+{$(2,\,-1,\,0)$}}
+\cau{30}{Vì sao cần đúng ba số lượng tử để xác định một orbital của hydrogen, trong khi hạt trong hộp một chiều chỉ cần một?%
+\phuongan{Hàm sóng phụ thuộc ba tọa độ độc lập trong không gian ba chiều}
+{Nguyên tử được cấu tạo từ ba loại hạt proton, neutron và electron}
+{Phương trình sóng gồm ba số hạng động năng, thế năng và tổng}
+{Electron mang ba tính chất riêng là điện tích, khối lượng và spin}}
+\cau{31}{Chuyển mức nào dưới đây của nguyên tử hydrogen có thể xảy ra kèm theo việc \emph{phát} một photon?%
+\phuongan{$3s\to2s$}
+{$3d\to2p$}
+{$2p\to3s$}
+{$3d\to2s$}}
+\cau{32}{Phương trình Schrödinger có dạng “phép toán tác dụng lên $\psi$ cho kết quả $E\psi$”. Với electron bị giữ trong nguyên tử, $E$ có vai trò nào?%
+\phuongan{Giá trị $E$ thay đổi theo từng điểm trong không gian như $\psi$}
+{Mọi giá trị $E$ âm cho nghiệm $\psi$ chấp nhận được như nhau}
+{Chỉ một số giá trị $E$ rời rạc cho nghiệm $\psi$ chấp nhận được}
+{Giá trị $E$ được chọn trước rồi áp đặt lên nghiệm $\psi$}}
+\cau{33}{Theo phương trình Schrödinger, năng lượng ba phân lớp $3s$, $3p$, $3d$ của ion $\mathrm{He^+}$ được sắp xếp thế nào?%
+\phuongan{$3s>3p>3d$}
+{$3s=3p=3d$}
+{$3s<3p<3d$}
+{$3s=3p<3d$}}
+\cau{34}{Biểu thức nào cho số orbital của lớp có số lượng tử chính $n$?%
+\phuongan{$\displaystyle\sum_{\ell=0}^{n-1}2(2\ell+1)$}
+{$\displaystyle\sum_{\ell=1}^{n-1}(2\ell+1)$}
+{$\displaystyle\sum_{\ell=0}^{n-1}(2\ell+1)$}
+{$\displaystyle\sum_{\ell=0}^{n}(2\ell+1)$}}
+\muc{8-7}{Diễn giải và biểu diễn orbital của hydrogen}
+\cau{35}{Mệnh đề “orbital $2s$ có dạng cầu” bắt nguồn từ đặc điểm nào của hàm sóng $\psi=R(r)\,Y(\theta,\varphi)$?%
+\phuongan{Phần góc $Y$ bằng 0, nên $\psi$ chỉ còn lại phần $R(r)$}
+{Phần xuyên tâm $R$ có một nút, nên electron ở trên mặt cầu}
+{Phần góc $Y$ là hằng số, nên $\psi$ chỉ thay đổi theo $r$}
+{Phần xuyên tâm $R$ là hằng số, nên $\psi$ như nhau ở mọi $r$}}
+\cau{36}{Hình vẽ hàm xuyên tâm $R(r)$ của một orbital hydrogen. Đó là orbital nào?\hinh{\begin{tikzpicture}
+\begin{axis}[hinh,width=8.2cm,height=4.7cm,xmin=0,xmax=22,ymin=-.55,ymax=1.3,ytick={0},xtick={0,5,10,15,20},xlabel={$r/a_0$},ylabel={$R(r)$}]
+\draw[xam,line width=.5pt] (axis cs:0,0)--(axis cs:22,0);
+\addplot[line width=1pt,mau,domain=0:21.5,samples=161]{(4-2*x/3)*(2*x/3)*exp(-x/3)*.6};
+\end{axis}
+\end{tikzpicture}}%
+\phuongan{$3p$}
+{$2s$}
+{$3s$}
+{$3d$}}
+\cau{37}{Hình vẽ mặt cắt trong mặt phẳng $xy$ của phần góc $Y(\theta,\varphi)$ của một orbital. Đó là orbital nào?\hinh{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \ga/\gb/\mm in {0/90/mau,90/180/mauhai,180/270/mau,270/360/mauhai}
+ {\draw[\mm,fill=\mm!18,line width=.9pt] plot[domain=\ga:\gb,samples=61] ({1.5*abs(sin(2*\x))*cos(\x)},{1.5*abs(sin(2*\x))*sin(\x)});}
+\draw[-{Latex[length=1.8mm]}] (-1.7,0)--(1.85,0) node[right]{$x$};
+\draw[-{Latex[length=1.8mm]}] (0,-1.5)--(0,1.65) node[above]{$y$};
+\node at (.72,.72){$+$}; \node at (-.72,.72){$-$}; \node at (-.72,-.72){$+$}; \node at (.72,-.72){$-$};
+\end{tikzpicture}}%
+\phuongan{$d_{x^2-y^2}$}
+{$d_{z^2}$}
+{$d_{xy}$}
+{$p_x$}}
+\cau{38}{Orbital $2s$ của hydrogen có một nút xuyên tâm (radial node) tại $r=2a_0$. Điều gì xảy ra tại đó?%
+\phuongan{$\psi$ đổi dấu và mật độ xác suất bằng 0}
+{$\psi$ giữ nguyên dấu và electron đứng yên tại chỗ}
+{$\psi$ gián đoạn và mật độ xác suất không xác định}
+{$\psi$ đạt cực đại và mật độ xác suất lớn nhất}}
+\cau{39}{Orbital $4d$ có bao nhiêu nút xuyên tâm và bao nhiêu nút góc?%
+\phuongan{2 nút xuyên tâm và 1 nút góc}
+{2 nút xuyên tâm và 2 nút góc}
+{1 nút xuyên tâm và 3 nút góc}
+{1 nút xuyên tâm và 2 nút góc}}
+\cau{40}{Hai thùy của orbital $2p$ thường được vẽ kèm dấu $+$ và dấu $-$. Hai dấu này cho biết điều gì?%
+\phuongan{Dấu của số lượng tử spin ở mỗi thùy}
+{Dấu của mật độ xác suất ở mỗi thùy}
+{Dấu của hàm sóng $\psi$ ở mỗi thùy}
+{Dấu của điện tích phân bố ở mỗi thùy}}
+\cau{41}{Hàm xuyên tâm của hydrogen có dạng $R=C\,\sigma^{\ell}f(\sigma)\,e^{-\sigma/2}$, trong đó $\sigma=2r/na_0$, $C$ là hằng số và $f$ là đa thức bậc $n-\ell-1$. Vì sao orbital p và orbital d có $R=0$ tại hạt nhân?%
+\phuongan{Thừa số $e^{-\sigma/2}$ bằng 0 tại $r=0$ khi $\ell\ge1$}
+{Thừa số $f(\sigma)$ bằng 0 tại $r=0$ khi $\ell\ge1$}
+{Hằng số chuẩn hóa $C$ bằng 0 tại $r=0$ khi $\ell\ge1$}
+{Thừa số $\sigma^{\ell}$ bằng 0 tại $r=0$ khi $\ell\ge1$}}
+\muc{8-8}{Spin của electron}
+\cau{42}{Hình vẽ sơ đồ thí nghiệm Stern và Gerlach. Vì sao phải dùng từ trường \emph{không đều} (nonuniform magnetic field)?\hinh{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[fill=black!8] (0,-.5) rectangle (1.3,.5); \node[align=center] at (.65,0){\footnotesize Lò bạc};
+\draw[fill=black!45] (2.2,.12) rectangle (2.35,.8) (2.2,-.12) rectangle (2.35,-.8);
+\draw[fill=mau!14] (3.6,1.5)--(6.4,1.5)--(6.4,.75)--(6.1,.45)--(3.9,.45)--(3.6,.75)--cycle; \node at (5,1.02){N};
+\draw[fill=mauhai!14] (3.6,-1.5) rectangle (6.4,-.45); \node at (5,-1){S};
+\draw[mau,line width=.9pt] (1.3,0)--(4,0);
+\draw[mau,line width=.9pt] (4,0) .. controls (5.2,.03) .. (9,.75);
+\draw[mau,line width=.9pt] (4,0) .. controls (5.2,-.03) .. (9,-.75);
+\draw[line width=1.2pt] (9,-1.5)--(9,1.5);
+\fill[mau] (9,.75) circle(2.4pt) (9,-.75) circle(2.4pt);
+\foreach \xx/\ten in {.65/Nguồn,2.28/Khe,5/{Nam châm, từ trường không đều},9/Màn thu} \node at (\xx,-1.9){\footnotesize\ten};
+\end{tikzpicture}}%
+\phuongan{Từ trường đều hút mọi nguyên tử bạc về cùng một phía của màn}
+{Từ trường đều không kéo lệch được nguyên tử bạc có mômen từ}
+{Từ trường đều làm các cặp electron trong nguyên tử bạc tách rời}
+{Từ trường đều chỉ giữ lại nguyên tử bạc có spin cùng một chiều}}
+\cau{43}{Giả sử mômen từ của nguyên tử bạc là một nam châm cổ điển, có thể hướng theo phương bất kỳ. Khi chùm nguyên tử bạc đi qua từ trường không đều, màn thu sẽ cho hình ảnh nào?%
+\phuongan{Nhiều vệt tách rời và cách đều nhau}
+{Một vệt duy nhất nằm đúng ở giữa màn}
+{Một dải liên tục trải từ trên xuống dưới}
+{Hai vệt tách rời đối xứng qua đường giữa}}
+\cau{44}{Số lượng tử spin $m_s$ khác với ba số lượng tử $n,\ell,m_\ell$ ở điểm nào?%
+\phuongan{Nó mô tả mức năng lượng của hydrogen, phụ thuộc giá trị của $n$}
+{Nó mô tả tính chất riêng của electron, không phụ thuộc orbital}
+{Nó mô tả chiều electron chạy quanh hạt nhân, phụ thuộc $m_\ell$}
+{Nó mô tả hướng của orbital, phụ thuộc vào giá trị của $\ell$}}
+\cau{45}{Có bao nhiêu bộ $(n,\ell,m_\ell,m_s)$ khác nhau thỏa mãn $n=3$ và $m_s=+\tfrac12$?%
+\phuongan{3 bộ}
+{9 bộ}
+{18 bộ}
+{5 bộ}}
+\muc{8-9}{Nguyên tử nhiều electron}
+\cau{46}{Phương trình Schrödinger cho nghiệm viết được bằng công thức chính xác với H, nhưng không với He. Nguyên nhân là gì?%
+\phuongan{Lực đẩy giữa hai electron khiến chuyển động của chúng phụ thuộc lẫn nhau}
+{Nguyên lý Pauli khiến hai electron của He không thể ở chung một orbital}
+{Khối lượng hạt nhân lớn hơn khiến điều kiện biên không còn áp dụng được}
+{Lực hút của hạt nhân lên hai electron khiến phần góc của orbital biến dạng}}
+\cau{47}{Hình vẽ hàm phân bố xuyên tâm $r^2R^2$ của $2s$ và $2p$ (hàm sóng hydrogen). Trong nguyên tử nhiều electron, đặc điểm nào khiến $2s$ có năng lượng thấp hơn $2p$?\hinh{\begin{tikzpicture}
+\begin{axis}[hinh,width=9.4cm,height=5cm,xmin=0,xmax=14,ymin=0,ymax=.23,ytick=\empty,xtick={0,2,4,6,8,10,12},
+ xlabel={$r/a_0$},ylabel={$r^2R^2$},legend pos=north east]
+\addplot[line width=1pt,mau,domain=0:14,samples=181]{x^2*(2-x)^2*exp(-x)/8};\addlegendentry{$2s$}
+\addplot[line width=1pt,mauhai,dashed,domain=0:14,samples=121]{x^4*exp(-x)/24};\addlegendentry{$2p$}
+\end{axis}
+\end{tikzpicture}}%
+\phuongan{$2s$ có tổng số nút ít hơn, nên động năng của nó nhỏ hơn}
+{$2s$ có đỉnh phụ sát hạt nhân, nên ít bị lõi $1s$ chắn hơn}
+{$2s$ có đỉnh chính gần hạt nhân hơn, nên được hút mạnh hơn}
+{$2s$ có ít electron hơn, nên lực đẩy trong phân lớp nhỏ hơn}}
+\cau{48}{Với orbital $1s$ của hydrogen, mật độ $\psi^2$ lớn nhất tại hạt nhân, trong khi $r^2R^2$ lớn nhất tại $r=a_0$ (hình vẽ). Vì sao hai cực đại khác vị trí?\hinh{\begin{tikzpicture}
+\begin{axis}[hinh,width=9.4cm,height=4.8cm,xmin=0,xmax=4.5,ymin=0,ymax=1.12,ytick=\empty,xtick={0,1,2,3,4},
+ xlabel={$r/a_0$},ylabel={giá trị tương đối},legend pos=north east]
+\addplot[line width=1pt,mau,domain=0:4.5,samples=121]{exp(-2*x)};\addlegendentry{$\psi^2$}
+\addplot[line width=1pt,mauhai,dashed,domain=0:4.5,samples=121]{x^2*exp(2-2*x)};\addlegendentry{$r^2R^2$}
+\end{axis}
+\end{tikzpicture}}%
+\phuongan{Thể tích vỏ cầu mỏng tỉ lệ với $r^2$, nên bằng 0 tại tâm}
+{Hàm sóng $1s$ có một nút tại tâm, nên xác suất bằng 0}
+{Electron $1s$ chuyển động trên đường tròn bán kính $a_0$}
+{Hạt nhân đẩy electron ở khoảng cách rất nhỏ ra xa tâm}}
+\cau{49}{Năng lượng của nguyên tử nhiều electron được viết $E=F-G$, trong đó $F$ là tổng năng lượng các orbital có electron. Vì sao phải trừ $G$?%
+\phuongan{Lực hút giữa hạt nhân và electron bị tính hai lần trong $F$}
+{Lực đẩy giữa mỗi cặp electron chưa được tính trong $F$}
+{Lực đẩy giữa mỗi cặp electron bị tính hai lần trong $F$}
+{Lực đẩy giữa mỗi cặp electron làm năng lượng nguyên tử giảm}}
+\cau{50}{So với orbital của hydrogen, orbital của nguyên tử nhiều electron trong mô hình trường trung bình thay đổi ra sao?%
+\phuongan{Phần góc và phần xuyên tâm cùng thay đổi}
+{Phần góc và phần xuyên tâm cùng giữ nguyên}
+{Phần góc thay đổi, phần xuyên tâm giữ nguyên}
+{Phần góc giữ nguyên, phần xuyên tâm thay đổi}}
+\muc{8-10}{Cấu hình electron}
+\cau{51}{Bốn giản đồ dưới đây cùng có lõi $1s^2$ và năm electron ở $2s$, $2p$. Giản đồ nào là trạng thái \emph{kích thích} (excited state) có thể tồn tại của nguyên tử nitrogen?%
+\phuongan{\gd{\oud}{\oud\ou\oo}}
+{\gd{\ouu}{\ou\ou\ou}}
+{\gd{\oud}{\ouu\ou\oo}}
+{\gd{\oud}{\ou\ou\ou}}}
+\cau{52}{Phát biểu nào là nội dung hoặc hệ quả trực tiếp của nguyên lý loại trừ Pauli (Pauli exclusion principle)?%
+\phuongan{Hai electron trong cùng một orbital phải có spin ngược nhau}
+{Các electron độc thân trong cùng một phân lớp có spin song song}
+{Các electron vào phân lớp sao cho năng lượng nguyên tử thấp nhất}
+{Hai electron trong cùng một phân lớp ưu tiên hai orbital khác nhau}}
+\cau{53}{Electron thứ 19 của nguyên tử kali được xếp vào $4s$ thay vì $3d$. Cơ sở của cách xếp này là gì?%
+\phuongan{Cấu hình $[\mathrm{Ar}]4s^1$ cho năng lượng toàn nguyên tử thấp hơn $[\mathrm{Ar}]3d^1$}
+{Orbital $4s$ có năng lượng thấp hơn $3d$ trong nguyên tử của mọi nguyên tố}
+{Phân lớp $3d$ đã đủ mười electron ở argon nên không nhận thêm được nữa}
+{Phân lớp $3d$ chỉ nhận electron khi lớp thứ tư đã có đủ tám electron}}
+\cau{54}{Ion $\mathrm{X^{2+}}$ có cấu hình electron $[\mathrm{Ar}]3d^3$. Cấu hình electron ở trạng thái cơ bản của nguyên tử X là gì?%
+\phuongan{$[\mathrm{Ar}]3d^44s^1$}
+{$[\mathrm{Ar}]3d^5$}
+{$[\mathrm{Ar}]3d^34s^2$}
+{$[\mathrm{Ar}]4s^24p^3$}}
+\cau{55}{Cr có cấu hình $[\mathrm{Ar}]3d^54s^1$, trong khi W cùng nhóm có cấu hình $[\mathrm{Xe}]4f^{14}5d^46s^2$. Kết luận nào phù hợp nhất với cả hai dữ kiện?%
+\phuongan{Hai kiểu cấu hình có năng lượng gần nhau, cân bằng hút và đẩy quyết định kiểu nào bền}
+{Phân lớp nửa đầy có độ bền riêng, nên cấu hình đo được của W là trạng thái kích thích}
+{Phân lớp nửa đầy có độ bền riêng, nhưng độ bền này chỉ xuất hiện ở phân lớp $4f$}
+{Nguyên lý Pauli cấm ghép cặp electron $4s$ ở Cr, nhưng cho phép ghép cặp $6s$ ở W}}
+\cau{56}{Với các electron ở các orbital suy biến, vì sao sắp xếp spin \emph{song song} cho năng lượng nguyên tử thấp hơn?%
+\phuongan{Electron cùng spin có cùng $m_\ell$, nên chúng chiếm chung một orbital}
+{Electron hút nhau bằng lực từ, nên khoảng cách giữa chúng ngắn hơn}
+{Electron chắn nhau kém hơn, nên hạt nhân hút mỗi electron mạnh hơn}
+{Electron cùng spin không đẩy nhau, nên thế năng đẩy giảm về bằng 0}}
+\muc{8-11}{Cấu hình electron và bảng tuần hoàn}
+\cau{57}{Hình vẽ khung bảng tuần hoàn (không vẽ dãy lanthanide) với bốn ô được đánh dấu. Ô nào là nguyên tố đang điền electron vào phân lớp $4d$?\hinh{\begin{tikzpicture}[x=.44cm,y=.44cm]
+\draw[xam,line width=.35pt] (1,-1) rectangle (2,0);
+\draw[xam,line width=.35pt] (18,-1) rectangle (19,0);
+\node[left] at (.9,-0.5){\footnotesize 1};
+\draw[xam,line width=.35pt] (1,-2) rectangle (2,-1);
+\draw[xam,line width=.35pt] (2,-2) rectangle (3,-1);
+\draw[xam,line width=.35pt] (13,-2) rectangle (14,-1);
+\draw[xam,line width=.35pt] (14,-2) rectangle (15,-1);
+\draw[xam,line width=.35pt] (15,-2) rectangle (16,-1);
+\draw[xam,line width=.35pt] (16,-2) rectangle (17,-1);
+\draw[xam,line width=.35pt] (17,-2) rectangle (18,-1);
+\draw[xam,line width=.35pt] (18,-2) rectangle (19,-1);
+\node[left] at (.9,-1.5){\footnotesize 2};
+\draw[xam,line width=.35pt] (1,-3) rectangle (2,-2);
+\draw[xam,line width=.35pt] (2,-3) rectangle (3,-2);
+\draw[xam,line width=.35pt] (13,-3) rectangle (14,-2);
+\draw[xam,line width=.35pt] (14,-3) rectangle (15,-2);
+\draw[xam,line width=.35pt] (15,-3) rectangle (16,-2);
+\draw[xam,line width=.35pt] (16,-3) rectangle (17,-2);
+\draw[xam,line width=.35pt] (17,-3) rectangle (18,-2);
+\draw[xam,line width=.35pt] (18,-3) rectangle (19,-2);
+\node[left] at (.9,-2.5){\footnotesize 3};
+\draw[xam,line width=.35pt] (1,-4) rectangle (2,-3);
+\draw[xam,line width=.35pt] (2,-4) rectangle (3,-3);
+\draw[xam,line width=.35pt] (3,-4) rectangle (4,-3);
+\draw[xam,line width=.35pt] (4,-4) rectangle (5,-3);
+\draw[xam,line width=.35pt] (5,-4) rectangle (6,-3);
+\draw[xam,line width=.35pt] (6,-4) rectangle (7,-3);
+\draw[xam,line width=.35pt] (7,-4) rectangle (8,-3);
+\draw[xam,line width=.35pt] (8,-4) rectangle (9,-3);
+\draw[xam,line width=.35pt] (9,-4) rectangle (10,-3);
+\draw[xam,line width=.35pt] (10,-4) rectangle (11,-3);
+\draw[xam,line width=.35pt] (11,-4) rectangle (12,-3);
+\draw[xam,line width=.35pt] (12,-4) rectangle (13,-3);
+\draw[xam,line width=.35pt] (13,-4) rectangle (14,-3);
+\draw[xam,line width=.35pt] (14,-4) rectangle (15,-3);
+\draw[xam,line width=.35pt] (15,-4) rectangle (16,-3);
+\draw[xam,line width=.35pt] (16,-4) rectangle (17,-3);
+\draw[xam,line width=.35pt] (17,-4) rectangle (18,-3);
+\draw[xam,line width=.35pt] (18,-4) rectangle (19,-3);
+\node[left] at (.9,-3.5){\footnotesize 4};
+\draw[xam,line width=.35pt] (1,-5) rectangle (2,-4);
+\draw[xam,line width=.35pt] (2,-5) rectangle (3,-4);
+\draw[xam,line width=.35pt] (3,-5) rectangle (4,-4);
+\draw[xam,line width=.35pt] (4,-5) rectangle (5,-4);
+\draw[xam,line width=.35pt] (5,-5) rectangle (6,-4);
+\draw[xam,line width=.35pt] (6,-5) rectangle (7,-4);
+\draw[xam,line width=.35pt] (7,-5) rectangle (8,-4);
+\draw[xam,line width=.35pt] (8,-5) rectangle (9,-4);
+\draw[xam,line width=.35pt] (9,-5) rectangle (10,-4);
+\draw[xam,line width=.35pt] (10,-5) rectangle (11,-4);
+\draw[xam,line width=.35pt] (11,-5) rectangle (12,-4);
+\draw[xam,line width=.35pt] (12,-5) rectangle (13,-4);
+\draw[xam,line width=.35pt] (13,-5) rectangle (14,-4);
+\draw[xam,line width=.35pt] (14,-5) rectangle (15,-4);
+\draw[xam,line width=.35pt] (15,-5) rectangle (16,-4);
+\draw[xam,line width=.35pt] (16,-5) rectangle (17,-4);
+\draw[xam,line width=.35pt] (17,-5) rectangle (18,-4);
+\draw[xam,line width=.35pt] (18,-5) rectangle (19,-4);
+\node[left] at (.9,-4.5){\footnotesize 5};
+\draw[xam,line width=.35pt] (1,-6) rectangle (2,-5);
+\draw[xam,line width=.35pt] (2,-6) rectangle (3,-5);
+\draw[xam,line width=.35pt] (3,-6) rectangle (4,-5);
+\draw[xam,line width=.35pt] (4,-6) rectangle (5,-5);
+\draw[xam,line width=.35pt] (5,-6) rectangle (6,-5);
+\draw[xam,line width=.35pt] (6,-6) rectangle (7,-5);
+\draw[xam,line width=.35pt] (7,-6) rectangle (8,-5);
+\draw[xam,line width=.35pt] (8,-6) rectangle (9,-5);
+\draw[xam,line width=.35pt] (9,-6) rectangle (10,-5);
+\draw[xam,line width=.35pt] (10,-6) rectangle (11,-5);
+\draw[xam,line width=.35pt] (11,-6) rectangle (12,-5);
+\draw[xam,line width=.35pt] (12,-6) rectangle (13,-5);
+\draw[xam,line width=.35pt] (13,-6) rectangle (14,-5);
+\draw[xam,line width=.35pt] (14,-6) rectangle (15,-5);
+\draw[xam,line width=.35pt] (15,-6) rectangle (16,-5);
+\draw[xam,line width=.35pt] (16,-6) rectangle (17,-5);
+\draw[xam,line width=.35pt] (17,-6) rectangle (18,-5);
+\draw[xam,line width=.35pt] (18,-6) rectangle (19,-5);
+\node[left] at (.9,-5.5){\footnotesize 6};
+\node[above,inner sep=1.5pt] at (1.5,0){\scriptsize 1};
+\node[above,inner sep=1.5pt] at (2.5,-1){\scriptsize 2};
+\node[above,inner sep=1.5pt] at (3.5,-3){\scriptsize 3};
+\node[above,inner sep=1.5pt] at (4.5,-3){\scriptsize 4};
+\node[above,inner sep=1.5pt] at (5.5,-3){\scriptsize 5};
+\node[above,inner sep=1.5pt] at (6.5,-3){\scriptsize 6};
+\node[above,inner sep=1.5pt] at (7.5,-3){\scriptsize 7};
+\node[above,inner sep=1.5pt] at (8.5,-3){\scriptsize 8};
+\node[above,inner sep=1.5pt] at (9.5,-3){\scriptsize 9};
+\node[above,inner sep=1.5pt] at (10.5,-3){\scriptsize 10};
+\node[above,inner sep=1.5pt] at (11.5,-3){\scriptsize 11};
+\node[above,inner sep=1.5pt] at (12.5,-3){\scriptsize 12};
+\node[above,inner sep=1.5pt] at (13.5,-1){\scriptsize 13};
+\node[above,inner sep=1.5pt] at (14.5,-1){\scriptsize 14};
+\node[above,inner sep=1.5pt] at (15.5,-1){\scriptsize 15};
+\node[above,inner sep=1.5pt] at (16.5,-1){\scriptsize 16};
+\node[above,inner sep=1.5pt] at (17.5,-1){\scriptsize 17};
+\node[above,inner sep=1.5pt] at (18.5,0){\scriptsize 18};
+\fill[mau!75!black] (8,-4) rectangle (9,-3); \node[white,inner sep=0pt] at (8.5,-3.5){\bfseries\tiny I};
+\fill[mau!75!black] (15,-4) rectangle (16,-3); \node[white,inner sep=0pt] at (15.5,-3.5){\bfseries\tiny II};
+\fill[mau!75!black] (15,-5) rectangle (16,-4); \node[white,inner sep=0pt] at (15.5,-4.5){\bfseries\tiny III};
+\fill[mau!75!black] (8,-5) rectangle (9,-4); \node[white,inner sep=0pt] at (8.5,-4.5){\bfseries\tiny IV};
+\node[rotate=90] at (-.4,-3){\footnotesize Chu kỳ}; \node at (7,-1.2){\footnotesize Nhóm};
+\end{tikzpicture}}%
+\phuongan{Ô I}
+{Ô II}
+{Ô III}
+{Ô IV}}
+\cau{58}{Helium được xếp ở nhóm 18 cùng neon và argon, nhưng lại thuộc khối s. Tiêu chí nào quyết định khối (block) của một nguyên tố?%
+\phuongan{Số electron có ở lớp ngoài cùng}
+{Mức hoạt động hóa học của nguyên tố}
+{Số thứ tự của chu kỳ chứa nguyên tố}
+{Loại phân lớp đang được điền electron}}
+\cau{59}{Nguyên tố ở chu kỳ 4, nhóm 16 có cấu hình electron ở trạng thái cơ bản nào?%
+\phuongan{$[\mathrm{Ar}]3d^{10}4s^24p^4$}
+{$[\mathrm{Ar}]4d^{10}4s^24p^4$}
+{$[\mathrm{Kr}]3d^{10}4s^24p^4$}
+{$[\mathrm{Ar}]4s^23d^44p^{10}$}}
+\cau{60}{Chu kỳ 4 có nhiều hơn chu kỳ 3 đúng mười nguyên tố. Nguyên nhân là gì?%
+\phuongan{Có thêm lớp thứ tư với mười orbital được điền}
+{Có thêm phân lớp $4d$ với năm orbital được điền}
+{Có thêm phân lớp $3d$ với năm orbital được điền}
+{Có thêm phân lớp $4f$ với bảy orbital được điền}}
+\phan{Phần 2. Xác định chân trị của mệnh đề}
+\muc{8-1}{Bức xạ điện từ}
+\cau{61}{Một tia sáng đơn sắc đi từ chân không vào nước. Tốc độ ánh sáng trong nước nhỏ hơn trong chân không.\par\textit{Mệnh đề:} Bước sóng của tia sáng trong nước ngắn hơn trong chân không.\dsk}
+\cau{62}{Sóng vô tuyến FM và tia X cùng xuất phát và đi qua những khoảng chân không dài bằng nhau.\par\textit{Mệnh đề:} Tia X đến đích sớm hơn sóng vô tuyến vì có tần số cao hơn.\dsk}
+\cau{63}{Một chùm laser đỏ đi qua bộ nhân đôi tần số. Chùm vào và chùm ra cùng truyền trong chân không.\par\textit{Mệnh đề:} Bước sóng của chùm ra bằng một nửa bước sóng của chùm vào.\dsk}
+\muc{8-2}{Mở đầu về thuyết lượng tử}
+\cau{64}{Ánh sáng tím có bước sóng \num{400} nm chiếu vào một tấm kim loại sạch chưa biết tên, đặt trong chân không.\par\textit{Mệnh đề:} Có electron bật ra khỏi bề mặt tấm kim loại.\dsk}
+\cau{65}{Xét phương trình quang điện Einstein $h\nu=\Phi+\tfrac12mu^2$.\par\textit{Mệnh đề:} Phương trình này giả thiết mỗi electron bật ra đã nhận năng lượng từ đúng một photon.\dsk}
+\cau{66}{Hình vẽ phổ bức xạ của cùng một vật nóng ở hai nhiệt độ khác nhau, đường I và đường II.\hinh{\begin{tikzpicture}
+\begin{axis}[hinh,width=9.4cm,height=5cm,xmin=0,xmax=2000,ymin=0,ymax=1.1,ytick=\empty,xtick={0,500,1000,1500,2000},
+ xlabel={Bước sóng $\lambda$ (nm)},ylabel={Cường độ},legend pos=north east]
+\addplot[line width=1pt,mau,domain=200:2000,samples=181]{4.10*(483/x)^5/(exp(14388000/(x*4500))-1)*34.6};\addlegendentry{Đường I}
+\addplot[line width=1pt,mauhai,dashed,domain=200:2000,samples=181]{4.10*(483/x)^5/(exp(14388000/(x*6000))-1)*34.6};\addlegendentry{Đường II}
+\end{axis}
+\end{tikzpicture}}\par\textit{Mệnh đề:} Đường I ứng với nhiệt độ cao hơn đường II.\dsk}
+\muc{8-3}{Mức năng lượng, phổ và năng lượng ion hóa của hydrogen}
+\cau{67}{Nguyên tử hydrogen ở trạng thái cơ bản gặp một photon có năng lượng lớn hơn $E_2-E_1$ nhưng nhỏ hơn $E_3-E_1$.\par\textit{Mệnh đề:} Nguyên tử hấp thụ photon, chuyển lên mức $n=2$, và phần năng lượng dư thành động năng của electron.\dsk}
+\cau{68}{Một nguyên tử hydrogen bị kích thích phát ra một photon thuộc dãy Balmer.\par\textit{Mệnh đề:} Ngay trước khi phát photon, electron ở mức $n=3$.\dsk}
+\cau{69}{Ion $\mathrm{C^{5+}}$ có $Z=6$.\par\textit{Mệnh đề:} Công thức $E_n=-Z^2R_{\mathrm H}/n^2$ áp dụng trực tiếp được cho ion này.\dsk}
+\cau{70}{Xét các vạch phát xạ thuộc dãy Lyman của hydrogen.\par\textit{Mệnh đề:} Vạch có bước sóng dài nhất ứng với chuyển mức có hiệu năng lượng lớn nhất.\dsk}
+\muc{8-4}{Hai ý tưởng dẫn đến cơ học lượng tử}
+\cau{71}{Một ô tô đang chạy trên đường, vị trí và tốc độ của nó được đo bằng thiết bị giao thông thông thường.\par\textit{Mệnh đề:} Hệ thức $\Delta x\,\Delta p\ge h/4\pi$ cũng đúng cho ô tô này.\dsk}
+\cau{72}{Một electron và một proton chuyển động với cùng động năng, tốc độ của cả hai nhỏ so với $c$.\par\textit{Mệnh đề:} Bước sóng de Broglie của electron dài hơn của proton.\dsk}
+\cau{73}{Xét một electron tự do có bước sóng de Broglie $\lambda=h/mu$.\par\textit{Mệnh đề:} Giá trị $\lambda$ cho biết electron di chuyển theo một đường lượn sóng có chu kỳ dài $\lambda$.\dsk}
+\cau{74}{Vị trí của một electron được biết với độ bất định $\Delta x=\num{100}$ pm.\par\textit{Mệnh đề:} Độ bất định động lượng của electron này bằng $h/(4\pi\,\Delta x)$.\dsk}
+\muc{8-5}{Cơ học sóng}
+\cau{75}{Xét việc dùng mô hình hạt trong hộp một chiều cho electron của nguyên tử hydrogen.\par\textit{Mệnh đề:} Khi chọn chiều dài hộp bằng đường kính nguyên tử, mô hình cho đúng dãy mức năng lượng của hydrogen.\dsk}
+\cau{76}{Hàm sóng $\psi$ của một hạt được nhân với $-1$ tại mọi điểm.\par\textit{Mệnh đề:} Các xác suất tính từ hàm mới trùng với các xác suất tính từ hàm cũ.\dsk}
+\cau{77}{Một hạt ở trạng thái $n=2$ trong hộp một chiều từ $x=0$ đến $x=L$.\par\textit{Mệnh đề:} Xác suất tìm thấy hạt ở nửa trái của hộp bằng xác suất tìm thấy hạt ở nửa phải.\dsk}
+\cau{78}{Hàm sóng của một hạt có giá trị âm tại điểm P và giá trị dương tại điểm Q.\par\textit{Mệnh đề:} Mật độ xác suất tại P nhỏ hơn tại Q.\dsk}
+\cau{79}{Hai hạt khác loại cùng ở mức $n=1$, mỗi hạt trong một hộp một chiều riêng. Hộp A dài hơn hộp B.\par\textit{Mệnh đề:} Hạt trong hộp A có năng lượng thấp hơn hạt trong hộp B.\dsk}
+\muc{8-6}{Thuyết lượng tử về nguyên tử hydrogen}
+\cau{80}{Một orbital có $m_\ell=-2$.\par\textit{Mệnh đề:} Số lượng tử chính của orbital này lớn hơn hoặc bằng 3.\dsk}
+\cau{81}{Hai orbital \emph{khác nhau} của nguyên tử hydrogen có cùng $\ell$ và cùng $m_\ell$.\par\textit{Mệnh đề:} Hai orbital này có cùng năng lượng.\dsk}
+\cau{82}{Xét cách cơ học lượng tử thu được các mức năng lượng của hydrogen.\par\textit{Mệnh đề:} Tính rời rạc của các mức là một giả thiết phải đưa vào trước khi giải phương trình Schrödinger.\dsk}
+\cau{83}{Một phép đo cho biết electron của nguyên tử hydrogen đang ở mức năng lượng $E_3$.\par\textit{Mệnh đề:} Electron này được mô tả bởi một orbital p.\dsk}
+\muc{8-7}{Diễn giải và biểu diễn orbital của hydrogen}
+\cau{84}{Mặt bao của orbital $1s$ được vẽ sao cho xác suất tìm thấy electron ở bên trong là \num{95}\%.\par\textit{Mệnh đề:} Khi đo vị trí electron trên rất nhiều nguyên tử như nhau, có những lần electron ở bên ngoài mặt bao này.\dsk}
+\cau{85}{Một orbital của hydrogen có tổng cộng ba nút.\par\textit{Mệnh đề:} Orbital này có dạng cầu.\dsk}
+\cau{86}{Hình vẽ các đường đồng mức của hàm sóng một orbital $3p_z$ trong mặt phẳng $xz$. Đường tròn nét đứt là nút xuyên tâm.\hinh{\begin{tikzpicture}[x=.13cm,y=.13cm,duong/.style={mau,line width=.7pt},am/.style={mauhai,densely dotted,line width=.9pt}]
+\draw[duong] plot[smooth cycle] coordinates{(-1.42,-18.30) (0.60,-18.36) (2.50,-18.15) (4.20,-17.74) (5.70,-17.18) (7.10,-16.47) (8.40,-15.60) (9.50,-14.65) (10.50,-13.55) (11.36,-12.30) (12.03,-10.90) (12.48,-9.20) (12.49,-7.30) (11.97,-5.70) (11.08,-4.50) (9.80,-3.65) (8.00,-3.35) (6.50,-3.93) (5.24,-4.80) (4.00,-5.60) (2.50,-6.27) (0.80,-6.65) (-1.20,-6.60) (-2.90,-6.13) (-4.30,-5.42) (-5.52,-4.60) (-6.80,-3.75) (-8.50,-3.34) (-10.12,-3.80) (-11.30,-4.73) (-12.12,-6.00) (-12.53,-7.70) (-12.40,-9.66) (-11.90,-11.23) (-11.18,-12.60) (-10.30,-13.80) (-9.24,-14.90) (-8.10,-15.82) (-6.80,-16.64) (-5.40,-17.31) (-3.80,-17.86) (-2.10,-18.22)};
+\draw[duong] plot[smooth cycle] coordinates{(-0.36,0.10) (0.30,0.10) (0.90,0.13) (1.60,0.19) (2.20,0.28) (2.79,0.40) (3.30,0.57) (3.71,0.80) (4.10,1.20) (4.30,1.67) (4.32,2.30) (4.20,2.80) (3.96,3.30) (3.70,3.70) (3.35,4.10) (3.00,4.41) (2.59,4.70) (2.10,4.97) (1.60,5.17) (1.10,5.32) (0.50,5.41) (-0.20,5.44) (-0.80,5.37) (-1.40,5.24) (-1.90,5.06) (-2.40,4.81) (-2.80,4.56) (-3.20,4.24) (-3.53,3.90) (-3.84,3.50) (-4.10,3.04) (-4.28,2.50) (-4.33,1.90) (-4.20,1.37) (-3.90,0.96) (-3.50,0.67) (-3.00,0.46) (-2.40,0.31) (-1.80,0.22) (-1.20,0.16) (-0.50,0.11)};
+\draw[duong] plot[smooth cycle] coordinates{(-0.60,0.40) (-0.30,0.35) (0.10,0.33) (0.50,0.38) (0.80,0.44) (1.10,0.52) (1.40,0.62) (1.70,0.74) (1.99,0.90) (2.20,1.05) (2.40,1.24) (2.59,1.50) (2.70,1.73) (2.77,2.10) (2.74,2.50) (2.65,2.80) (2.50,3.10) (2.36,3.30) (2.18,3.50) (1.96,3.70) (1.70,3.89) (1.50,4.00) (1.20,4.14) (0.90,4.24) (0.60,4.32) (0.20,4.36) (-0.20,4.36) (-0.60,4.32) (-0.90,4.24) (-1.20,4.14) (-1.50,4.00) (-1.70,3.89) (-1.96,3.70) (-2.18,3.50) (-2.36,3.30) (-2.50,3.10) (-2.65,2.80) (-2.74,2.50) (-2.77,2.10) (-2.70,1.73) (-2.59,1.50) (-2.40,1.24) (-2.20,1.05) (-1.99,0.90) (-1.70,0.74) (-1.40,0.62) (-1.10,0.52) (-0.80,0.44)};
+\draw[duong] plot[smooth cycle] coordinates{(-0.27,0.80) (-0.10,0.77) (0.10,0.77) (0.27,0.80) (0.40,0.84) (0.57,0.90) (0.70,0.96) (0.80,1.02) (0.92,1.10) (1.05,1.20) (1.15,1.30) (1.23,1.40) (1.30,1.51) (1.39,1.70) (1.42,1.80) (1.44,2.00) (1.42,2.20) (1.39,2.30) (1.30,2.50) (1.23,2.60) (1.15,2.70) (1.05,2.80) (0.92,2.90) (0.80,2.97) (0.70,3.02) (0.50,3.10) (0.40,3.13) (0.20,3.16) (0.00,3.18) (-0.20,3.16) (-0.40,3.13) (-0.50,3.10) (-0.70,3.02) (-0.80,2.97) (-0.92,2.90) (-1.05,2.80) (-1.15,2.70) (-1.23,2.60) (-1.30,2.50) (-1.39,2.30) (-1.42,2.20) (-1.44,2.00) (-1.42,1.80) (-1.39,1.70) (-1.30,1.51) (-1.23,1.40) (-1.15,1.30) (-1.05,1.20) (-0.92,1.10) (-0.80,1.02) (-0.70,0.96) (-0.57,0.90) (-0.40,0.84)};
+\draw[am] plot[smooth cycle] coordinates{(-0.60,-5.40) (-1.16,-5.30) (-1.70,-5.14) (-2.20,-4.92) (-2.60,-4.69) (-3.01,-4.40) (-3.40,-4.04) (-3.70,-3.70) (-4.00,-3.24) (-4.20,-2.79) (-4.33,-2.20) (-4.28,-1.60) (-4.03,-1.10) (-3.70,-0.79) (-3.20,-0.53) (-2.70,-0.38) (-2.10,-0.26) (-1.50,-0.18) (-0.80,-0.13) (-0.20,-0.09) (0.40,-0.10) (1.10,-0.15) (1.70,-0.21) (2.34,-0.30) (2.90,-0.43) (3.40,-0.62) (3.84,-0.90) (4.16,-1.30) (4.32,-1.80) (4.30,-2.42) (4.12,-3.00) (3.90,-3.41) (3.60,-3.82) (3.24,-4.20) (2.88,-4.50) (2.42,-4.80) (2.00,-5.02) (1.50,-5.21) (0.90,-5.36) (0.30,-5.43) (-0.40,-5.42)};
+\draw[am] plot[smooth cycle] coordinates{(-9.00,3.40) (-10.45,4.00) (-11.53,5.00) (-12.27,6.40) (-12.55,8.20) (-12.30,10.08) (-11.73,11.60) (-10.98,12.90) (-10.04,14.10) (-9.00,15.11) (-7.80,16.03) (-6.50,16.80) (-5.00,17.47) (-3.40,17.96) (-1.60,18.28) (0.40,18.36) (2.30,18.19) (4.01,17.80) (5.60,17.23) (7.00,16.53) (8.27,15.70) (9.40,14.75) (10.40,13.68) (11.30,12.40) (11.99,11.00) (12.45,9.40) (12.50,7.40) (12.02,5.80) (11.18,4.60) (9.92,3.70) (8.20,3.34) (6.60,3.87) (5.39,4.70) (4.10,5.54) (2.70,6.20) (1.00,6.63) (-1.10,6.61) (-2.71,6.20) (-4.17,5.50) (-5.40,4.69) (-6.70,3.81) (-8.30,3.33)};
+\draw[am] plot[smooth cycle] coordinates{(-0.60,-4.32) (-0.90,-4.24) (-1.20,-4.14) (-1.50,-4.00) (-1.70,-3.89) (-1.96,-3.70) (-2.18,-3.50) (-2.36,-3.30) (-2.50,-3.10) (-2.65,-2.80) (-2.74,-2.50) (-2.77,-2.10) (-2.70,-1.73) (-2.59,-1.50) (-2.40,-1.24) (-2.20,-1.05) (-1.99,-0.90) (-1.70,-0.74) (-1.40,-0.62) (-1.10,-0.52) (-0.80,-0.44) (-0.50,-0.38) (-0.10,-0.33) (0.30,-0.35) (0.60,-0.40) (1.00,-0.49) (1.30,-0.58) (1.60,-0.70) (1.81,-0.80) (2.10,-0.98) (2.30,-1.14) (2.50,-1.36) (2.65,-1.60) (2.75,-1.90) (2.77,-2.30) (2.70,-2.67) (2.60,-2.92) (2.43,-3.20) (2.28,-3.40) (2.08,-3.60) (1.83,-3.80) (1.60,-3.95) (1.30,-4.10) (1.04,-4.20) (0.70,-4.30) (0.40,-4.35) (0.00,-4.37) (-0.40,-4.35)};
+\draw[am] plot[smooth cycle] coordinates{(-0.50,-3.10) (-0.60,-3.07) (-0.75,-3.00) (-0.90,-2.91) (-1.00,-2.84) (-1.10,-2.75) (-1.20,-2.64) (-1.30,-2.50) (-1.35,-2.40) (-1.40,-2.26) (-1.43,-2.10) (-1.43,-1.90) (-1.40,-1.74) (-1.35,-1.60) (-1.30,-1.50) (-1.20,-1.36) (-1.10,-1.25) (-1.00,-1.16) (-0.90,-1.09) (-0.77,-1.00) (-0.60,-0.91) (-0.50,-0.87) (-0.30,-0.81) (-0.20,-0.79) (0.00,-0.77) (0.20,-0.79) (0.30,-0.81) (0.50,-0.87) (0.60,-0.91) (0.77,-1.00) (0.90,-1.09) (1.00,-1.16) (1.10,-1.25) (1.20,-1.36) (1.30,-1.50) (1.35,-1.60) (1.40,-1.74) (1.43,-1.90) (1.43,-2.10) (1.40,-2.26) (1.35,-2.40) (1.30,-2.50) (1.20,-2.64) (1.10,-2.75) (1.00,-2.84) (0.90,-2.91) (0.75,-3.00) (0.60,-3.07) (0.50,-3.10) (0.30,-3.15) (0.10,-3.17) (-0.10,-3.17) (-0.30,-3.15)};
+\draw[densely dashed,line width=.7pt] (0,0) circle[radius=6];
+\draw[-{Latex[length=1.6mm]}] (-19,0)--(20,0) node[right]{$x$};
+\draw[-{Latex[length=1.6mm]}] (0,-20)--(0,21) node[above]{$z$};
+\end{tikzpicture}
+
+{\footnotesize Đường liền nét: $\psi>0$. Đường chấm: $\psi<0$.}}\par\textit{Mệnh đề:} Vùng bên trong và vùng bên ngoài đường tròn nét đứt là hai orbital riêng biệt.\dsk}
+\cau{87}{Xét hai orbital $2p_z$ và $5p_z$ của hydrogen.\par\textit{Mệnh đề:} Hai orbital này có cùng phần góc $Y(\theta,\varphi)$.\dsk}
+\muc{8-8}{Spin của electron}
+\cau{88}{Trong thí nghiệm Stern và Gerlach, thay chùm nguyên tử bạc bằng chùm nguyên tử helium ở trạng thái cơ bản. Bỏ qua từ tính của hạt nhân.\par\textit{Mệnh đề:} Màn thu cho một vệt duy nhất.\dsk}
+\cau{89}{Nguyên tử bạc ở trạng thái cơ bản có một electron độc thân ở orbital $5s$. Các electron còn lại ghép cặp trong những phân lớp đầy.\par\textit{Mệnh đề:} Hai vệt trong thí nghiệm Stern và Gerlach do mômen động lượng orbital của electron $5s$ tạo ra.\dsk}
+\cau{90}{Một nguyên tử hydrogen ở trạng thái cơ bản, không có từ trường ngoài. Chưa có phép đo nào về spin.\par\textit{Mệnh đề:} Electron của nguyên tử này có $m_s=+\tfrac12$.\dsk}
+\muc{8-9}{Nguyên tử nhiều electron}
+\cau{91}{Xét electron lớp trong và electron lớp ngoài của cùng một nguyên tử nhiều electron.\par\textit{Mệnh đề:} Hai loại electron này chắn hạt nhân đối với nhau với mức độ như nhau.\dsk}
+\cau{92}{Electron hóa trị của nguyên tử A và của nguyên tử B có cùng điện tích hạt nhân hiệu dụng $Z_{\mathrm{eff}}$.\par\textit{Mệnh đề:} Hai electron này có cùng năng lượng orbital.\dsk}
+\cau{93}{Một nguyên tử carbon cô lập, không có trường ngoài.\par\textit{Mệnh đề:} Ba orbital $2p$ của nguyên tử này có cùng năng lượng orbital.\dsk}
+\muc{8-10}{Cấu hình electron}
+\cau{94}{Một nguyên tử trung hòa có cấu hình electron $1s^22s^22p^53s^1$.\par\textit{Mệnh đề:} Đây là một trạng thái kích thích của neon.\dsk}
+\cau{95}{Xét nguồn gốc của nguyên lý loại trừ Pauli.\par\textit{Mệnh đề:} Nguyên lý này là hệ quả của lực đẩy tĩnh điện giữa hai electron có cùng điện tích.\dsk}
+\cau{96}{Một nguyên tử trung hòa của nguyên tố chu kỳ 2 có hai electron độc thân ở trạng thái cơ bản.\par\textit{Mệnh đề:} Nguyên tử này là carbon.\dsk}
+\cau{97}{Hai electron trong cùng một nguyên tử có cùng $n$ và cùng $\ell$.\par\textit{Mệnh đề:} Hai electron này có spin ngược nhau.\dsk}
+\muc{8-11}{Cấu hình electron và bảng tuần hoàn}
+\cau{98}{Germanium và tin cùng thuộc nhóm 14, lần lượt ở chu kỳ 4 và chu kỳ 5.\par\textit{Mệnh đề:} Cấu hình electron lớp ngoài cùng của hai nguyên tố có cùng dạng $ns^2np^2$.\dsk}
+\cau{99}{Một nguyên tố có cấu hình electron lớp ngoài cùng ($n$ lớn nhất) là $4s^2$.\par\textit{Mệnh đề:} Nguyên tố này thuộc khối s.\dsk}
+\cau{100}{Một nguyên tố thuộc chu kỳ 5.\par\textit{Mệnh đề:} Nguyên tử của nguyên tố này có electron trong phân lớp $4d$.\dsk}
+\begin{center}\color{xam}Hết\end{center}
+\end{document}
