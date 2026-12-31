@@ -4,6 +4,8 @@
 // đầu file *_DapSo.md), loigiai = file lời giải .md.
 // Trắc nghiệm soạn bằng LaTeX (type: 'tex'): de, da = file .tex; hinh = thư mục chứa hình h<số>.svg
 // biên dịch từ mã TikZ trong đề, tên theo \label{h:<số>}. Xem đầu file assets/textn.js.
+// Điền khuyết (type: 'gap') và tìm lỗi sai (type: 'fix'): đoạn văn trong file .md, xem đầu file assets/para.js.
+// them = file liệt kê thêm các cách viết được chấp nhận.
 //   course: 'vldc1' = Vật lý đại cương 1, 'vldc2' = Vật lý đại cương 2, 'hdc1' = Hóa Đại Cương 1
 //   da:     có thể là một mảng, khi file đáp án được chia thành nhiều phần (ghép lại theo thứ tự)
 //   id:     tên ngắn, chỉ dùng chữ thường, số và dấu gạch ngang
@@ -64,5 +66,25 @@ window.TN_SOURCES = [
     da: ['data/hdc1/Chuong8_Trac_nghiem_Dap_an_phan1.tex', 'data/hdc1/Chuong8_Trac_nghiem_Dap_an_phan2.tex'],
     hinh: 'data/hdc1/hinh-ch8/',
     meta: 'Chương 8 · 60 câu bốn lựa chọn, 40 mệnh đề Đúng/Sai/Không xác định',
+  },
+  {
+    id: 'hdc1-ch8-dien-khuyet',
+    course: 'hdc1',
+    type: 'gap',
+    title: 'Chuong8_Dien_khuyet',
+    de: 'data/hdc1/Chuong8_Dien_khuyet_Tim_loi_De.md',
+    da: 'data/hdc1/Chuong8_Dien_khuyet_Tim_loi_Dap_an_phanA.md',
+    them: 'data/hdc1/Chuong8_Dien_khuyet_Tim_loi_Them_dap_an.md',
+    meta: 'Chương 8 · Điền khuyết đoạn văn, mỗi bài 10 ô',
+  },
+  {
+    id: 'hdc1-ch8-tim-loi',
+    course: 'hdc1',
+    type: 'fix',
+    title: 'Chuong8_Tim_loi',
+    de: 'data/hdc1/Chuong8_Dien_khuyet_Tim_loi_De.md',
+    da: 'data/hdc1/Chuong8_Dien_khuyet_Tim_loi_Dap_an_phanB.md',
+    them: 'data/hdc1/Chuong8_Dien_khuyet_Tim_loi_Them_dap_an.md',
+    meta: 'Chương 8 · Tìm và sửa lỗi sai trong đoạn văn, mỗi bài 10 từ',
   },
 ];
