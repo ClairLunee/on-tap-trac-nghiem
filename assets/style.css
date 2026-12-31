@@ -15,7 +15,7 @@ LAYOUT  one reading column, sticky status bar while answering
   color-scheme:light;
   --bg:#faf5e7; --paper:#fffcf2; --ink:#1e1b16; --mute:#6b6453; --rule:#dcd2ba; --rule2:#cfc3a6;
   --accent:#1f3a5f; --accent-ink:#fffcf2; --hover:#f3ecda;
-  --ok:#2e7d32; --ok-bg:#edf5e6; --bad:#c62828; --bad-bg:#fbebe6; --x:#a9a293;
+  --ok:#2e7d32; --ok-bg:#edf5e6; --bad:#c62828; --bad-bg:#fbebe6; --x:#a9a293; --brown:#4b3626;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:150px}
@@ -247,3 +247,46 @@ details.conv2 p{margin:0;padding:2px 14px 10px;font-size:15px}
 .nw{white-space:nowrap}
 @media (max-width:600px){.nfig.wide{overflow-x:auto;overscroll-behavior-x:contain}.nfig.wide img{max-width:none;width:580px}}
 @media (max-width:600px){.nfig.wide::before{content:"Kéo ngang để xem đủ hình →";display:block;position:sticky;left:0;width:100%;font-size:13px;color:var(--mute);margin-bottom:6px}.nfig.wide figcaption{position:sticky;left:0;width:100%}}
+
+/* ---------- Bài đoạn văn: điền khuyết và tìm lỗi sai ---------- */
+.theme{font-style:italic;color:var(--mute);margin:-8px 0 14px;font-size:15.5px}
+.para{position:relative;font-size:18px;line-height:1.75}
+.para.fix{line-height:2.05}
+.para p{margin:0 0 .9em}
+.para p:last-of-type{margin-bottom:0}
+.gk{cursor:pointer;color:var(--ink);transition:color .12s;padding:.2em 0;border-radius:4px;-webkit-tap-highlight-color:transparent}
+.gn{margin-right:.28em}
+.gk .gv{font-weight:700}
+.gx s,.why s{white-space:pre-wrap}
+@media (hover:hover){.gk:hover{color:#a39c8b}.para .fk[role]:hover{opacity:.55}}
+.gbox{position:absolute;z-index:3;box-sizing:border-box;padding:10px 16px;border-radius:12px;background:var(--brown)}
+.gbox.front{z-index:4}
+.gbox::before{content:"";position:absolute;bottom:calc(100% - 1px);left:var(--tri,50%);width:20px;height:11px;transform:translateX(-50%);background:var(--brown);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.gbox textarea,.gruler{font:700 17px/26px LM,"Latin Modern Roman","CMU Serif","Times New Roman",serif;letter-spacing:0}
+.gbox textarea{display:block;margin:0;padding:0;border:0;outline:0;resize:none;overflow:hidden;background:transparent;color:#fff;caret-color:#fff;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;min-height:26px;scroll-margin:160px 0 90px}
+.gbox textarea::selection{background:#fff;color:var(--brown)}
+.gruler{position:absolute;left:0;top:0;visibility:hidden;white-space:pre;pointer-events:none}
+.gx.ok{color:var(--ok)}
+.gx.no{color:var(--bad)} .gx.no b{color:var(--ok)}
+.fk{color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok);border-radius:8px;padding:0 .45em;display:inline-block;max-width:100%;line-height:1.55;white-space:normal;text-align:left}
+.fk[role]{cursor:pointer;transition:opacity .12s;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.fk.red{color:var(--bad);background:var(--bad-bg);border-color:var(--bad)}
+.fk.red b{color:var(--ok)}
+.fk .mk{font-size:.88em}
+.fxs{display:grid;gap:10px;margin-top:20px}
+.fxs:empty{display:none}
+.fxr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);align-items:center;gap:12px;padding:8px 8px 8px 14px;border:1.5px solid var(--bad);border-radius:8px;background:var(--paper)}
+.fxk{color:var(--bad);font-weight:700;overflow-wrap:anywhere}
+.fxr input{font:inherit;font-size:17px;width:100%;min-height:42px;padding:4px 12px;border:1px solid var(--rule2);border-radius:6px;background:#fff;color:var(--ink);scroll-margin:160px 0 90px}
+.fxr input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 2px rgba(30,27,22,.12)}
+.fxr input::placeholder{color:#8d8674}
+details.rules.hints{margin:22px 0 0}
+.hints ol{margin:0;padding:2px 14px 12px 2.6em;columns:2;column-gap:2.4em}
+.hints li{break-inside:avoid;margin:3px 0}
+.why .alt,.exp .alt{color:var(--mute);font-size:.94em}
+.exp a{color:var(--accent);overflow-wrap:anywhere}
+@media (max-width:600px){
+  .para{font-size:17px}
+  .fxr{grid-template-columns:minmax(0,1fr);gap:4px;padding:8px 10px 10px}
+  .hints ol{columns:1}
+}
