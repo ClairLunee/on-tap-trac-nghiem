@@ -1,0 +1,554 @@
+% !TeX program = pdflatex
+% Biên dịch bằng pdfLaTeX hoặc XeLaTeX. Mọi hình vẽ bằng TikZ và PGFPlots ngay trong file này.
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=22mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{array,longtable,booktabs}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,},group-minimum-digits=5}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.16,hinh/.style={axis lines=left,axis line style={-{Latex[length=1.6mm]}},tick align=outside,
+  tick label style={font=\footnotesize},label style={font=\small},title style={font=\small},
+  /pgf/number format/use comma,/pgf/number format/1000 sep={},
+  legend style={draw=none,fill=none,font=\small,cells={anchor=west}}}}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,unicode]{hyperref}
+\definecolor{mau}{HTML}{1D4E89}
+\definecolor{mauhai}{HTML}{B34A08}
+\definecolor{xam}{HTML}{6B7280}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{xam}Hóa đại cương. Chương 8: Electron trong nguyên tử}
+\fancyhead[R]{\footnotesize\color{xam}Đáp án và diễn giải}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\newcommand{\phan}[1]{\par\Needspace*{10\baselineskip}\vspace{10pt}{\Large\bfseries\color{mau}#1\par}\vspace{2pt}{\color{mau}\hrule height .8pt}\vspace{6pt}}
+\newcommand{\muc}[2]{\par\Needspace*{8\baselineskip}\vspace{9pt}{\bfseries\color{mau}Mục #1. #2\par}\nopagebreak\vspace{3pt}}
+% ô orbital
+\newcommand{\ovuong}[1]{\begin{tikzpicture}[baseline=1.1ex,x=1cm,y=1cm]\draw[line width=.5pt] (0,0) rectangle (.44,.46);#1\end{tikzpicture}}
+\newcommand{\mlen}[1]{\draw[-{Latex[length=1.5mm,width=1.1mm]},line width=.7pt] (#1,.06)--(#1,.41);}
+\newcommand{\mxuong}[1]{\draw[-{Latex[length=1.5mm,width=1.1mm]},line width=.7pt] (#1,.41)--(#1,.06);}
+\newcommand{\oo}{\ovuong{}}
+\newcommand{\ou}{\ovuong{\mlen{.22}}}
+\newcommand{\oud}{\ovuong{\mlen{.14}\mxuong{.30}}}
+\newcommand{\ouu}{\ovuong{\mlen{.14}\mlen{.30}}}
+\newcommand{\gd}[2]{$2s$~#1\hspace{1em}$2p$~#2}
+
+\newcommand{\hinh}[1]{\par\vspace{3pt}{\centering #1\par}\vspace{2pt}}
+\newcommand{\dapan}[3]{\par\Needspace*{5\baselineskip}\vspace{7pt}{\color{mau}\textbf{Câu #1. #2.}}\ \textit{#3.}\par\nopagebreak}
+\newcommand{\nguon}[1]{{\footnotesize\color{xam}Đối chiếu: #1.\par}}
+\hypersetup{pdftitle={Trắc nghiệm Chương 8. Đáp án}}
+\begin{document}
+\thispagestyle{plain}
+{\Large\bfseries\color{mau}Đáp án và diễn giải\par}
+\vspace{2pt}{\large Chương 8: Electron trong nguyên tử (Electrons in Atoms), mục 8-1 đến 8-11\par}
+\vspace{4pt}{\color{mau}\hrule height 1pt}\vspace{6pt}
+Bảng đáp án nhanh ở ngay dưới đây. Phần diễn giải nêu ý được kiểm tra (in nghiêng), lý do đáp án đúng, và chỗ sai của từng phương án còn lại. Số trang ghi theo sách \textit{General Chemistry: Principles and Modern Applications}, ấn bản 11.
+
+\phan{Bảng đáp án}
+\textbf{Phần 1.}\par\vspace{2pt}{\centering\small\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{*{10}{>{\centering\arraybackslash}p{.098\linewidth}}}\toprule
+1.~\textbf{B} & 2.~\textbf{D} & 3.~\textbf{A} & 4.~\textbf{B} & 5.~\textbf{D} & 6.~\textbf{A} & 7.~\textbf{B} & 8.~\textbf{D} & 9.~\textbf{C} & 10.~\textbf{C}\\
+11.~\textbf{D} & 12.~\textbf{B} & 13.~\textbf{C} & 14.~\textbf{D} & 15.~\textbf{D} & 16.~\textbf{A} & 17.~\textbf{B} & 18.~\textbf{B} & 19.~\textbf{C} & 20.~\textbf{D}\\
+21.~\textbf{B} & 22.~\textbf{A} & 23.~\textbf{C} & 24.~\textbf{B} & 25.~\textbf{B} & 26.~\textbf{D} & 27.~\textbf{D} & 28.~\textbf{D} & 29.~\textbf{A} & 30.~\textbf{A}\\
+31.~\textbf{B} & 32.~\textbf{C} & 33.~\textbf{B} & 34.~\textbf{C} & 35.~\textbf{C} & 36.~\textbf{A} & 37.~\textbf{C} & 38.~\textbf{A} & 39.~\textbf{D} & 40.~\textbf{C}\\
+41.~\textbf{D} & 42.~\textbf{B} & 43.~\textbf{C} & 44.~\textbf{B} & 45.~\textbf{B} & 46.~\textbf{A} & 47.~\textbf{B} & 48.~\textbf{A} & 49.~\textbf{C} & 50.~\textbf{D}\\
+51.~\textbf{A} & 52.~\textbf{A} & 53.~\textbf{A} & 54.~\textbf{C} & 55.~\textbf{A} & 56.~\textbf{C} & 57.~\textbf{D} & 58.~\textbf{D} & 59.~\textbf{A} & 60.~\textbf{C}\\
+\bottomrule\end{tabular}\par}\vspace{6pt}\textbf{Phần 2.} Đ là Đúng, S là Sai, KXĐ là Không xác định.\par\vspace{2pt}{\centering\footnotesize\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{*{10}{>{\centering\arraybackslash}p{.098\linewidth}}}\toprule
+61.~\textbf{Đ} & 62.~\textbf{S} & 63.~\textbf{Đ} & 64.~\textbf{KXĐ} & 65.~\textbf{Đ} & 66.~\textbf{S} & 67.~\textbf{S} & 68.~\textbf{KXĐ} & 69.~\textbf{Đ} & 70.~\textbf{S}\\
+71.~\textbf{Đ} & 72.~\textbf{Đ} & 73.~\textbf{S} & 74.~\textbf{KXĐ} & 75.~\textbf{S} & 76.~\textbf{Đ} & 77.~\textbf{Đ} & 78.~\textbf{KXĐ} & 79.~\textbf{KXĐ} & 80.~\textbf{Đ}\\
+81.~\textbf{S} & 82.~\textbf{S} & 83.~\textbf{KXĐ} & 84.~\textbf{Đ} & 85.~\textbf{KXĐ} & 86.~\textbf{S} & 87.~\textbf{Đ} & 88.~\textbf{Đ} & 89.~\textbf{S} & 90.~\textbf{KXĐ}\\
+91.~\textbf{S} & 92.~\textbf{KXĐ} & 93.~\textbf{Đ} & 94.~\textbf{Đ} & 95.~\textbf{S} & 96.~\textbf{KXĐ} & 97.~\textbf{KXĐ} & 98.~\textbf{Đ} & 99.~\textbf{KXĐ} & 100.~\textbf{KXĐ}\\
+\bottomrule\end{tabular}\par}
+\vspace{8pt}\textbf{Tự chấm theo mục.} Mục nào đúng dưới 70\% thì nên đọc lại mục đó trước khi sang mục sau, vì các mục nối tiếp nhau.\par\vspace{2pt}
+{\centering\small\renewcommand{\arraystretch}{1.12}\begin{tabular}{llccc}\toprule \textbf{Mục} & \textbf{Nội dung} & \textbf{Phần 1} & \textbf{Phần 2} & \textbf{Số câu}\\\midrule
+8-1 & Bức xạ điện từ & 1 đến 4 & 61 đến 63 & 7\\
+8-2 & Mở đầu về thuyết lượng tử & 5 đến 9 & 64 đến 66 & 8\\
+8-3 & Mức năng lượng, phổ và năng lượng ion hóa của hydrogen & 10 đến 15 & 67 đến 70 & 10\\
+8-4 & Hai ý tưởng dẫn đến cơ học lượng tử & 16 đến 20 & 71 đến 74 & 9\\
+8-5 & Cơ học sóng & 21 đến 27 & 75 đến 79 & 12\\
+8-6 & Thuyết lượng tử về nguyên tử hydrogen & 28 đến 34 & 80 đến 83 & 11\\
+8-7 & Diễn giải và biểu diễn orbital của hydrogen & 35 đến 41 & 84 đến 87 & 11\\
+8-8 & Spin của electron & 42 đến 45 & 88 đến 90 & 7\\
+8-9 & Nguyên tử nhiều electron & 46 đến 50 & 91 đến 93 & 8\\
+8-10 & Cấu hình electron & 51 đến 56 & 94 đến 97 & 10\\
+8-11 & Cấu hình electron và bảng tuần hoàn & 57 đến 60 & 98 đến 100 & 7\\
+\bottomrule\end{tabular}\par}\newpage\phan{Phần 1. Diễn giải câu 1 đến 60}
+\muc{8-1}{Bức xạ điện từ}
+\dapan{1}{B}{Điều kiện phát sinh bức xạ điện từ}
+Bức xạ điện từ sinh ra khi hạt mang điện \textbf{có gia tốc}, tức là khi vận tốc của nó thay đổi về độ lớn hoặc về hướng. Dao động là chuyển động có vận tốc đổi liên tục, nên electron trong ăng-ten phát sóng. Chính điều kiện này làm sụp đổ hình ảnh electron quay quanh hạt nhân như hành tinh: quay tròn cũng là có gia tốc.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: electron đứng yên chỉ tạo ra điện trường tĩnh, không có sóng lan đi.
+\item[\textbf{C}] sai: từ trường đều không tác dụng lực lên điện tích đứng yên, nên electron không được gia tốc.
+\item[\textbf{D}] sai: vận tốc không đổi nghĩa là gia tốc bằng 0. Nhiều người nhầm “chuyển động” với “có gia tốc”.
+\end{itemize}\nguon{mục 8-1, tr. 303}
+\dapan{2}{D}{Quan hệ giữa tốc độ, bước sóng và tần số}
+Trong chân không, mọi sóng điện từ có cùng tốc độ $c$. Trên cùng một đoạn, sóng I có 2 chu kỳ còn sóng II có 4 chu kỳ, nên $\lambda_{\mathrm{I}}=2\lambda_{\mathrm{II}}$. Từ $c=\lambda\nu$, tích $\lambda\nu$ không đổi, do đó $\nu_{\mathrm{II}}=2\nu_{\mathrm{I}}$.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: biên độ cho biết sóng mạnh hay yếu, không ảnh hưởng đến tốc độ.
+\item[\textbf{B}] sai: đảo ngược quan hệ. Bước sóng dài đi với tần số thấp.
+\item[\textbf{C}] sai: tốc độ trong chân không không phụ thuộc bước sóng.
+\end{itemize}\nguon{mục 8-1, phương trình (8.1), tr. 303}
+\dapan{3}{A}{Điều kiện giao thoa triệt tiêu}
+Triệt tiêu hoàn toàn (destructive interference) xảy ra khi đỉnh sóng này gặp đáy sóng kia, tức là hai sóng lệch nhau nửa bước sóng. Lệch thêm một số nguyên lần $\lambda$ không làm thay đổi gì, nên các hiệu quãng đường $\tfrac12\lambda,\ \tfrac32\lambda,\ \tfrac52\lambda,\dots$ đều cho kết quả này.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{B}] sai: lệch trọn hai bước sóng cũng là cùng pha, nên hai sóng cộng vào nhau.
+\item[\textbf{C}] sai: lệch một phần tư bước sóng chỉ làm yếu đi một phần, chưa triệt tiêu hoàn toàn.
+\item[\textbf{D}] sai: lệch trọn một bước sóng thì đỉnh gặp đỉnh, hai sóng cộng vào nhau.
+\end{itemize}\nguon{mục 8-1, hình 8-5, tr. 305}
+\dapan{4}{B}{Nguyên nhân tán sắc}
+Ánh sáng bị khúc xạ (refraction) khi tốc độ của nó thay đổi lúc sang môi trường mới. Trong thủy tinh, tốc độ phụ thuộc nhẹ vào bước sóng, nên mỗi màu bị bẻ một góc khác nhau. Ánh sáng tím lệch nhiều nhất, ánh sáng đỏ lệch ít nhất.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: trong chân không, mọi bước sóng đi với cùng tốc độ $c$.
+\item[\textbf{C}] sai: tần số giữ nguyên khi ánh sáng đổi môi trường. Lăng kính tách màu có sẵn, không tạo ra màu mới.
+\item[\textbf{D}] sai: thủy tinh trong suốt không cần hấp thụ rồi phát lại từng màu để tạo ra phổ này.
+\end{itemize}\nguon{mục 8-1, hình 8-6 và 8-7, tr. 306}
+\muc{8-2}{Mở đầu về thuyết lượng tử}
+\dapan{5}{D}{Nội dung giả thiết Planck}
+Planck giới hạn năng lượng dao động tử ở các giá trị $\varepsilon=nh\nu$. Ở tần số cao, ngay cả gói nhỏ nhất $h\nu$ cũng rất lớn so với năng lượng nhiệt $k_{\mathrm B}T$. Theo phân bố Boltzmann, xác suất để dao động tử có được gói đó tỉ lệ với $e^{-nh\nu/k_{\mathrm B}T}$ nên rất nhỏ. Vì vậy cường độ phải giảm về 0 ở bước sóng ngắn.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: đây là ý tưởng về photon, xuất hiện sau và phục vụ hiện tượng khác. Planck lượng tử hóa vật phát sáng.
+\item[\textbf{B}] sai: đây là quan niệm cổ điển về dao động tử, và chính nó dẫn đến dự đoán sai.
+\item[\textbf{C}] sai: Planck không dùng cơ chế này. Vật đen hấp thụ và phát xạ ở mọi tần số.
+\end{itemize}\nguon{mục 8-2, tr. 307 và 308}
+\dapan{6}{A}{Vai trò của cường độ trong hiệu ứng quang điện}
+Trong mô hình photon, cường độ ở một tần số cho trước là \textbf{số photon} đến trong một đơn vị thời gian. Mỗi electron bật ra nhờ một photon, nên gấp đôi số photon thì gấp đôi số electron, và dòng quang điện cũng gấp đôi.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{B}] sai: động năng bằng $h\nu-\Phi$, chỉ phụ thuộc tần số và kim loại.
+\item[\textbf{C}] sai: điện thế hãm đo động năng lớn nhất, nên cũng không phụ thuộc cường độ.
+\item[\textbf{D}] sai: năng lượng một photon là $h\nu$. Tần số không đổi thì năng lượng này không đổi.
+\end{itemize}\nguon{mục 8-2, hình 8-9, tr. 308 đến 310}
+\dapan{7}{B}{Ý nghĩa độ dốc của đường $V_s$ theo $\nu$}
+Từ $eV_s=h\nu-\Phi$ ta có $V_s=\dfrac he\,\nu-\dfrac{\Phi}{e}$. Đây là đường thẳng theo $\nu$ có độ dốc $h/e$. Độ dốc chỉ chứa hằng số tự nhiên nên giống nhau với mọi kim loại. Bản chất của kim loại nằm ở số hạng $-\Phi/e$, làm đường thẳng dời sang trái hoặc sang phải. Đo độ dốc này là một cách xác định $h$, độc lập với bức xạ vật đen.\par
+\hinh{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[-{Latex[length=1.8mm]}] (0,0)--(5.6,0) node[right]{$\nu$};
+\draw[-{Latex[length=1.8mm]}] (0,-1.75)--(0,2.6) node[left]{$V_s$};
+\draw[line width=1pt,mau] (1.5,0)--(4,2.5);
+\draw[line width=.8pt,mau,densely dotted] (0,-1.5)--(1.5,0);
+\fill[mau] (1.5,0) circle(1.6pt) (0,-1.5) circle(1.6pt);
+\node[below right] at (1.5,0){$\nu_0=\Phi/h$};
+\node[left] at (0,-1.5){$-\Phi/e$};
+\draw[xam] (2.4,.9)--(3.6,.9)--(3.6,2.1);
+\node[right] at (3.65,1.5){độ dốc $h/e$};
+\end{tikzpicture}}
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: $\Phi/e$ là độ lớn của tung độ gốc, không phải độ dốc. Hai giao điểm khác nhau trên trục hoành cho thấy hai công thoát khác nhau.
+\item[\textbf{C}] sai: $h\nu_0$ chính là công thoát, có đơn vị năng lượng, không phải đơn vị của độ dốc.
+\item[\textbf{D}] sai: $\nu_0$ phụ thuộc kim loại, nên nếu nó nằm trong độ dốc thì hai đường không song song.
+\end{itemize}\nguon{mục 8-2, hình 8-9(c), tr. 309 đến 311}
+\dapan{8}{D}{Suy ra động lượng photon}
+Photon có khối lượng nghỉ bằng 0, nên biểu thức rút gọn còn $E=pc$. Thay $E=h\nu$ được $p=\dfrac{h\nu}{c}$. Vì $\nu/c=1/\lambda$ nên $p=h/\lambda$. Ý đáng nhớ là một đối tượng không có khối lượng vẫn mang động lượng. De Broglie sau đó mở rộng chính hệ thức này cho hạt vật chất.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: $h/c$ không có đơn vị khối lượng, và photon không có khối lượng nghỉ.
+\item[\textbf{B}] sai: động năng $\tfrac12mu^2$ chỉ đúng cho hạt có khối lượng chuyển động chậm so với $c$.
+\item[\textbf{C}] sai: $p=0$ nghĩa là hạt đứng yên, trong khi photon luôn chuyển động với tốc độ $c$. Gán $m_0=p/c$ sau khi đã cho $p=0$ là tự mâu thuẫn.
+\end{itemize}\nguon{mục 8-2, mục Are You Wondering 8-2, tr. 310}
+\dapan{9}{C}{Điều kiện lượng tử hóa của Bohr}
+Bohr đặt điều kiện $m_eur=n\,\dfrac{h}{2\pi}$ với $n=1,2,3,\dots$ mà không giải thích được vì sao. Kết hợp nó với lực Coulomb của vật lý cổ điển thì bán kính và năng lượng mới trở thành các giá trị rời rạc. Như vậy lượng tử hóa bán kính và năng lượng là \emph{hệ quả}, còn lượng tử hóa mômen động lượng là \emph{giả thiết}.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: năng lượng tỉ lệ với $-1/n^2$ và cũng là kết quả suy ra.
+\item[\textbf{B}] sai: $p=h/\lambda$ là hệ thức de Broglie, ra đời sau mô hình Bohr và không chứa $n$.
+\item[\textbf{D}] sai: bán kính tỉ lệ với $n^2$ và là kết quả suy ra, không phải điều được áp đặt.
+\end{itemize}\nguon{mục 8-2, tr. 315}
+\muc{8-3}{Mức năng lượng, phổ và năng lượng ion hóa của hydrogen}
+\dapan{10}{C}{Nhận dạng dãy phổ và loại chuyển mức}
+Hai điều kiện phải cùng thỏa mãn. Phát xạ nghĩa là electron đi xuống. Dãy Balmer nghĩa là mức \emph{cuối} là $n=2$. Chỉ R, từ $n=4$ xuống $n=2$, thỏa mãn cả hai.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: P đi xuống nhưng kết thúc ở $n=1$, nên thuộc dãy Lyman.
+\item[\textbf{B}] sai: Q nối đúng hai mức $n=2$ và $n=4$ nhưng đi lên, nên là hấp thụ.
+\item[\textbf{D}] sai: S đi xuống nhưng kết thúc ở $n=3$, nên thuộc dãy có mức cuối $n=3$ trong vùng hồng ngoại.
+\end{itemize}\nguon{mục 8-3, hình 8-13, tr. 317}
+\dapan{11}{D}{Ý nghĩa dấu âm của năng lượng}
+Dấu của năng lượng phụ thuộc cách chọn mốc. Mốc $E=0$ được đặt ở trạng thái electron đã tách khỏi hạt nhân và đứng yên, ứng với $n=\infty$. Muốn đưa electron bị giữ lên mốc đó phải \emph{cấp} năng lượng, nên electron bị giữ có năng lượng nhỏ hơn 0.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: trên một mức xác định, năng lượng không đổi theo thời gian.
+\item[\textbf{B}] sai: dấu của điện tích và dấu của năng lượng là hai chuyện riêng. Một hạt dương bị giữ cũng có năng lượng âm.
+\item[\textbf{C}] sai: động năng luôn không âm. Phần âm của tổng năng lượng đến từ thế năng hút.
+\end{itemize}\nguon{mục 8-2, tr. 315}
+\dapan{12}{B}{Cơ sở của hệ số $Z^2$}
+Thế năng hút tỉ lệ với tích điện tích chia cho khoảng cách, tức $-Ze^2/r$. Khi $Z$ tăng, tử số tăng theo $Z$. Khoảng cách đặc trưng lại co theo $1/Z$. Hai ảnh hưởng nhân với nhau cho $Z\times Z=Z^2$.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: khối lượng hạt nhân gần như không ảnh hưởng đến năng lượng electron. Nó chỉ gây hiệu chỉnh rất nhỏ qua khối lượng rút gọn.
+\item[\textbf{C}] sai: ion giống hydrogen luôn có đúng \emph{một} electron, nên không có cặp electron nào.
+\item[\textbf{D}] sai: lực hút là lực Coulomb giữa các điện tích, không phụ thuộc diện tích hạt nhân.
+\end{itemize}\nguon{mục 8-3, phương trình (8.9), tr. 320}
+\dapan{13}{C}{Giới hạn của một dãy phổ}
+Năng lượng photon là $R_{\mathrm H}\left(\dfrac1{n_f^2}-\dfrac1{n_i^2}\right)$. Khi $n_i\to\infty$, số hạng $1/n_i^2$ tiến về 0, nên năng lượng tăng dần đến giá trị trần $R_{\mathrm H}/n_f^2$. Năng lượng lớn nhất ứng với bước sóng ngắn nhất. Vì $1/n_i^2$ thay đổi ngày càng ít, các vạch ngày càng sít nhau. Giới hạn này ứng với ranh giới ion hóa.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: giới hạn có năng lượng photon lớn nhất, nên nằm ở phía bước sóng ngắn.
+\item[\textbf{B}] sai: các vạch chỉ cách đều nếu các mức năng lượng cách đều, trái với quy luật $1/n^2$.
+\item[\textbf{D}] sai: hiệu giữa hai số hạng $1/n_i^2$ liên tiếp giảm dần, nên các vạch sít lại.
+\end{itemize}\nguon{mục 8-3, phương trình (8.6), tr. 317}
+\dapan{14}{D}{Điều kiện để xuất hiện một dãy hấp thụ}
+Dãy Balmer hấp thụ bắt đầu từ $n=2$. Trong khí lạnh, gần như mọi nguyên tử ở trạng thái cơ bản (ground state), nên không có electron nào ở mức xuất phát cần thiết. Mẫu lạnh chỉ cho các vạch bắt đầu từ $n=1$. Ở khí đủ nóng, như khí quyển một số ngôi sao, có nguyên tử ở $n=2$ và vạch hấp thụ Balmer xuất hiện.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: photon Balmer có năng lượng nhỏ hơn nhiều so với năng lượng ion hóa từ trạng thái cơ bản.
+\item[\textbf{B}] sai: một cặp mức cho cả phát xạ lẫn hấp thụ với cùng tần số. Quy tắc chọn lọc không phân biệt chiều.
+\item[\textbf{C}] sai: photon Balmer đi qua khí lạnh gần như nguyên vẹn, vì không khớp với hiệu mức nào tính từ $n=1$.
+\end{itemize}\nguon{mục 8-3, hình 8-14, tr. 319}
+\dapan{15}{D}{Bảo toàn năng lượng khi ion hóa}
+Bảo toàn năng lượng: năng lượng photon cộng với năng lượng ban đầu của electron bằng động năng của electron tự do, $h\nu+E_n=E_k$. Thay $E_n=-Z^2R_{\mathrm H}/n^2$ được $E_k=h\nu-\dfrac{Z^2R_{\mathrm H}}{n^2}$. Phương trình này có cùng cấu trúc với phương trình quang điện: năng lượng photon trừ đi phần dùng để giải phóng electron.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: biểu thức này chỉ đúng khi electron xuất phát từ $n=1$. Đề cho mức $n$ bất kỳ.
+\item[\textbf{B}] sai: cộng hai số hạng nghĩa là electron thoát ra mang nhiều năng lượng hơn photon cấp vào.
+\item[\textbf{C}] sai: electron ở mức $n$ càng cao thì càng dễ tách, nên $n^2$ phải nằm ở mẫu số.
+\end{itemize}\nguon{mục 8-3, ví dụ 8-5, tr. 319 và 320}
+\muc{8-4}{Hai ý tưởng dẫn đến cơ học lượng tử}
+\dapan{16}{A}{Bước sóng de Broglie và động lượng}
+Vì $\lambda=h/p$, cùng $\lambda$ thì cùng $p$. Từ $p=mu$, hạt nhẹ hơn phải chuyển động nhanh hơn. Electron nhẹ hơn proton khoảng \num{1836} lần, nên nhanh hơn bấy nhiêu lần.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{B}] sai: cùng $p$ thì $E_k=p^2/2m$ khác nhau, vì hai khối lượng khác nhau.
+\item[\textbf{C}] sai: nếu tốc độ bằng nhau thì động lượng khác nhau, và bước sóng cũng khác nhau.
+\item[\textbf{D}] sai: $E_k=p^2/2m$ lớn hơn ở hạt \emph{nhẹ} hơn, tức là electron.
+\end{itemize}\nguon{mục 8-4, phương trình (8.10), tr. 321 và 324}
+\dapan{17}{B}{Điều kiện quan sát nhiễu xạ}
+Nhiễu xạ rõ khi bước sóng xấp xỉ khoảng cách giữa các vật gây tán xạ. Các nguyên tử nhôm cách nhau khoảng \num{200} pm, nên bước sóng electron phải ở cỡ đó. Quy tắc này chung cho mọi loại sóng. G.~P. Thomson thu được cùng một kiểu hình từ electron và từ tia X \emph{có cùng bước sóng}.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: đại lượng so sánh là bước sóng. Electron không có một kích thước đo được cỡ \num{200} pm.
+\item[\textbf{C}] sai: năng lượng ion hóa quyết định việc tách electron khỏi nguyên tử, không quyết định hình nhiễu xạ.
+\item[\textbf{D}] sai: tia X truyền với tốc độ gần bằng $c$. Electron chậm hơn nhiều vẫn nhiễu xạ được.
+\end{itemize}\nguon{mục 8-4, hình 8-15, tr. 321 và 322}
+\dapan{18}{B}{Tỉ lệ giữa bước sóng và động năng}
+Từ $E_k=\dfrac{p^2}{2m}$ có $p=\sqrt{2mE_k}$, nên $\lambda=\dfrac{h}{\sqrt{2mE_k}}\propto\dfrac1{\sqrt{E_k}}$. Động năng tăng 4 lần thì $\lambda$ chia cho $\sqrt4=2$. Kính hiển vi điện tử dùng quan hệ này: tăng tốc electron để rút ngắn bước sóng và nhìn được chi tiết nhỏ hơn.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: kết quả này đúng nếu $\lambda\propto1/E_k$, là quan hệ của \emph{photon} ($E=hc/\lambda$).
+\item[\textbf{C}] sai: kết quả này lấy bình phương thay vì lấy căn.
+\item[\textbf{D}] sai: động năng lớn hơn thì động lượng lớn hơn, nên bước sóng phải ngắn lại.
+\end{itemize}\nguon{mục 8-4, phương trình (8.10), và mục 8-5, phương trình (8.14)}
+\dapan{19}{C}{Gói sóng và độ bất định động lượng}
+Gói I định xứ trong vùng hẹp hơn, tức là $\Delta x$ nhỏ. Muốn các sóng triệt tiêu nhau ở mọi nơi trừ một vùng hẹp, phải cộng \emph{nhiều} bước sóng khác nhau. Mỗi bước sóng ứng với một giá trị $p=h/\lambda$, nên dải bước sóng rộng cho $\Delta p$ lớn.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: gói II trải dài, nên chỉ cần dải bước sóng hẹp.
+\item[\textbf{B}] sai: dải bước sóng hẹp tạo ra gói sóng trải dài, trái với hình I.
+\item[\textbf{D}] sai: vế đầu đúng, nhưng dải bước sóng hẹp cho $\Delta p$ \emph{nhỏ}.
+\end{itemize}\nguon{mục 8-4, hình 8-16, tr. 323}
+\dapan{20}{D}{Nội dung nguyên lý bất định}
+Dấu $\ge$ đặt ra mức sàn cho \emph{tích} hai độ bất định. Riêng từng đại lượng vẫn có thể nhỏ tùy ý, với điều kiện đại lượng kia đủ lớn. Hệ thức này cũng không nói đến chất lượng dụng cụ: mức sàn $h/4\pi$ đến từ bản chất sóng của hạt.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: hệ thức chỉ ràng buộc tích, không ấn định giá trị cho từng đại lượng.
+\item[\textbf{B}] sai: dấu $\ge$ chỉ mức sàn, không phải mức trần. Tích có thể lớn tùy ý.
+\item[\textbf{C}] sai: đây là chỗ hay nhầm nhất. $\Delta x$ có thể tiến gần 0 nếu $\Delta p$ tăng tương ứng.
+\end{itemize}\nguon{mục 8-4, phương trình (8.11), tr. 323}
+\muc{8-5}{Cơ học sóng}
+\dapan{21}{B}{Điều kiện biên chọn dạng nghiệm}
+Hạt không thể ở ngoài hộp, nên $\psi$ phải bằng 0 tại hai thành để hàm sóng liên tục. Tại $x=0$, $A\cos0=A\ne0$, vi phạm điều kiện này. Hàm sin bằng 0 tại $x=0$ nên được giữ lại. Đây là vai trò của \textbf{điều kiện biên} (boundary condition): phương trình cho nhiều nghiệm, biên chọn ra nghiệm phù hợp với hệ vật lý.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: hàm cos thỏa mãn phương trình sóng, vì đạo hàm hai lần cho lại chính nó nhân với một hằng số âm.
+\item[\textbf{C}] sai: hàm sóng có nút vẫn chuẩn hóa được. Các hàm sin với $n\ge2$ cũng có nút.
+\item[\textbf{D}] sai: $\psi$ được phép âm. Chỉ $\psi^2$ mang ý nghĩa xác suất, và $\psi^2$ không bao giờ âm.
+\end{itemize}\nguon{mục 8-5, mục Are You Wondering 8-3, tr. 326 và 327}
+\dapan{22}{A}{Chuỗi suy luận dẫn đến các mức năng lượng}
+Sóng đứng có hai đầu cố định phải chứa số nguyên lần \emph{nửa} bước sóng, nên $L=n\lambda/2$. Hệ thức de Broglie chuyển bước sóng thành động lượng. Trong hộp không có lực, nên năng lượng chỉ là động năng. Kết quả là $E_n=\dfrac{h^2}{2m\lambda^2}=\dfrac{n^2h^2}{8mL^2}$. Lượng tử hóa xuất hiện ở bước đầu tiên, từ điều kiện biên.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{B}] sai: $\nu=c/\lambda$ và $E=h\nu$ dùng như vậy là công thức của photon, không phải của hạt có khối lượng.
+\item[\textbf{C}] sai: $\lambda=L/n$ đòi hỏi trọn bước sóng trong hộp, bỏ sót các trạng thái có nửa bước sóng như $n=1$.
+\item[\textbf{D}] sai: hệ thức bất định chỉ cho ước lượng cỡ lớn của $p$, không cho giá trị chính xác của từng mức.
+\end{itemize}\nguon{mục 8-5, phương trình (8.12) và (8.14), tr. 327 và 328}
+\dapan{23}{C}{Ý nghĩa của chuẩn hóa}
+Hạt chắc chắn ở đâu đó trong hộp, nên $\displaystyle\int_0^L\psi^2\,\mathrm dx=1$. Với $\psi=A\sin(n\pi x/L)$, tích phân cho $A^2\cdot\dfrac L2=1$, suy ra $A=\sqrt{2/L}$. Thao tác này gọi là \textbf{chuẩn hóa} (normalization). Nó gắn hàm toán học với ý nghĩa xác suất của Born.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: điều kiện này quyết định dạng $\sin(n\pi x/L)$. Nhân với hệ số bất kỳ thì hàm vẫn bằng 0 tại thành, nên nó không xác định được $A$.
+\item[\textbf{B}] sai: giá trị lớn nhất là $\sqrt{2/L}$, thay đổi theo chiều dài hộp.
+\item[\textbf{D}] sai: điều này sai ngay với $n=1$, khi hàm sóng dương trong toàn hộp.
+\end{itemize}\nguon{mục 8-5, mục Are You Wondering 8-4, tr. 329}
+\dapan{24}{B}{Phân biệt $\psi$ và $\psi^2$}
+Mật độ xác suất (probability density) là $\psi^2$. Bình phương làm mất dấu, nên hai điểm có cùng $|\psi|$ thì có cùng mật độ xác suất. Dấu của $\psi$ chỉ cho biết pha của sóng.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: kết luận “giữa hộp dễ gặp nhất” chỉ đúng riêng cho mức $n=1$.
+\item[\textbf{C}] sai: so sánh này dùng $\psi$ thay vì $\psi^2$.
+\item[\textbf{D}] sai: giá trị âm thuộc về $\psi$. $\psi^2$ tại M là số dương và đạt cực đại. Mật độ bằng 0 chỉ xảy ra tại nút.
+\end{itemize}\nguon{mục 8-5, hình 8-19 và 8-20, tr. 326 và 328}
+\dapan{25}{B}{Vị trí cực đại của $\psi_n^2$}
+Mật độ xác suất tỉ lệ với $\sin^2(n\pi x/L)$. Tại $x=L/4$, biểu thức thành $\sin^2(n\pi/4)$. Nó đạt giá trị lớn nhất bằng 1 khi $n\pi/4=\pi/2$, tức $n=2$. Có thể thấy điều này không cần tính: $\psi_2$ có hai bụng sóng, mỗi bụng nằm giữa một nửa hộp.\par
+\hinh{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \nn/\xo in {1/0,2/3.7,3/7.4,4/11.1}{
+ \begin{scope}[xshift=\xo cm]
+ \fill[mau!16] plot[domain=0:3,samples=101] (\x,{1.1*sin(\nn*60*\x)^2})--(3,0)--cycle;
+ \draw[line width=.9pt,mau] plot[domain=0:3,samples=101] (\x,{1.1*sin(\nn*60*\x)^2});
+ \draw (0,1.35)--(0,0)--(3,0)--(3,1.35);
+ \draw[densely dashed,mauhai] (.75,0)--(.75,1.35);
+ \fill[mauhai] (.75,{1.1*sin(\nn*45)^2}) circle(1.7pt);
+ \node[below] at (.75,0){\footnotesize$L/4$}; \node[below] at (2.1,0){\footnotesize$\psi_{\nn}^2$};
+ \end{scope}}
+\end{tikzpicture}}
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: $\sin^2(\pi/4)=\tfrac12$. Cực đại của $n=1$ nằm ở giữa hộp.
+\item[\textbf{C}] sai: $\sin^2(3\pi/4)=\tfrac12$. Các cực đại của $n=3$ nằm ở $L/6$, $L/2$ và $5L/6$.
+\item[\textbf{D}] sai: $\sin^2\pi=0$. Điểm $L/4$ là một nút của $n=4$.
+\end{itemize}\nguon{mục 8-5, hình 8-20, tr. 328 và 331}
+\dapan{26}{D}{Ý nghĩa của việc loại $n=0$}
+Thay $n=0$ vào $\sin(n\pi x/L)$ được $\psi=0$ khắp nơi. Khi đó $\psi^2=0$ khắp nơi, tổng xác suất bằng 0 và hàm không thể chuẩn hóa. Hệ quả vật lý là mức thấp nhất $n=1$ có năng lượng lớn hơn 0, gọi là \textbf{năng lượng điểm không} (zero-point energy). Điều này phù hợp với nguyên lý bất định: hạt bị giam không thể đứng yên.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: từ $\lambda=2L/n$, khi $n\to0$ thì bước sóng tiến đến vô hạn, không phải bằng 0.
+\item[\textbf{B}] sai: hàm bằng 0 khắp nơi vẫn thỏa mãn điều kiện biên. Lý do loại nó nằm ở ý nghĩa xác suất.
+\item[\textbf{C}] sai: thay $n=0$ cho năng lượng bằng 0, không âm.
+\end{itemize}\nguon{mục 8-5, phương trình (8.13), tr. 326 và 328}
+\dapan{27}{D}{Ứng dụng mô hình hộp vào phân tử có màu}
+Hiệu hai mức là $E_2-E_1=\dfrac{3h^2}{8mL^2}$, tỉ lệ với $1/L^2$. Hộp rộng hơn thì các mức sít lại, photon cần ít năng lượng hơn, và $\lambda=hc/\Delta E$ tăng. Đây là lý do định tính khiến các chất màu có mạch liên hợp dài hấp thụ về phía ánh sáng đỏ. Mô hình bỏ qua lực đẩy electron và thế năng của các hạt nhân, nên chỉ dùng để thấy xu hướng.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: vế đầu đúng, nhưng năng lượng photon giảm thì bước sóng phải tăng.
+\item[\textbf{B}] sai: $L$ nằm ở mẫu số, nên hộp dài làm năng lượng giảm.
+\item[\textbf{C}] sai: động năng tỉ lệ với $p^2$, tức $1/\lambda^2$, nên số mũ là 2. Bước sóng photon cũng không thể giữ nguyên khi năng lượng đổi.
+\end{itemize}\nguon{mục 8-5, ví dụ 8-9, tr. 330}
+\muc{8-6}{Thuyết lượng tử về nguyên tử hydrogen}
+\dapan{28}{D}{Phân biệt orbital và quỹ đạo Bohr}
+Orbital là nghiệm $\psi(r,\theta,\varphi)$ của phương trình Schrödinger, tức một \emph{hàm toán học}. Bình phương của nó cho mật độ xác suất. Quỹ đạo Bohr giả định electron có vị trí và vận tốc xác định cùng lúc, điều mà nguyên lý bất định không cho phép. Nói “electron ở trong orbital 1s” là cách nói tắt của “electron được mô tả bởi hàm sóng 1s”.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: orbital không phải một vật chứa. Hình vẽ mặt cầu chỉ là mặt bao chứa một tỉ lệ xác suất chọn trước.
+\item[\textbf{B}] sai: orbital mô tả trạng thái của một electron. Hai electron ngược spin có thể cùng được mô tả bởi một orbital, nhưng đó không phải đường đi.
+\item[\textbf{C}] sai: electron trong orbital không có đường đi, dù phẳng hay ba chiều.
+\end{itemize}\nguon{mục 8-6, tr. 333}
+\dapan{29}{A}{Quan hệ ràng buộc giữa ba số lượng tử}
+Kiểm tra theo thứ tự $n$, $\ell$, $m_\ell$. Với $n=4$, $\ell$ nhận $0,1,2,3$, nên $\ell=3$ hợp lệ. Với $\ell=3$, $m_\ell$ chạy từ $-3$ đến $+3$, nên $m_\ell=-3$ hợp lệ. Đây là một orbital 4f.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{B}] sai: $\ell$ lớn nhất bằng $n-1=2$, nên không có phân lớp 3f.
+\item[\textbf{C}] sai: với $\ell=1$, $m_\ell$ chỉ nhận $-1,0,+1$.
+\item[\textbf{D}] sai: $\ell$ không nhận giá trị âm. Chỉ $m_\ell$ mới có thể âm.
+\end{itemize}\nguon{mục 8-6, phương trình (8.17) đến (8.19), tr. 334}
+\dapan{30}{A}{Nguồn gốc của số lượng số lượng tử}
+Mỗi chiều không gian bị giới hạn đem lại một điều kiện, và mỗi điều kiện sinh ra một số nguyên. Hạt trong hộp ba chiều cũng cần ba số $n_x,n_y,n_z$. Với hydrogen, ba tọa độ là $r,\theta,\varphi$, nên cũng có ba số lượng tử $n,\ell,m_\ell$.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{B}] sai: hydrogen thường không có neutron mà orbital của nó vẫn cần ba số lượng tử.
+\item[\textbf{C}] sai: số số hạng trong phương trình không liên quan. Hộp một chiều cũng có động năng và năng lượng tổng mà chỉ cần một số.
+\item[\textbf{D}] sai: các tính chất này như nhau ở mọi electron, nên không phân biệt được orbital này với orbital khác.
+\end{itemize}\nguon{mục 8-5, tr. 328, và mục 8-6, tr. 333}
+\dapan{31}{B}{Quy tắc chọn lọc}
+Photon mang một đơn vị mômen động lượng. Vì mômen động lượng toàn phần được bảo toàn, $\ell$ của electron phải thay đổi đúng một đơn vị: $\Delta\ell=\pm1$. Phát photon còn đòi hỏi năng lượng nguyên tử giảm. $3d\to2p$ có $\Delta\ell=-1$ và $n$ giảm, thỏa mãn cả hai.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: $\Delta\ell=0$, trái với quy tắc chọn lọc (selection rule).
+\item[\textbf{C}] sai: $\Delta\ell=-1$ được phép, nhưng năng lượng tăng, nên đây là hấp thụ.
+\item[\textbf{D}] sai: $\Delta\ell=-2$, một photon không mang đi được hai đơn vị.
+\end{itemize}\nguon{mục 8-6, mục Are You Wondering 8-6, tr. 336 và 337}
+\dapan{32}{C}{Ý nghĩa của năng lượng như một trị riêng}
+$E$ là \textbf{trị riêng} (eigenvalue) của phương trình. Với đa số giá trị $E$, nghiệm $\psi$ tăng vô hạn khi ra xa hạt nhân, nên không chuẩn hóa được và bị loại. Chỉ một dãy giá trị rời rạc cho $\psi$ tắt dần về 0. Lượng tử hóa vì vậy là kết quả của việc giải phương trình với điều kiện biên.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: $E$ là hằng số trên toàn không gian. Động năng và thế năng thay đổi theo vị trí, còn tổng của chúng thì không.
+\item[\textbf{B}] sai: nếu mọi $E$ âm đều được phép, phổ phát xạ của hydrogen sẽ liên tục.
+\item[\textbf{D}] sai: đây là cách làm của Bohr: đặt điều kiện trước. Trong cơ học lượng tử, $E$ được tìm ra cùng lúc với $\psi$.
+\end{itemize}\nguon{mục 8-6, tr. 331 và 332}
+\dapan{33}{B}{Suy biến trong hệ một electron}
+$\mathrm{He^+}$ chỉ có một electron, nên không có electron nào khác để chắn hạt nhân. Năng lượng là $-Z^2R_{\mathrm H}/n^2$, chỉ phụ thuộc $n$. Các phân lớp cùng $n$ có cùng năng lượng và được gọi là \textbf{suy biến} (degenerate).\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: không hệ nguyên tử nào ở đây có thứ tự đảo ngược như vậy.
+\item[\textbf{C}] sai: thứ tự này đúng cho nguyên tử \emph{nhiều} electron. Bẫy nằm ở chỗ thấy $Z=2$ rồi coi như nguyên tử He.
+\item[\textbf{D}] sai: năng lượng không phụ thuộc $\ell$, nên $3d$ cũng không tách ra.
+\end{itemize}\nguon{mục 8-6, hình 8-22, tr. 336}
+\dapan{34}{C}{Đếm orbital trong một lớp}
+Mỗi phân lớp $\ell$ có $2\ell+1$ orbital, vì $m_\ell$ chạy từ $-\ell$ đến $+\ell$. Trong lớp $n$, $\ell$ chạy từ 0 đến $n-1$. Cộng lại được $1+3+5+\dots+(2n-1)=n^2$. Tổng của $n$ số lẻ đầu tiên luôn là một số chính phương.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: thừa số 2 đếm số \emph{electron} tối đa, không phải số orbital.
+\item[\textbf{B}] sai: bắt đầu từ $\ell=1$ là bỏ sót orbital s.
+\item[\textbf{D}] sai: chạy đến $\ell=n$ là thừa một phân lớp, ví dụ sẽ có 1p.
+\end{itemize}\nguon{mục 8-6, tr. 334 và 335}
+\muc{8-7}{Diễn giải và biểu diễn orbital của hydrogen}
+\dapan{35}{C}{Cơ sở toán học của dạng cầu}
+Với $\ell=0$, $Y=\sqrt{1/4\pi}$, không chứa $\theta$ và $\varphi$. Ở cùng một khoảng cách $r$, giá trị $\psi$ như nhau theo mọi hướng. “Dạng cầu” vì vậy là phát biểu về \emph{hướng}: xác suất gặp electron không phụ thuộc phương. Nó không nói rằng electron ở cách hạt nhân một khoảng cố định.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: nếu $Y=0$ thì cả tích $R\cdot Y$ bằng 0, không còn orbital nào.
+\item[\textbf{B}] sai: nút là nơi mật độ xác suất bằng 0, nên electron không “ở trên” mặt đó.
+\item[\textbf{D}] sai: $R$ giảm theo hàm mũ khi $r$ tăng, không phải hằng số.
+\end{itemize}\nguon{mục 8-7, tr. 340}
+\dapan{36}{A}{Đọc hàm xuyên tâm}
+Đọc hai đặc điểm. Đồ thị bắt đầu từ $R=0$ tại hạt nhân, nên $\ell\neq0$. Đồ thị cắt trục hoành đúng một lần (không kể gốc), nên có một nút xuyên tâm: $n-\ell-1=1$. Trong bốn lựa chọn, chỉ $3p$ thỏa mãn cả hai.\par
+\hinh{\begin{tikzpicture}
+\begin{groupplot}[group style={group size=4 by 1,horizontal sep=8mm},hinh,width=4.7cm,height=3.7cm,xmin=0,xmax=20,ymin=-.42,ymax=1.1,ytick={0},xtick={0,10,20},title style={yshift=-1mm}]
+\nextgroupplot[title={$2s$}] \draw[xam,line width=.5pt] (axis cs:0,0)--(axis cs:20,0); \addplot[line width=.9pt,mau,domain=0:19.5,samples=121]{(1-x/2)*exp(-x/2)};
+\nextgroupplot[title={$3s$}] \draw[xam,line width=.5pt] (axis cs:0,0)--(axis cs:20,0); \addplot[line width=.9pt,mau,domain=0:19.5,samples=161]{(1-2*x/3+2*x*x/27)*exp(-x/3)};
+\nextgroupplot[title={$3p$}] \draw[xam,line width=.5pt] (axis cs:0,0)--(axis cs:20,0); \addplot[line width=.9pt,mauhai,domain=0:19.5,samples=121]{.53*(4-2*x/3)*(2*x/3)*exp(-x/3)};
+\nextgroupplot[title={$3d$}] \draw[xam,line width=.5pt] (axis cs:0,0)--(axis cs:20,0); \addplot[line width=.9pt,mau,domain=0:19.5,samples=121]{.2*x*x*exp(-x/3)*.55};
+\end{groupplot}
+\end{tikzpicture}
+
+{\footnotesize Trục hoành: $r/a_0$. Mỗi ô có thang tung riêng. Chỉ $3p$ vừa bằng 0 tại hạt nhân vừa cắt trục hoành đúng một lần.}}
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{B}] sai: $2s$ cũng có một nút xuyên tâm, nhưng $R$ của orbital s \emph{khác 0} tại hạt nhân.
+\item[\textbf{C}] sai: $3s$ có hai nút xuyên tâm và khác 0 tại hạt nhân.
+\item[\textbf{D}] sai: $3d$ bằng 0 tại hạt nhân nhưng không có nút xuyên tâm nào.
+\end{itemize}\nguon{mục 8-7, hình 8-23, tr. 338 và 339}
+\dapan{37}{C}{Nhận dạng phần góc của orbital d}
+Bốn thùy hướng vào \emph{giữa} hai trục $x$ và $y$, và hàm bằng 0 trên chính hai trục đó. Hàm $Y(d_{xy})\propto xy$ có đúng tính chất này: nó bằng 0 khi $x=0$ hoặc $y=0$, dương khi $x,y$ cùng dấu và âm khi trái dấu.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: $d_{x^2-y^2}$ có cùng hình dạng nhưng các thùy nằm \emph{dọc theo} trục $x$ và trục $y$.
+\item[\textbf{B}] sai: mặt cắt của $d_{z^2}$ trong mặt phẳng $xy$ là một đường tròn, vì orbital này đối xứng quanh trục $z$.
+\item[\textbf{D}] sai: $p_x$ chỉ có hai thùy, nằm dọc trục $x$.
+\end{itemize}\nguon{mục 8-7, hình 8-24 và 8-30, tr. 340, 341 và 346}
+\dapan{38}{A}{Ý nghĩa vật lý của nút}
+Thừa số $\left(2-\dfrac r{a_0}\right)$ của $\psi_{2s}$ dương khi $r<2a_0$, âm khi $r>2a_0$ và bằng 0 tại $r=2a_0$. Vì vậy $\psi^2=0$ trên toàn mặt cầu bán kính $2a_0$. Nút là đặc điểm chung của sóng đứng, giống điểm đứng yên trên dây đàn đang rung.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{B}] sai: phần đứng yên là của sóng (biên độ bằng 0), không phải của electron. Electron không được tìm thấy tại nút.
+\item[\textbf{C}] sai: $\psi$ liên tục khi đi qua nút. Nó chuyển từ dương sang âm qua giá trị 0.
+\item[\textbf{D}] sai: cực đại của $\psi$ nằm ở hạt nhân. Tại nút, $\psi$ bằng 0.
+\end{itemize}\nguon{mục 8-7, tr. 339 và 343}
+\dapan{39}{D}{Đếm hai loại nút}
+Số nút góc (angular node) bằng $\ell=2$. Số nút xuyên tâm bằng $n-\ell-1=4-2-1=1$. Tổng số nút là $n-1=3$, dùng để kiểm tra lại.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: đảo vai trò hai loại nút. Đây là đáp án cho $4p$.
+\item[\textbf{B}] sai: tổng là 4, nhưng orbital có $n=4$ chỉ có 3 nút. Lỗi này đến từ việc dùng $n-\ell$ thay vì $n-\ell-1$.
+\item[\textbf{C}] sai: 3 nút góc ứng với $\ell=3$, tức orbital f.
+\end{itemize}\nguon{mục 8-7, tr. 339, 340 và 346}
+\dapan{40}{C}{Ý nghĩa của pha}
+Hai dấu chỉ \textbf{pha} (phase) của hàm sóng. $\psi_{2p}$ đổi dấu khi đi qua mặt phẳng nút. Với một electron đơn lẻ, dấu không quan sát được vì chỉ $\psi^2$ có ý nghĩa xác suất. Dấu trở nên quan trọng khi hai nguyên tử lại gần nhau: hai vùng cùng dấu cộng vào nhau tạo liên kết, hai vùng khác dấu triệt tiêu nhau.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: spin là tính chất của electron, không gắn với một thùy của orbital.
+\item[\textbf{B}] sai: $\psi^2$ không bao giờ âm, nên không cần ghi dấu.
+\item[\textbf{D}] sai: electron mang điện âm, nên mật độ điện tích ở cả hai thùy là âm.
+\end{itemize}\nguon{mục 8-7, tr. 340, 343 và 344}
+\dapan{41}{D}{Hành vi của hàm xuyên tâm tại hạt nhân}
+Tại $r=0$ thì $\sigma=0$. Với $\ell\ge1$, $\sigma^\ell=0$ và kéo cả tích về 0. Với $\ell=0$, $\sigma^0=1$ nên orbital s giữ giá trị khác 0. Mỗi thừa số có một nhiệm vụ: $\sigma^\ell$ quyết định hành vi ở hạt nhân, $f$ quyết định số nút xuyên tâm, $e^{-\sigma/2}$ quyết định cách hàm tắt ở xa.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: $e^0=1$. Thừa số này chỉ tiến về 0 khi $r$ rất lớn.
+\item[\textbf{B}] sai: nghiệm của $f$ nằm ở $r>0$ và cho các nút xuyên tâm. Ví dụ với $3p$, $f=4-\sigma$, bằng 4 tại hạt nhân.
+\item[\textbf{C}] sai: $C$ là hằng số, không phụ thuộc $r$. Nếu $C=0$ thì hàm bằng 0 ở mọi nơi.
+\end{itemize}\nguon{mục 8-7, bảng 8.2, tr. 338 và 339}
+\muc{8-8}{Spin của electron}
+\dapan{42}{B}{Vai trò của từ trường không đều}
+Nguyên tử bạc có mômen từ, giống một nam châm rất nhỏ có hai cực. Trong từ trường đều, lực lên hai cực bằng nhau và ngược chiều, nên tổng lực bằng 0. Trong từ trường không đều, một cực chịu lực mạnh hơn cực kia, nên nguyên tử bị kéo lệch lên hoặc xuống tùy chiều mômen từ.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: từ trường đều không kéo nguyên tử trung hòa về phía nào.
+\item[\textbf{C}] sai: từ trường của thí nghiệm không phá vỡ các cặp electron, và việc tách vệt không cần đến điều đó.
+\item[\textbf{D}] sai: từ trường đều không lọc bỏ nguyên tử theo chiều spin. Nó cũng không làm chùm tia tách ra.
+\end{itemize}\nguon{mục 8-8, hình 8-33, tr. 348}
+\dapan{43}{C}{Lượng tử hóa hướng của mômen từ}
+Độ lệch phụ thuộc hình chiếu của mômen từ lên phương của từ trường. Nam châm cổ điển có hình chiếu nhận \emph{mọi} giá trị trong một khoảng, nên vệt trên màn phải trải liên tục. Thực nghiệm chỉ cho hai vệt, chứng tỏ hình chiếu bị lượng tử hóa thành hai giá trị, ứng với $m_s=\pm\tfrac12$.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: các vệt rời rạc đòi hỏi hình chiếu nhận giá trị rời rạc, không phù hợp với hướng bất kỳ.
+\item[\textbf{B}] sai: một vệt ở giữa xảy ra khi nguyên tử không có mômen từ.
+\item[\textbf{D}] sai: đây là kết quả đo được trong thực tế, trái với giả thiết cổ điển nêu trong câu hỏi.
+\end{itemize}\nguon{mục 8-8, tr. 348}
+\dapan{44}{B}{Bản chất của số lượng tử spin}
+Ba số $n,\ell,m_\ell$ là số lượng tử của \emph{orbital}, sinh ra khi giải phương trình Schrödinger. Số $m_s$ là của \emph{electron}. Giá trị $m_s=+\tfrac12$ hoặc $-\tfrac12$ không bị ràng buộc bởi ba số kia. Hình ảnh electron tự quay như Trái Đất chỉ là phép ví, vì spin là tính chất lượng tử nội tại.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: năng lượng hydrogen do $n$ quyết định. Khi không có từ trường, hai giá trị $m_s$ cho cùng năng lượng.
+\item[\textbf{C}] sai: electron không có đường đi quanh hạt nhân, và $m_s$ độc lập với $m_\ell$.
+\item[\textbf{D}] sai: hướng của orbital do $m_\ell$ quyết định.
+\end{itemize}\nguon{mục 8-8, tr. 347 và 348}
+\dapan{45}{B}{Đếm trạng thái bằng bốn số lượng tử}
+Với $n=3$: $\ell=0$ cho 1 giá trị $m_\ell$, $\ell=1$ cho 3, $\ell=2$ cho 5. Tổng là 9 orbital. Đã cố định $m_s=+\tfrac12$ nên mỗi orbital đóng góp đúng một bộ.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: 3 là số phân lớp, tức số giá trị của $\ell$, không phải số bộ.
+\item[\textbf{C}] sai: 18 là số bộ khi tính cả hai giá trị của $m_s$.
+\item[\textbf{D}] sai: 5 chỉ đếm phân lớp $3d$, bỏ sót $3s$ và $3p$.
+\end{itemize}\nguon{mục 8-6, tr. 335, và mục 8-8, ví dụ 8-12, tr. 349}
+\muc{8-9}{Nguyên tử nhiều electron}
+\dapan{46}{A}{Giới hạn của nghiệm chính xác}
+Thế năng của He có thêm số hạng $\dfrac{e^2}{4\pi\varepsilon_0r_{12}}$, trong đó $r_{12}$ là khoảng cách giữa hai electron. Số hạng này trộn tọa độ của hai electron, nên không tách phương trình thành hai bài toán một electron được. Cách làm gần đúng là cho mỗi electron chuyển động trong trường trung bình của hạt nhân và các electron còn lại. Cách đó sinh ra các orbital giống hydrogen (hydrogen-like orbitals).\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{B}] sai: hai electron của He ở chung orbital $1s$ với spin ngược nhau.
+\item[\textbf{C}] sai: $\mathrm{He^+}$ có cùng hạt nhân đó mà vẫn có nghiệm chính xác.
+\item[\textbf{D}] sai: lực hút xuyên tâm giữ nguyên phần góc. Bản thân lực hút không gây khó khăn, vì $\mathrm{He^+}$ vẫn giải được chính xác.
+\end{itemize}\nguon{mục 8-9, tr. 350}
+\dapan{47}{B}{Xâm nhập và thứ tự năng lượng}
+Nhìn vào vùng $r<2a_0$: $2s$ có một đỉnh nhỏ nằm sâu trong vùng của lõi $1s$. Ở đó electron gần như thấy toàn bộ điện tích hạt nhân. Khả năng lọt vào trong này gọi là \textbf{sự xâm nhập} (penetration). Nhờ nó, $2s$ có $Z_{\mathrm{eff}}$ lớn hơn và năng lượng thấp hơn.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: $2s$ và $2p$ có cùng tổng số nút là $n-1=1$.
+\item[\textbf{C}] sai: hình cho thấy điều ngược lại. Đỉnh chính của $2s$ nằm \emph{xa hơn} đỉnh của $2p$. Đây là ngộ nhận phổ biến nhất về xâm nhập.
+\item[\textbf{D}] sai: thứ tự $2s<2p$ thể hiện ở từng orbital, kể cả khi mỗi phân lớp chỉ có một electron.
+\end{itemize}\nguon{mục 8-9, hình 8-36, tr. 351 đến 353}
+\dapan{48}{A}{Mật độ tại điểm và xác suất trong vỏ cầu}
+$\psi^2$ trả lời câu hỏi về \emph{một điểm}. $r^2R^2$ trả lời câu hỏi về \emph{cả vỏ cầu} bán kính $r$, có thể tích $4\pi r^2\,\mathrm dr$. Khi $r$ tăng, mật độ giảm nhưng thể tích vỏ tăng. Tích của hai xu hướng đạt cực đại tại $a_0$. Bia phi tiêu là hình ảnh tương tự: vòng giữa có mật độ lỗ dày nhất, nhưng vòng rộng hơn bên ngoài nhận nhiều phi tiêu hơn.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{B}] sai: orbital $1s$ không có nút nào. $\psi^2$ tại tâm là giá trị lớn nhất.
+\item[\textbf{C}] sai: đây là mô hình Bohr. $a_0$ là khoảng cách dễ gặp nhất, không phải khoảng cách duy nhất.
+\item[\textbf{D}] sai: hạt nhân hút electron ở mọi khoảng cách.
+\end{itemize}\nguon{mục 8-9, hình 8-35 và 8-36, tr. 351 và 352}
+\dapan{49}{C}{Ý nghĩa của $E=F-G$}
+Năng lượng orbital của electron 1 đã gồm lực đẩy với electron 2. Năng lượng orbital của electron 2 lại gồm chính lực đẩy đó. Cộng lại thì mỗi cặp bị đếm hai lần, nên phải trừ đi một lần. Hệ quả: tổng năng lượng orbital không phải năng lượng nguyên tử, và orbital thấp nhất không nhất thiết là nơi electron phải vào.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: lực hút hạt nhân lên mỗi electron chỉ xuất hiện trong năng lượng của chính electron đó.
+\item[\textbf{B}] sai: nếu $F$ chưa tính lực đẩy thì phải \emph{cộng} thêm, không phải trừ.
+\item[\textbf{D}] sai: lực đẩy luôn làm năng lượng tăng. Dấu trừ trong công thức chỉ sửa lỗi đếm trùng.
+\end{itemize}\nguon{mục 8-9, tr. 350 và 351}
+\dapan{50}{D}{Phần nào của orbital thay đổi khi có nhiều electron}
+Trong mô hình này, trường mà mỗi electron cảm nhận vẫn chỉ phụ thuộc khoảng cách $r$. Vì vậy phần góc $Y$ không đổi, và orbital s, p, d giữ hình dạng quen thuộc. Phần xuyên tâm $R$ thay đổi vì lực hút hiệu dụng khác đi, kéo theo kích thước và năng lượng thay đổi.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: phần góc không đổi khi trường có đối xứng cầu.
+\item[\textbf{B}] sai: nếu phần xuyên tâm giữ nguyên thì năng lượng phải bằng của hydrogen, trái với phổ.
+\item[\textbf{C}] sai: đảo ngược vai trò hai phần. Nếu phần góc đổi thì không còn dùng được hình dạng s, p, d.
+\end{itemize}\nguon{mục 8-9, tr. 350}
+\muc{8-10}{Cấu hình electron}
+\dapan{51}{A}{Phân biệt trạng thái kích thích và trạng thái bị cấm}
+Trạng thái kích thích phải thỏa mãn nguyên lý Pauli nhưng không có năng lượng thấp nhất. Giản đồ đúng ghép cặp hai electron $2p$ trong khi còn một orbital trống. Điều đó trái quy tắc Hund nên năng lượng cao hơn, nhưng mỗi orbital vẫn chứa tối đa hai electron ngược spin, nên trạng thái này tồn tại được.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{B}] sai: hai electron $2s$ cùng spin trong một orbital, trái nguyên lý Pauli, nên không tồn tại.
+\item[\textbf{C}] sai: hai electron cùng spin trong một orbital $2p$, cũng trái nguyên lý Pauli.
+\item[\textbf{D}] sai: ba electron $2p$ độc thân, spin song song: đây là trạng thái \emph{cơ bản}.
+\end{itemize}\nguon{mục 8-10, ví dụ 8-13, tr. 354, 357 và 358}
+\dapan{52}{A}{Phân biệt nguyên lý Pauli và quy tắc Hund}
+Pauli phát biểu rằng không có hai electron nào trong một nguyên tử trùng cả bốn số lượng tử. Hai electron ở cùng orbital đã trùng $n,\ell,m_\ell$, nên phải khác $m_s$. Pauli nói về \emph{một} orbital, Hund nói về \emph{nhiều} orbital cùng năng lượng.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{B}] sai: đây là vế thứ hai của quy tắc Hund.
+\item[\textbf{C}] sai: đây là nguyên tắc năng lượng của quá trình Aufbau.
+\item[\textbf{D}] sai: đây là vế thứ nhất của quy tắc Hund. Pauli không cấm hai electron ngược spin ở chung một orbital $2p$.
+\end{itemize}\nguon{mục 8-10, tr. 353 và 354}
+\dapan{53}{A}{Cơ sở của việc điền $4s$ ở kali}
+Tiêu chuẩn quyết định là \textbf{năng lượng của cả nguyên tử}, được xác nhận bằng quang phổ. Electron $4s$ xâm nhập vào lõi argon tốt hơn, còn $3d$ bị lõi này chắn gần hết. Ở kali, đặt electron vào $4s$ cho tổng năng lượng thấp hơn.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{B}] sai: thứ tự năng lượng của $4s$ và $3d$ thay đổi theo $Z$ và theo số electron. Không có thứ tự chung cho mọi nguyên tố.
+\item[\textbf{C}] sai: argon là $1s^22s^22p^63s^23p^6$, phân lớp $3d$ còn trống hoàn toàn.
+\item[\textbf{D}] sai: $3d$ bắt đầu được điền ở scandium, khi lớp thứ tư mới có hai electron.
+\end{itemize}\nguon{mục 8-10, tr. 353 và 355}
+\dapan{54}{C}{Từ cấu hình ion về cấu hình nguyên tử}
+Nguyên tử X có nhiều hơn ion hai electron: $18+3+2=23$, tức vanadium. Khi kim loại chuyển tiếp tạo cation, electron có $n$ lớn nhất mất trước. Hai electron đã mất là hai electron $4s$, nên trả lại chúng vào $4s$.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: kiểu $ns^1$ là ngoại lệ của Cr và Cu, không áp dụng cho nguyên tố có 23 electron.
+\item[\textbf{B}] sai: cộng thẳng hai electron vào $3d$. Lỗi này quên rằng electron $4s$ mất trước.
+\item[\textbf{D}] sai: cấu hình này bỏ trống $3d$, trong khi ion đã cho thấy có ba electron $3d$.
+\end{itemize}\nguon{mục 8-10, tr. 356, và mục 8-11, tr. 361}
+\dapan{55}{A}{Đánh giá lời giải thích “bán đầy”}
+Nếu phân lớp nửa đầy tự nó bền đặc biệt, W cũng phải là $5d^56s^1$. Thực nghiệm cho thấy không phải vậy. Lời giải thích phù hợp là: tổng năng lượng nguyên tử là kết quả cân bằng tinh tế giữa lực hút hạt nhân và lực đẩy electron, và cán cân nghiêng khác nhau ở Cr và W. Khi làm bài thi, cụm từ “bán bão hòa bền” vẫn thường được chấp nhận cho Cr, nhưng nên hiểu đó là cách nhớ.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{B}] sai: cấu hình đã cho của W là cấu hình ở trạng thái cơ bản.
+\item[\textbf{C}] sai: $4f$ của W đã đầy, và điều này không giải thích được vì sao Cr lệch còn W thì không.
+\item[\textbf{D}] sai: Pauli cho phép hai electron ngược spin ở chung một orbital trong mọi nguyên tử.
+\end{itemize}\nguon{mục 8-10, mục Are You Wondering 8-8, tr. 357}
+\dapan{56}{C}{Cơ sở vật lý của quy tắc Hund}
+Electron có spin song song chắn nhau ít hơn, nên mỗi electron cảm nhận điện tích hạt nhân lớn hơn. Lực hút hạt nhân tăng thêm nhiều hơn phần lực đẩy tăng thêm, và tổng năng lượng giảm. Lời giải thích quen thuộc “spin song song nên đẩy nhau ít hơn” dễ nhớ, nhưng các tính toán chính xác cho thấy phần có lợi chủ yếu đến từ lực hút hạt nhân.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: cùng spin mà cùng $m_\ell$ trong một phân lớp thì trùng cả bốn số lượng tử, trái nguyên lý Pauli.
+\item[\textbf{B}] sai: lực từ giữa hai spin rất yếu so với lực tĩnh điện, không quyết định thứ tự này.
+\item[\textbf{D}] sai: mọi cặp electron đều đẩy nhau, vì chúng cùng mang điện âm.
+\end{itemize}\nguon{mục 8-10, tr. 354}
+\muc{8-11}{Cấu hình electron và bảng tuần hoàn}
+\dapan{57}{D}{Khối d và số lượng tử chính}
+Khối d điền phân lớp $(n-1)d$, với $n$ là số chu kỳ. Phân lớp $4d$ vì vậy được điền ở chu kỳ 5. Ô IV nằm ở chu kỳ 5, nhóm 8, tức là ruthenium.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: ô I ở chu kỳ 4 thuộc khối d nên điền $3d$. Đây là bẫy của việc lấy $n$ của phân lớp d bằng số chu kỳ.
+\item[\textbf{B}] sai: ô II ở chu kỳ 4 thuộc khối p, điền $4p$.
+\item[\textbf{C}] sai: ô III ở chu kỳ 5 nhưng thuộc khối p, điền $5p$.
+\end{itemize}\nguon{mục 8-11, hình 8-38, tr. 359 và 360}
+\dapan{58}{D}{Tiêu chí phân khối}
+Bảng tuần hoàn chia thành bốn khối s, p, d, f theo phân lớp đang được điền trong quá trình Aufbau. Helium có cấu hình $1s^2$, electron cuối cùng vào $1s$, nên thuộc khối s. Nó được xếp ở nhóm 18 vì lớp ngoài cùng đã đầy và nó trơ về hóa học.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: số electron lớp ngoài cùng liên quan đến nhóm. He có 2 còn Ne có 8, nhưng số đó không cho biết loại phân lớp.
+\item[\textbf{B}] sai: tính trơ giải thích vì sao He đứng ở nhóm 18, không giải thích khối.
+\item[\textbf{C}] sai: một chu kỳ có thể đi qua nhiều khối, ví dụ chu kỳ 4 có cả s, d và p.
+\end{itemize}\nguon{mục 8-11, tr. 359}
+\dapan{59}{A}{Viết cấu hình từ vị trí}
+Lõi là khí hiếm của chu kỳ \emph{trước}: Ar. Đi từ trái sang phải trong chu kỳ 4, ta qua khối s ($4s^2$), qua khối d ($3d^{10}$), rồi vào khối p. Nhóm 16 là cột thứ tư của khối p, nên có $4p^4$. Kiểm tra: $18+10+2+4=34$, là selenium.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{B}] sai: khối d ở chu kỳ 4 điền $3d$, không phải $4d$.
+\item[\textbf{C}] sai: Kr là khí hiếm kết thúc chính chu kỳ 4, đã có 36 electron, nhiều hơn cả nguyên tố đang xét.
+\item[\textbf{D}] sai: $4p$ chứa tối đa 6 electron, nên $4p^{10}$ không thể có.
+\end{itemize}\nguon{mục 8-11, tr. 359 đến 361}
+\dapan{60}{C}{Độ dài chu kỳ và sức chứa phân lớp}
+Chu kỳ 3 điền $3s$ và $3p$, tổng 8 electron. Chu kỳ 4 điền $4s$, $3d$ và $4p$. Phần thêm vào là $3d$: năm orbital, mỗi orbital hai electron, đúng mười nguyên tố từ Sc đến Zn. Chiều dài chu kỳ là hệ quả trực tiếp của số giá trị $m_\ell$ và nguyên lý Pauli.\par
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt,parsep=1pt]
+\item[\textbf{A}] sai: lớp $n=4$ có 16 orbital, và phần lớn chưa được điền trong chu kỳ 4.
+\item[\textbf{B}] sai: $4d$ chỉ bắt đầu được điền ở chu kỳ 5.
+\item[\textbf{D}] sai: $4f$ được điền ở chu kỳ 6 và cho mười bốn nguyên tố, không phải mười.
+\end{itemize}\nguon{mục 8-11, hình 8-38, tr. 356 và 360}
