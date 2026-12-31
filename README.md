@@ -12,9 +12,12 @@ Settings → Pages → Build and deployment → Source: **Deploy from a branch**
 index.html                trang duy nhất (Preface, làm bài, kết quả)
 assets/app.js             làm bài, lưu tiến trình, cột mốc
 assets/parse.js           đọc file đề + đáp án markdown
+assets/texnum.js          đọc bài điền đáp số từ .tex, vẽ hình TikZ
+assets/textn.js           đọc trắc nghiệm soạn bằng .tex (đề + đáp án)
 assets/style.css          giao diện (nền kem, font Latin Modern)
 data/quizzes.js           danh sách bộ đề
 data/vldc1/*.md           đề và đáp án của Vật lý đại cương 1
+data/vldc2/               đề và đáp án .tex của Vật lý đại cương 2, kèm thư mục hình SVG
 ```
 
 KaTeX và font Latin Modern được tải từ cdn.jsdelivr.net.

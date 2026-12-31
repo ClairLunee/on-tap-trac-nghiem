@@ -548,7 +548,12 @@ function renderResult(qz) {
 
 /* ========== Tải bộ đề từ file markdown (danh sách ở data/quizzes.js) ========== */
 app.innerHTML = '<div class="wrap"><p class="front muted">Đang tải bộ đề…</p></div>';
-const getText = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status + ' ' + u); return r.text(); });
+// một số máy chủ (bản artifact) không phục vụ đuôi .tex: khi đó đọc bản sao .tex.txt
+const getText = u => fetch(u).then(r => {
+  if (r.ok) return r.text();
+  if (/\.tex$/.test(u)) return getText(u + '.txt');
+  throw new Error(r.status + ' ' + u);
+});
 Promise.all((window.TN_SOURCES || []).map(s =>
   (s.type === 'num'
     ? Promise.all([getText(s.de), getText(s.dapso), getText(s.loigiai)]).then(([de, ds, lg]) => window.TNParseNum(s, de, ds, lg))

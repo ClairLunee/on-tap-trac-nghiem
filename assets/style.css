@@ -239,3 +239,5 @@ details.conv2 p{margin:0;padding:2px 14px 10px;font-size:15px}
 .ni.right .nv{color:var(--ok)}
 .ni.wrong .nv{color:var(--bad);text-decoration:line-through}
 .x10 sup .nbw{position:relative;top:-.45em}
+.nfig img{display:block;margin:0 auto;max-width:100%;height:auto}
+.stem .claim{display:block;margin-top:.55em}

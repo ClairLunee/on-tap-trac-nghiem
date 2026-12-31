@@ -2,6 +2,8 @@
 // rồi thêm một mục vào mảng dưới đây.
 // Bài điền đáp số (type: 'num'): de = file .tex đề bài, dapso = file đáp số (xem chú thích
 // đầu file *_DapSo.md), loigiai = file lời giải .md.
+// Trắc nghiệm soạn bằng LaTeX (type: 'tex'): de, da = file .tex; hinh = thư mục chứa hình h<số>.svg
+// biên dịch từ mã TikZ trong đề, tên theo \label{h:<số>}. Xem đầu file assets/textn.js.
 //   course: 'vldc1' = Vật lý đại cương 1, 'vldc2' = Vật lý đại cương 2
 //   id:     tên ngắn, chỉ dùng chữ thường, số và dấu gạch ngang
 window.TN_SOURCES = [
@@ -34,5 +36,14 @@ window.TN_SOURCES = [
     dapso: 'data/vldc1/Chuong_5_6_7_DapSo.md',
     loigiai: 'data/vldc1/Loi_giai_Chuong_5_6_7.md',
     meta: 'Trắc nghiệm 1 đáp án · Chương 5, 6, 7 · điền đáp số',
+  },
+  {
+    id: 'vldc2-ch21-22',
+    course: 'vldc2',
+    type: 'tex',
+    de: 'data/vldc2/de-trac-nghiem-ch21-22.tex',
+    da: 'data/vldc2/dap-an-trac-nghiem-ch21-22.tex',
+    hinh: 'data/vldc2/hinh-ch21-22/',
+    meta: 'Chương 21 và 22 · 60 câu bốn lựa chọn, 40 mệnh đề Đúng/Sai/Không xác định',
   },
 ];
