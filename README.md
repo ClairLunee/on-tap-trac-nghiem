@@ -18,6 +18,7 @@ assets/style.css          giao diện (nền kem, font Latin Modern)
 data/quizzes.js           danh sách bộ đề
 data/vldc1/*.md           đề và đáp án của Vật lý đại cương 1
 data/vldc2/               đề và đáp án .tex của Vật lý đại cương 2, kèm thư mục hình SVG
+data/hdc1/                đề và đáp án .tex của Hóa Đại Cương 1, kèm thư mục hình SVG
 ```
 
 KaTeX và font Latin Modern được tải từ cdn.jsdelivr.net.

@@ -241,3 +241,9 @@ details.conv2 p{margin:0;padding:2px 14px 10px;font-size:15px}
 .x10 sup .nbw{position:relative;top:-.45em}
 .nfig img{display:block;margin:0 auto;max-width:100%;height:auto}
 .stem .claim{display:block;margin-top:.55em}
+.obox{display:inline-block;height:1.5em;width:auto;vertical-align:-.4em;margin:0}
+.osp{display:inline-block;width:1.1em}
+.exp .idea{font-style:italic;color:var(--mute);margin:10px 0 2px}
+.nw{white-space:nowrap}
+@media (max-width:600px){.nfig.wide{overflow-x:auto;overscroll-behavior-x:contain}.nfig.wide img{max-width:none;width:580px}}
+@media (max-width:600px){.nfig.wide::before{content:"Kéo ngang để xem đủ hình →";display:block;position:sticky;left:0;width:100%;font-size:13px;color:var(--mute);margin-bottom:6px}.nfig.wide figcaption{position:sticky;left:0;width:100%}}

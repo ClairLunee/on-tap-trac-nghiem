@@ -3,6 +3,7 @@
 const COURSES = [
   { id: 'vldc1', title: 'Vật lý đại cương 1' },
   { id: 'vldc2', title: 'Vật lý đại cương 2' },
+  { id: 'hdc1', title: 'Hóa Đại Cương 1' },
 ];
 let QUIZZES = [], READY = false, LOAD_ERR = [];
 const quizById = id => QUIZZES.find(q => q.id === id);
@@ -35,8 +36,22 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 function typeset(root) {
   if (!window.katex) return;
   root.querySelectorAll('.m:not([data-k])').forEach(el => {
+    // công thức ngắn: giữ dấu câu liền sau trên cùng một dòng
+    const nx = el.nextSibling, p = nx && nx.nodeType === 3 && /^[.,;:!?)”]+/.exec(nx.data);
+    if (p && el.textContent.length <= 24 && !el.classList.contains('d')) {
+      const w = document.createElement('span');
+      w.className = 'nw';
+      el.before(w); w.append(el, p[0]); nx.data = nx.data.slice(p[0].length);
+    }
     try { katex.render(el.textContent, el, { throwOnError: false, strict: 'ignore', displayMode: el.classList.contains('d') }); } catch (e) {}
     el.dataset.k = '1';
+  });
+}
+// hình rất rộng trong lời giải: trên màn hình hẹp giữ cỡ đọc được và cho cuộn ngang
+function markWide(root) {
+  root.querySelectorAll('.exp .nfig img').forEach(im => {
+    const f = () => { if (im.naturalWidth > 600) im.parentNode.classList.add('wide'); };
+    if (im.complete) f(); else im.addEventListener('load', f, { once: true });
   });
 }
 const pct = (c, n) => (n ? Math.round((c / n) * 1000) / 10 : 0);
@@ -167,7 +182,7 @@ function renderPreface() {
       <div class="rule"></div>
     </header>
     ${secs}
-    <footer class="foot">Căn cứ: Halliday, Resnick &amp; Walker, <em>Fundamentals of Physics</em>, Extended 11th ed.</footer>
+    <footer class="foot">Căn cứ: Halliday, Resnick &amp; Walker, <em>Fundamentals of Physics</em>, Extended 11th ed.<br>Petrucci, Herring, Madura &amp; Bissonnette, <em>General Chemistry: Principles and Modern Applications</em>, 11th ed.</footer>
   </div>`;
   app.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openQuiz(b.dataset.open)));
   app.querySelectorAll('[data-hist]').forEach(b => b.addEventListener('click', () => go('result-' + b.dataset.hist)));
@@ -372,7 +387,7 @@ function renderQuiz(scrollTop) {
     } else {
       inner = q.explain || '';
     }
-    fb = verdict + `<details class="exp" ${isOk ? '' : 'open'}><summary><span>Giải thích</span>${q.module ? `<span class="mod">${esc(q.module)}</span>` : ''}</summary><div class="body">${inner}</div></details>`;
+    fb = verdict + `<details class="exp" ${isOk ? '' : 'open'}><summary><span>Giải thích</span>${q.module ? `<span class="mod">${esc(q.module)}</span>` : ''}</summary><div class="body">${q.idea ? `<p class="idea">Ý được kiểm tra: ${q.idea}.</p>` : ''}${inner}</div></details>`;
   }
 
   const firstTf = q.type === 'tf' && qz.questions.findIndex(x => x.type === 'tf') === S.cur;
@@ -406,14 +421,15 @@ function renderQuiz(scrollTop) {
       <div class="lab">${q.part ? `Phần ${q.part} · ` : ''}${esc(q.section)}${q.type === 'tf' ? ((q.choices || []).length > 2 ? ' · Xét Đúng, Sai hoặc Không xác định' : ' · Xét Đúng hoặc Sai') : ''}${!answered && S.skipped[q.n] ? ' <span class="sknote">· Đã bỏ qua</span>' : ''}</div>
       ${q.type === 'tf' && qz.tfRules ? `<details class="rules" ${firstTf ? 'open' : ''}><summary>Quy ước chọn Đúng / Sai / Không xác định</summary>${qz.tfRules}</details>` : ''}
       ${NUM ? '' : `<p class="stem"><b>Câu ${q.n}.</b>${q.stem}</p>`}
-      ${NUM ? '' : (q.figs || []).map(f => `<figure class="nfig"><img src="${esc(f.src)}" alt="${esc(f.caption.replace(/<[^>]+>/g, ''))}"><figcaption>${f.caption}</figcaption></figure>`).join('')}
+      ${NUM ? '' : (q.figs || []).map(f => `<figure class="nfig"><img src="${esc(f.src)}" alt="${esc(f.alt || f.caption.replace(/<[^>]+>/g, ''))}">${f.caption ? `<figcaption>${f.caption}</figcaption>` : ''}</figure>`).join('')}
+      ${q.claim ? `<p class="stem">${q.claim}</p>` : ''}
       ${body}
       <div id="fb">${fb}</div>
     </article>
     <div class="acts-row">${acts.join('')}</div>
     <p class="keys">${NUM ? 'Enter để kiểm tra khi đã điền đủ · ← → để chuyển bài (khi không ở trong ô nhập)' : `Phím tắt: ${q.type === 'mc' ? 'A, B, C, D' : 'Đ (phím D), S' + ((q.choices || []).length > 2 ? ', KXĐ (phím K)' : '')} để chọn · ← → để chuyển câu`}</p>
   </div>`;
-  typeset(app);
+  typeset(app); markWide(app);
   app.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => pick(b.dataset.pick)));
   app.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => nav(b.dataset.nav)));
   if (NUM && !answered) bindNum(q);
@@ -557,7 +573,7 @@ const getText = u => fetch(u).then(r => {
 Promise.all((window.TN_SOURCES || []).map(s =>
   (s.type === 'num'
     ? Promise.all([getText(s.de), getText(s.dapso), getText(s.loigiai)]).then(([de, ds, lg]) => window.TNParseNum(s, de, ds, lg))
-    : Promise.all([getText(s.de), getText(s.da)]).then(([de, da]) => (s.type === 'tex' ? window.TNParseTex : window.TNParse)(s, de, da)))
+    : Promise.all([getText(s.de), Promise.all([].concat(s.da).map(getText)).then(p => p.join(''))]).then(([de, da]) => (s.type === 'tex' ? window.TNParseTex : window.TNParse)(s, de, da)))
     .catch(e => { console.error(e); LOAD_ERR.push(s.de.split('/').pop()); return null; })
 )).then(list => { QUIZZES = list.filter(Boolean); READY = true; route(); });
 }

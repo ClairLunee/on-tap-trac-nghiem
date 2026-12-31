@@ -4,7 +4,8 @@
 // đầu file *_DapSo.md), loigiai = file lời giải .md.
 // Trắc nghiệm soạn bằng LaTeX (type: 'tex'): de, da = file .tex; hinh = thư mục chứa hình h<số>.svg
 // biên dịch từ mã TikZ trong đề, tên theo \label{h:<số>}. Xem đầu file assets/textn.js.
-//   course: 'vldc1' = Vật lý đại cương 1, 'vldc2' = Vật lý đại cương 2
+//   course: 'vldc1' = Vật lý đại cương 1, 'vldc2' = Vật lý đại cương 2, 'hdc1' = Hóa Đại Cương 1
+//   da:     có thể là một mảng, khi file đáp án được chia thành nhiều phần (ghép lại theo thứ tự)
 //   id:     tên ngắn, chỉ dùng chữ thường, số và dấu gạch ngang
 window.TN_SOURCES = [
   {
@@ -54,5 +55,14 @@ window.TN_SOURCES = [
     da: 'data/vldc2/dap-an-trac-nghiem-ch23-24.tex',
     hinh: 'data/vldc2/hinh-ch23-24/',
     meta: 'Chương 23 và 24 · 60 câu bốn lựa chọn, 40 mệnh đề Đúng/Sai/Không xác định',
+  },
+  {
+    id: 'hdc1-ch8',
+    course: 'hdc1',
+    type: 'tex',
+    de: 'data/hdc1/Chuong8_Trac_nghiem_De.tex',
+    da: ['data/hdc1/Chuong8_Trac_nghiem_Dap_an_phan1.tex', 'data/hdc1/Chuong8_Trac_nghiem_Dap_an_phan2.tex'],
+    hinh: 'data/hdc1/hinh-ch8/',
+    meta: 'Chương 8 · 60 câu bốn lựa chọn, 40 mệnh đề Đúng/Sai/Không xác định',
   },
 ];
